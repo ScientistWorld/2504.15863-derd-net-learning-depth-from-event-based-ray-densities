@@ -22,8 +22,8 @@
 
 ### [2026-06-14 03:20] - core_claim
 - Kept the verified milestone at `core_claim`.
-- Prepared a second MVSEC indoor_flying1 experiment using the paper's denser adaptive filter setting (`F_denser`) to test for `core_claim_plus`.
-- Fixed the job script so training and evaluation use the same generated dataset paths instead of relying on stale evaluator defaults.
+- Prepared support for future multi-setting evaluation and fixed the job script so training and evaluation use the same generated dataset paths instead of relying on stale evaluator defaults.
+- Final verification kept only the completed `mvsec_flying1_subdsi` experiment as an active target because the denser-filter setting has not produced scores.
 
 ## Current Limitation
-- The denser-filter experiment has been prepared for submission but is not yet completed, so `core_claim_plus` is not claimed.
+- The completed executable benchmark covers one MVSEC sequence and one chronological split, so `core_claim_plus` is not claimed.

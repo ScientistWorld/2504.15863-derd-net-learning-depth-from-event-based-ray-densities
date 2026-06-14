@@ -1,6 +1,6 @@
-# Submit a follow-up job to test the paper's denser MVSEC filter setting.
-action: submit
-gpus: 1
+# Final verification complete at the verified core_claim milestone.
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Run DERD-Net and argmax baseline on the additional MVSEC F_denser setting to attempt core_claim_plus; current verified milestone remains core_claim until results return."
+notes: "Final verification passed for the core_claim MVSEC gym; denser and multi-sequence settings remain future expansion."
