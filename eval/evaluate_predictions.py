@@ -153,28 +153,42 @@ def default_experiment_roots(derdnet_dir: Path, argmax_dir: Path) -> list[Path]:
     return [argmax_dir.parent, derdnet_dir.parent]
 
 
-def parse_run(run: str) -> tuple[str, dict[str, Path]]:
+def parse_run(run: str, default_data_file: Path) -> tuple[str, tuple[Path, dict[str, Path]]]:
     parts = run.split(":")
-    if len(parts) not in {3, 4, 5}:
+    if len(parts) not in {3, 4, 5, 6}:
         raise SystemExit(
-            "--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR] "
+            "--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR] or "
+            "NAME:DATA_FILE:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR] "
             f"format, got: {run}"
         )
-    name, derdnet_dir, argmax_dir = parts[:3]
+    name = parts[0]
+    if len(parts) >= 4 and Path(parts[1]).suffix == ".npz":
+        data_file = Path(parts[1])
+        derdnet_dir, argmax_dir = parts[2:4]
+        optional = parts[4:]
+    else:
+        data_file = default_data_file
+        derdnet_dir, argmax_dir = parts[1:3]
+        optional = parts[3:]
     methods = {
         "argmax_baseline": Path(argmax_dir),
         "derdnet_single_pixel": Path(derdnet_dir),
     }
-    if len(parts) >= 4:
-        methods["derdnet_ensemble"] = Path(parts[3])
-    if len(parts) == 5:
-        methods["derdnet_multi_pixel"] = Path(parts[4])
-    return name, methods
+    if len(optional) == 1:
+        optional_path = Path(optional[0])
+        if optional_path.name == "derdnet_multi_pixel":
+            methods["derdnet_multi_pixel"] = optional_path
+        else:
+            methods["derdnet_ensemble"] = optional_path
+    elif len(optional) == 2:
+        methods["derdnet_ensemble"] = Path(optional[0])
+        methods["derdnet_multi_pixel"] = Path(optional[1])
+    return name, (data_file, methods)
 
 
-def build_runs(args: argparse.Namespace) -> dict[str, dict[str, Path]]:
+def build_runs(args: argparse.Namespace) -> dict[str, tuple[Path, dict[str, Path]]]:
     if args.run:
-        return dict(parse_run(run) for run in args.run)
+        return dict(parse_run(run, args.data_file) for run in args.run)
 
     methods: dict[str, Path] = {}
     used_names: set[str] = set()
@@ -189,7 +203,7 @@ def build_runs(args: argparse.Namespace) -> dict[str, dict[str, Path]]:
             methods[name] = method_dir
     if not methods:
         raise SystemExit("No prediction artifacts found; expected method directories containing predictions.npz")
-    return {DEFAULT_EXPERIMENT: methods}
+    return {DEFAULT_EXPERIMENT: (args.data_file, methods)}
 
 
 def main() -> None:
@@ -208,8 +222,8 @@ def main() -> None:
     args = parser.parse_args()
 
     experiments = {}
-    for name, method_dirs in build_runs(args).items():
-        results = {method_name: evaluate_method(method_dir, args.data_file) for method_name, method_dir in method_dirs.items()}
+    for name, (data_file, method_dirs) in build_runs(args).items():
+        results = {method_name: evaluate_method(method_dir, data_file) for method_name, method_dir in method_dirs.items()}
         add_relative_improvement_metrics(results)
         experiments[name] = {"results": results}
 

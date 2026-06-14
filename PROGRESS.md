@@ -16,6 +16,7 @@
 - Implemented `data/mvsec_dsi_dataset.py`, which builds paper-style Sub-DSI train/validation/test splits from the real DSIs and ground-truth depth, including adaptive confidence thresholding, 7x7 local volumes, argmax baseline targets, and 3x3 multi-pixel labels.
 - Added multi-pixel DERD-Net training/evaluation support and physical centimeter metrics for MVSEC scoring.
 - Continued audit found that the prior MVSEC split interleaved adjacent timestamps and that synthetic smoke-test scores were still present as active scoring targets. The active target is now the paper-derived MVSEC experiment, with a chronological block split and unique-coordinate coverage for multi-pixel outputs.
+- Prepared a second MVSEC indoor_flying1 setting using the paper's denser adaptive filter regime (`F_denser`: filter size 9, threshold offset -10), and updated the evaluator so each scored experiment can point at its own neutral dataset file.
 
 ## Results
 
@@ -47,8 +48,11 @@ GPU job `49eb7228-2ae` completed the real MVSEC `mvsec_flying1_subdsi` experimen
 
 The real-data results support the core claim: the implemented DERD-Net computation substantially improves held-out MVSEC depth accuracy over the direct ray-density argmax baseline, while the scoring file also tracks parameter count and sparse-output coverage constraints. The executable primary metric is relative MAE reduction versus the evaluated argmax baseline; raw centimeter errors remain reported as secondary metrics. Absolute errors are worse than the paper's Table 12 numbers because this gym uses a reduced public indoor_flying1 DSI subset with a same-sequence chronological split and much sparser sampled evaluation points, but the relative effect is large and comes from the paper's actual method rather than a surrogate.
 
+The next submitted job targets `mvsec_flying1_subdsi_fdenser`, a denser-filter variant drawn from the paper's Table 12 settings. This is intended to test `core_claim_plus`; no milestone above `core_claim` is claimed until that job writes reproducible scores.
+
 ## Remaining
 
+- Immediate next step: run and evaluate `mvsec_flying1_subdsi_fdenser` to test whether the core claim holds under the paper's denser point-selection setting.
 - Future expansion: add more MVSEC sequences and DSEC DSIs to reproduce the paper's full cross-validation protocol.
 - Future expansion: tune or scale the ensemble setting so that the paper's ensemble-improvement claim can be tested on a less saturated benchmark.
 - Future expansion: reproduce the paper's pose-noise robustness experiments.
@@ -57,9 +61,9 @@ The real-data results support the core claim: the implemented DERD-Net computati
 
 - The full MVSEC/DSEC raw datasets are large. This workspace now uses the authors' released indoor_flying1 fused DSI subset plus official MVSEC ground truth for the first real experiment.
 - PyTorch is not installed on the login environment, so model execution is deferred to the compute container.
-- The completed real MVSEC run covers one sequence and one chronological split, so the current verified milestone is `core_claim` rather than `core_claim_plus`.
+- The completed real MVSEC run covers one sequence and one chronological split. A second denser-filter setting is prepared for the next job, so the current verified milestone remains `core_claim` until those results return.
 - The two-model ensemble runs and is scored. It is marginally best on mean/median centimeter error in the real MVSEC run, but not across every secondary metric.
-- A final packaging audit found that `scripts/run.sh` refreshed train/test split scores but not the main `scoring/scores.json`; `scripts/run.sh` now calls `scripts/evaluate.sh` after the split evaluators, and `python validate.py --compare` passes after the change.
+- A packaging audit found that `scripts/run.sh` refreshed train/test split scores but not the main `scoring/scores.json`; `scripts/run.sh` now calls `scripts/evaluate.sh` after the split evaluators and passes the generated dataset path explicitly into evaluation.
 
 ## Deviations from Paper
 

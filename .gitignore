@@ -33,6 +33,7 @@ method/upstream/
 data/synthetic_dsi/
 data/synthetic_dsi_hard/
 data/mvsec_flying1_dsi/
+data/mvsec_flying1_dsi_fdenser/
 
 # Container artifacts (multi-GB)
 environment/container.sif
@@ -101,6 +102,7 @@ __pycache__/
 *.pyc
 .python_packages/
 .cache/
+.nv/
 # Pip cache variants (beyond .cache/)
 .pip_cache/
 .pip-cache/

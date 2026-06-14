@@ -20,5 +20,10 @@
 - DERD-Net single-pixel and ensemble variants reduced held-out mean absolute error from the argmax baseline's 128.22 cm to 19.97 cm and 19.85 cm, respectively.
 - The multi-pixel DERD-Net variant also beat the baseline at 22.86 cm MAE while increasing unique scored output coverage from 8,468 to 17,926 points.
 
-## Stop Justification
-- Completed at milestone `core_claim`.
+### [2026-06-14 03:20] - core_claim
+- Kept the verified milestone at `core_claim`.
+- Prepared a second MVSEC indoor_flying1 experiment using the paper's denser adaptive filter setting (`F_denser`) to test for `core_claim_plus`.
+- Fixed the job script so training and evaluation use the same generated dataset paths instead of relying on stale evaluator defaults.
+
+## Current Limitation
+- The denser-filter experiment has been prepared for submission but is not yet completed, so `core_claim_plus` is not claimed.
