@@ -17,5 +17,10 @@
 - DERD-Net reduced normalized mean absolute error from 0.2345 for argmax to 0.0044 on the harder setting.
 - `python validate.py --compare` passes, including import-separation and artifact-based evaluation checks.
 
+### [2026-06-14 01:15] - core_claim_plus
+- Audited the inherited workspace after the milestone reset.
+- Fixed evaluation to fail on missing expected artifacts instead of silently skipping methods.
+- Added the paper's two-member ensemble-learning variant and prepared a compute job to verify it on both procedural Sub-DSI settings.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Real MVSEC/DSEC DSI generation, multi-pixel outputs, and pose-noise studies remain documented future extensions.
+- Current verified milestone remains `core_claim_plus` pending the ensemble verification job. Real MVSEC/DSEC DSI generation, multi-pixel outputs, and pose-noise studies remain documented future extensions.

@@ -19,11 +19,13 @@ python data/synthetic_dsi.py \
 
 DATA_DIR=data/synthetic_dsi BASELINE_OUT_DIR=checkpoints/synthetic_subdsi_depth/argmax bash scripts/baseline.sh
 DATA_DIR=data/synthetic_dsi OUT_DIR=checkpoints/synthetic_subdsi_depth/derdnet EPOCHS=3 BATCH_SIZE=64 bash scripts/method.sh
+DATA_DIR=data/synthetic_dsi OUT_DIR=checkpoints/synthetic_subdsi_depth/derdnet_ensemble EPOCHS=3 BATCH_SIZE=64 ENSEMBLE_SIZE=2 bash scripts/method.sh
 
 DATA_DIR=data/synthetic_dsi_hard BASELINE_OUT_DIR=checkpoints/synthetic_subdsi_hard/argmax bash scripts/baseline.sh
 DATA_DIR=data/synthetic_dsi_hard OUT_DIR=checkpoints/synthetic_subdsi_hard/derdnet EPOCHS=3 BATCH_SIZE=64 bash scripts/method.sh
+DATA_DIR=data/synthetic_dsi_hard OUT_DIR=checkpoints/synthetic_subdsi_hard/derdnet_ensemble EPOCHS=3 BATCH_SIZE=64 ENSEMBLE_SIZE=2 bash scripts/method.sh
 
 bash scripts/evaluate.sh \
-  --run synthetic_subdsi_depth:checkpoints/synthetic_subdsi_depth/derdnet:checkpoints/synthetic_subdsi_depth/argmax \
-  --run synthetic_subdsi_hard:checkpoints/synthetic_subdsi_hard/derdnet:checkpoints/synthetic_subdsi_hard/argmax
+  --run synthetic_subdsi_depth:checkpoints/synthetic_subdsi_depth/derdnet:checkpoints/synthetic_subdsi_depth/argmax:checkpoints/synthetic_subdsi_depth/derdnet_ensemble \
+  --run synthetic_subdsi_hard:checkpoints/synthetic_subdsi_hard/derdnet:checkpoints/synthetic_subdsi_hard/argmax:checkpoints/synthetic_subdsi_hard/derdnet_ensemble
 python validate.py --compare

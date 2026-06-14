@@ -9,6 +9,8 @@
 - Added a harder procedural setting with stronger distractor peaks and higher noise for a `core_claim_plus` follow-up.
 - Implemented the MC-EMVS-style argmax baseline in `baseline/argmax/run_argmax.py`.
 - Implemented method-agnostic evaluation in `eval/`, reading prediction artifacts and writing `scoring/scores.json`.
+- Added optional two-member ensemble training matching the paper's ensemble-learning procedure: two DERD-Net instances train on disjoint training subsets and predictions are averaged at inference.
+- Hardened evaluation so missing expected prediction artifacts fail the run instead of silently producing incomplete scores.
 
 ## Results
 
@@ -23,10 +25,13 @@ GPU job `3c8d65d5-958` completed successfully and passed `python validate.py --c
 
 This supports the paper's core claim at scaled benchmark size and extends it to a harder setting: the actual DERD-Net computation learns depth from local Sub-DSI ray densities and outperforms a direct ray-density argmax baseline while keeping fixed coverage and lightweight parameter count.
 
+An audit on 2026-06-14 found that `reference.json` weighted unexecuted MVSEC/DSEC reference-only tables too heavily and that the evaluator silently skipped missing artifacts. These were fixed before the ensemble rerun: reference-only paper tables now have minimal positive weight, executable procedural targets carry the active score, and missing artifacts raise errors.
+
 ## Remaining
 
 - Future expansion: generate or acquire real MVSEC/DSEC DSIs and reproduce the paper's full cross-validation protocol.
-- Future expansion: implement the paper's multi-pixel DERD-Net variant and two-model ensemble for the completeness claim.
+- Current expansion in progress: rerun both procedural settings with the paper's two-model ensemble-learning variant.
+- Future expansion: implement the paper's multi-pixel DERD-Net variant for the completeness claim.
 - Future expansion: reproduce the paper's pose-noise robustness experiments.
 
 ## Issues
@@ -38,5 +43,5 @@ This supports the paper's core claim at scaled benchmark size and extends it to 
 ## Deviations from Paper
 
 - **Dataset scale:** The paper evaluates on MVSEC indoor_flying and DSEC Zurich_City_04_a DSIs. This first executable gym uses procedurally generated Sub-DSI samples because full DSI generation from raw event datasets is large and not suitable for an initial smoke job. The synthetic data preserves the local ray-density depth-estimation problem and explicitly includes distractor ray peaks so argmax is non-trivial.
-- **Scope:** The implemented run covers the single-pixel DERD-Net variant. The multi-pixel variant, two-model ensemble, real MVSEC/DSEC splits, and pose-noise robustness are documented as future expansion targets.
+- **Scope:** The completed run covers the single-pixel DERD-Net variant. The two-model ensemble is implemented and awaiting the next compute job result. The multi-pixel variant, real MVSEC/DSEC splits, and pose-noise robustness are documented as future expansion targets.
 - **Algorithm:** The core computation is not replaced: the implemented model is the paper's 3D-conv plus GRU Sub-DSI regressor trained with MAE/AdamW.

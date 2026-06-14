@@ -20,7 +20,10 @@ def load_param_count(method_dir: Path) -> float:
 
 
 def evaluate_method(method_dir: Path) -> dict[str, float]:
-    data = np.load(method_dir / "predictions.npz")
+    prediction_path = method_dir / "predictions.npz"
+    if not prediction_path.exists():
+        raise FileNotFoundError(f"Missing prediction artifact: {prediction_path}")
+    data = np.load(prediction_path)
     metrics = depth_metrics(data["prediction"], data["target"], data["valid"] if "valid" in data else None)
     metrics["param_count_k"] = load_param_count(method_dir) / 1000.0
     return metrics
@@ -34,8 +37,8 @@ def main() -> None:
         "--run",
         action="append",
         default=[],
-        metavar="NAME:DERDNET_DIR:ARGMAX_DIR",
-        help="Evaluate one experiment. Can be repeated.",
+        metavar="NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR]",
+        help="Evaluate one experiment. Can be repeated. All listed artifacts must exist.",
     )
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
@@ -43,17 +46,15 @@ def main() -> None:
     runs = args.run or [f"synthetic_subdsi_depth:{args.derdnet_dir}:{args.argmax_dir}"]
     experiments = {}
     for run in runs:
-        try:
-            name, derdnet_dir, argmax_dir = run.split(":", 2)
-        except ValueError as exc:
-            raise SystemExit(f"--run must have NAME:DERDNET_DIR:ARGMAX_DIR format, got: {run}") from exc
+        parts = run.split(":")
+        if len(parts) not in {3, 4}:
+            raise SystemExit(f"--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR] format, got: {run}")
+        name, derdnet_dir, argmax_dir = parts[:3]
         results = {}
-        argmax_path = Path(argmax_dir)
-        derdnet_path = Path(derdnet_dir)
-        if (argmax_path / "predictions.npz").exists():
-            results["argmax_baseline"] = evaluate_method(argmax_path)
-        if (derdnet_path / "predictions.npz").exists():
-            results["derdnet_single_pixel"] = evaluate_method(derdnet_path)
+        results["argmax_baseline"] = evaluate_method(Path(argmax_dir))
+        results["derdnet_single_pixel"] = evaluate_method(Path(derdnet_dir))
+        if len(parts) == 4:
+            results["derdnet_ensemble"] = evaluate_method(Path(parts[3]))
         experiments[name] = {"results": results}
 
     scores = {"experiments": experiments}
