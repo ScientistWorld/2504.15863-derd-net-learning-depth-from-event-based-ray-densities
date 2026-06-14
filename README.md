@@ -53,11 +53,11 @@ The primary claim is that learned local processing of DSIs substantially reduces
 
 ## Metrics
 
-Depth quality is measured with mean absolute error, median absolute error, bad-pixel rate, absolute relative error, log RMSE, SILog, and delta accuracy thresholds. Completeness is measured as the number of selected pixels with valid estimates. Model size is reported as a constraint metric for the reusable benchmark.
+Depth quality is measured with mean absolute error, median absolute error, bad-pixel rate, absolute relative error, log RMSE, SILog, and delta accuracy thresholds. The executable benchmark's primary ranking metric is the relative mean-absolute-error reduction versus the nonlearned DSI argmax baseline, matching the paper's central improvement claim while still reporting raw centimeter errors. Completeness is measured as the number of selected pixels with valid estimates. Model size is reported as a constraint metric for the reusable benchmark.
 
 ## Baselines and Targets
 
-The key baseline is the MC-EMVS/EMVS-style argmax rule: choose the depth level with the largest ray density for each selected pixel. Paper reference targets are stored in `scoring/reference.json` for MVSEC indoor_flying and DSEC Zurich_City_04_a. The first executable benchmark in this workspace is `synthetic_subdsi_depth`, a scaled local ray-density task that tests whether a learned depth estimator can use spatial/depth context to beat argmax under clutter.
+The key baseline is the MC-EMVS/EMVS-style argmax rule: choose the depth level with the largest ray density for each selected pixel. Paper reference targets are stored in `scoring/reference.json` for MVSEC indoor_flying and DSEC Zurich_City_04_a. The primary executable benchmark in this workspace is `mvsec_flying1_subdsi`, which evaluates chronologically held-out samples generated from the DERD-Net authors' released MVSEC indoor_flying1 fused DSI files and official MVSEC ground-truth depth. Procedural Sub-DSI settings remain available as lightweight smoke tests.
 
 ## Evaluation Protocol
 
@@ -130,6 +130,32 @@ Methods write prediction artifacts to `checkpoints/<method>/predictions.npz` wit
 - GPU job `0a681da4-e11` completed successfully and passed `python validate.py --compare`.
 - Scored the paper's two-member ensemble-learning variant on both procedural Sub-DSI settings.
 - The ensemble remains far better than the argmax baseline but underperforms the single DERD-Net on this saturated scaled benchmark, so the milestone remains `core_claim_plus`.
+
+</details>
+
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 34m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 01:29] - method_runs
+- Implemented DERD-Net single-pixel, ensemble, and multi-pixel Sub-DSI training paths.
+- Verified the actual DERD-Net computation runs end to end on procedural Sub-DSI data.
+- Added the real MVSEC indoor_flying1 Sub-DSI builder and prepared a compute job to test the core claim on official data.
+
+### [2026-06-14 02:30] - method_runs
+- Audited the continuation workspace and kept the milestone at `method_runs` because completed scores were procedural only.
+- Replaced active synthetic scoring targets with paper-reported MVSEC/DSEC references and fixed the executable MVSEC split to use non-adjacent chronological blocks.
+- Prepared a real MVSEC job to test whether DERD-Net beats the argmax ray-density baseline on held-out official data.
+
+### [2026-06-14 02:56] - core_claim
+- Job `49eb7228-2ae` completed successfully on one GPU and passed `python validate.py --compare`.
+- Built a real MVSEC indoor_flying1 held-out Sub-DSI benchmark from 205 released fused DSI files: 42,405 train samples, 9,722 validation samples, and 13,285 test samples.
+- DERD-Net single-pixel and ensemble variants reduced held-out mean absolute error from the argmax baseline's 128.22 cm to 19.97 cm and 19.85 cm, respectively.
+- The multi-pixel DERD-Net variant also beat the baseline at 22.86 cm MAE while increasing unique scored output coverage from 8,468 to 17,926 points.
 
 </details>
 

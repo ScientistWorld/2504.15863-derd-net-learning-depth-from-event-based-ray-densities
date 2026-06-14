@@ -21,4 +21,4 @@
 - The multi-pixel DERD-Net variant also beat the baseline at 22.86 cm MAE while increasing unique scored output coverage from 8,468 to 17,926 points.
 
 ## Stop Justification
-- Reproduction has reached `core_claim`: the paper's actual local Sub-DSI DERD-Net computation runs on official MVSEC-derived data and supports the central claim that learned event ray-density depth regression outperforms direct density-maximum depth selection under the tracked lightweight/coverage constraints. Higher milestones would require adding more MVSEC sequences, DSEC, or pose-noise robustness experiments.
+- Completed at milestone `core_claim`.
