@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -19,6 +19,13 @@
 - Mean absolute normalized depth error improved from 0.1561 for argmax to 0.0078 for DERD-Net.
 - Bad-pixel rate at 0.05 normalized depth improved from 46.95% for argmax to 0.00% for DERD-Net.
 - Constraint metrics were preserved: both methods evaluated 2,000 selected points, and DERD-Net remained lightweight at 70.913k parameters.
+
+### [2026-06-14 01:45] - core_claim_plus
+- Expanded GPU job completed with exit code 0 and passed `python validate.py --compare`.
+- Added a harder procedural Sub-DSI setting with stronger distractors and weaker coherent ridge signal.
+- On the hard setting, DERD-Net improved mean absolute normalized depth error from 0.2345 for argmax to 0.0044.
+- On the hard setting, bad-pixel rate improved from 71.00% for argmax to 0.05% for DERD-Net.
+- The same fixed-coverage and lightweight-model constraints were preserved: 2,000 selected points and 70.913k DERD-Net parameters.
 
 ## Stop Justification
 - Not stopped.

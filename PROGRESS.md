@@ -12,25 +12,28 @@
 
 ## Results
 
-GPU job `3c8d65d5-958` completed successfully and passed `python validate.py --compare`.
+GPU job `3c8d65d5-958` completed successfully and passed `python validate.py --compare`. GPU job `19d0f5c1-9eb` expanded the run to both procedural settings and also passed `python validate.py --compare`.
 
 | Experiment | Method | Mean Abs Error (norm) | Bad Pix 0.05 (%) | Abs Rel (%) | SILog x100 | Points | Params (k) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | synthetic_subdsi_depth | argmax_baseline | 0.1561 | 46.95 | 50.05 | 66.99 | 2000 | 0.000 |
 | synthetic_subdsi_depth | derdnet_single_pixel | 0.0078 | 0.00 | 3.05 | 4.06 | 2000 | 70.913 |
+| synthetic_subdsi_hard | argmax_baseline | 0.2345 | 71.00 | 74.68 | 81.51 | 2000 | 0.000 |
+| synthetic_subdsi_hard | derdnet_single_pixel | 0.0044 | 0.05 | 1.68 | 3.67 | 2000 | 70.913 |
 
-This supports the paper's core claim at scaled benchmark size: the actual DERD-Net computation learns depth from local Sub-DSI ray densities and outperforms a direct ray-density argmax baseline while keeping fixed coverage and lightweight parameter count.
+This supports the paper's core claim at scaled benchmark size and extends it to a harder setting: the actual DERD-Net computation learns depth from local Sub-DSI ray densities and outperforms a direct ray-density argmax baseline while keeping fixed coverage and lightweight parameter count.
 
 ## Remaining
 
-- Run the expanded job with both `synthetic_subdsi_depth` and `synthetic_subdsi_hard` to test whether the improvement persists under stronger distractors.
 - Future expansion: generate or acquire real MVSEC/DSEC DSIs and reproduce the paper's full cross-validation protocol.
+- Future expansion: implement the paper's multi-pixel DERD-Net variant and two-model ensemble for the completeness claim.
+- Future expansion: reproduce the paper's pose-noise robustness experiments.
 
 ## Issues
 
 - The original MVSEC/DSEC raw datasets are public but large, and the paper's release does not bundle full DSI files. The official repository is notebook-oriented, so this workspace wraps the method into reusable scripts.
 - PyTorch is not installed on the login environment, so model execution is deferred to the compute container.
-- The first smoke job used the scaled procedural data rather than real MVSEC/DSEC DSIs, so the current milestone is limited to `core_claim`.
+- The completed jobs use scaled procedural data rather than real MVSEC/DSEC DSIs, so the current milestone is limited to `core_claim_plus`.
 
 ## Deviations from Paper
 
