@@ -6,7 +6,7 @@ For the primary benchmark, use the MVSEC indoor_flying1 Sub-DSI splits produced 
 
 ## Prediction Format
 
-Write predictions to `checkpoints/<method>/predictions.npz` with `prediction`, `target`, and optional `valid` arrays. `scripts/evaluate.sh` must remain method-agnostic and must not import from the submitted method.
+Write predictions to `checkpoints/<method>/predictions.npz` with a `prediction` array and optional `valid` mask. Labels and coordinates are read by the evaluator from the fixed benchmark data; if a method artifact includes target arrays, they are ignored for scoring. `scripts/evaluate.sh` must remain method-agnostic and must not import from the submitted method.
 
 ## Model Scale
 
