@@ -22,5 +22,10 @@
 - Fixed evaluation to fail on missing expected artifacts instead of silently skipping methods.
 - Added the paper's two-member ensemble-learning variant and prepared a compute job to verify it on both procedural Sub-DSI settings.
 
+### [2026-06-14 01:25] - core_claim_plus
+- GPU job `0a681da4-e11` completed successfully and passed `python validate.py --compare`.
+- Scored the paper's two-member ensemble-learning variant on both procedural Sub-DSI settings.
+- The ensemble remains far better than the argmax baseline but underperforms the single DERD-Net on this saturated scaled benchmark, so the milestone remains `core_claim_plus`.
+
 ## Stop Justification
-- Current verified milestone remains `core_claim_plus` pending the ensemble verification job. Real MVSEC/DSEC DSI generation, multi-pixel outputs, and pose-noise studies remain documented future extensions.
+- Current verified milestone is `core_claim_plus`. Real MVSEC/DSEC DSI generation, multi-pixel outputs, pose-noise studies, and a less saturated ensemble-improvement test remain documented future extensions.

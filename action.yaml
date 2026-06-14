@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Audit fixes plus ensemble verification job: rerun both procedural Sub-DSI benchmarks, train single DERD-Net and two-member disjoint-subset ensemble, evaluate all artifacts, and validate scores."
+notes: "Job 0a681da4-e11 passed. Single DERD-Net supports the core claim on two procedural Sub-DSI settings; the paper's two-member ensemble path is implemented and scored but does not improve over single DERD-Net on this scaled benchmark, so the verified milestone remains core_claim_plus."
