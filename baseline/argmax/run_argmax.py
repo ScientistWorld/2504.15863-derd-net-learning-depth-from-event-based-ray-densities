@@ -24,8 +24,18 @@ def main() -> None:
         target=data["targets"].astype(np.float32),
         valid=np.ones_like(data["targets"], dtype=bool),
     )
+    dataset_metadata_path = args.data_dir / "metadata.json"
+    dataset_metadata = json.loads(dataset_metadata_path.read_text()) if dataset_metadata_path.exists() else {}
     (args.output_dir / "metadata.json").write_text(
-        json.dumps({"method": "argmax_baseline", "param_count": 0}, indent=2) + "\n"
+        json.dumps(
+            {
+                "method": "argmax_baseline",
+                "param_count": 0,
+                "depth_range_m": dataset_metadata.get("depth_range_m"),
+            },
+            indent=2,
+        )
+        + "\n"
     )
 
 

@@ -2,7 +2,7 @@
 
 ## Research Problem
 
-Improve event-camera depth estimation from local ray-density evidence produced by multi-view event accumulation. The core question is how to extract metric depth from sparse, noisy DSI-like volumes more accurately than a per-pixel maximum-count rule while preserving sparse, local, low-complexity inference.
+Improve event-camera depth estimation from local ray-density evidence produced by multi-view event accumulation. The core question is how to extract metric depth from sparse, noisy DSI/Sub-DSI volumes more accurately than a per-pixel maximum-count rule while preserving sparse, local, low-complexity inference on real event-camera sequences.
 
 ## Core Contribution
 
@@ -10,7 +10,7 @@ The paper's contribution is learned local processing of event-ray density volume
 
 ## Approach Scope
 
-Scientists may alter the local network architecture, loss, training schedule, data augmentation, uncertainty handling, ensemble strategy, or local pixel selection policy. They may also add multi-pixel output variants or robustness tests, as long as the method remains a local DSI depth estimator and uses the same evaluation artifacts.
+Scientists may alter the local network architecture, loss, training schedule, data augmentation, uncertainty handling, ensemble strategy, or local pixel selection policy. They may also add multi-pixel output variants or robustness tests, as long as the method remains a local DSI depth estimator and uses the same MVSEC/generated evaluation artifacts.
 
 ## Out of Bounds
 

@@ -6,7 +6,7 @@ Depth quality is measured with mean absolute error, median absolute error, bad-p
 
 ## Baselines and Targets
 
-The key baseline is the MC-EMVS/EMVS-style argmax rule: choose the depth level with the largest ray density for each selected pixel. Paper reference targets are stored in `scoring/reference.json` for MVSEC indoor_flying and DSEC Zurich_City_04_a. The first executable benchmark in this workspace is `synthetic_subdsi_depth`, a scaled local ray-density task that tests whether a learned depth estimator can use spatial/depth context to beat argmax under clutter.
+The key baseline is the MC-EMVS/EMVS-style argmax rule: choose the depth level with the largest ray density for each selected pixel. Paper reference targets are stored in `scoring/reference.json` for MVSEC indoor_flying and DSEC Zurich_City_04_a. The primary executable benchmark in this workspace is `mvsec_flying1_subdsi`, which evaluates held-out samples generated from the DERD-Net authors' released MVSEC indoor_flying1 fused DSI files and official MVSEC ground-truth depth. Procedural Sub-DSI settings remain available as lightweight smoke tests.
 
 ## Evaluation Protocol
 

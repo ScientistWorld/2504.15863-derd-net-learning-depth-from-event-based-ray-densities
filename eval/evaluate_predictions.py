@@ -19,12 +19,28 @@ def load_param_count(method_dir: Path) -> float:
     return float(json.loads(meta_path.read_text()).get("param_count", float("nan")))
 
 
+def load_depth_range(method_dir: Path) -> tuple[float, float] | None:
+    meta_path = method_dir / "metadata.json"
+    if not meta_path.exists():
+        return None
+    meta = json.loads(meta_path.read_text())
+    depth_range = meta.get("depth_range_m")
+    if depth_range is None:
+        return None
+    return float(depth_range[0]), float(depth_range[1])
+
+
 def evaluate_method(method_dir: Path) -> dict[str, float]:
     prediction_path = method_dir / "predictions.npz"
     if not prediction_path.exists():
         raise FileNotFoundError(f"Missing prediction artifact: {prediction_path}")
     data = np.load(prediction_path)
-    metrics = depth_metrics(data["prediction"], data["target"], data["valid"] if "valid" in data else None)
+    metrics = depth_metrics(
+        data["prediction"],
+        data["target"],
+        data["valid"] if "valid" in data else None,
+        depth_range_m=load_depth_range(method_dir),
+    )
     metrics["param_count_k"] = load_param_count(method_dir) / 1000.0
     return metrics
 
@@ -37,7 +53,7 @@ def main() -> None:
         "--run",
         action="append",
         default=[],
-        metavar="NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR]",
+        metavar="NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR]",
         help="Evaluate one experiment. Can be repeated. All listed artifacts must exist.",
     )
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
@@ -47,14 +63,20 @@ def main() -> None:
     experiments = {}
     for run in runs:
         parts = run.split(":")
-        if len(parts) not in {3, 4}:
-            raise SystemExit(f"--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR] format, got: {run}")
+        if len(parts) not in {3, 4, 5}:
+            raise SystemExit(
+                "--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR] "
+                f"format, got: {run}"
+            )
         name, derdnet_dir, argmax_dir = parts[:3]
         results = {}
         results["argmax_baseline"] = evaluate_method(Path(argmax_dir))
         results["derdnet_single_pixel"] = evaluate_method(Path(derdnet_dir))
         if len(parts) == 4:
             results["derdnet_ensemble"] = evaluate_method(Path(parts[3]))
+        if len(parts) == 5:
+            results["derdnet_ensemble"] = evaluate_method(Path(parts[3]))
+            results["derdnet_multi_pixel"] = evaluate_method(Path(parts[4]))
         experiments[name] = {"results": results}
 
     scores = {"experiments": experiments}

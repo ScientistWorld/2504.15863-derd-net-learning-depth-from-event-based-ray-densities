@@ -32,12 +32,14 @@
 
 ## Data
 - [x] Procedural data generator implemented in `data/`
+- [x] Official MVSEC indoor_flying1 GT and released fused DSI downloads scripted
+- [x] Real MVSEC Sub-DSI dataset builder implemented in `data/`
 - [x] No pretrained models required for default job
 
 ## Milestones
 - [x] `method_runs`
-- [x] `core_claim`
-- [x] `core_claim_plus`
+- [ ] `core_claim`
+- [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

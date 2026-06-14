@@ -32,6 +32,7 @@ data/downloads/
 method/upstream/
 data/synthetic_dsi/
 data/synthetic_dsi_hard/
+data/mvsec_flying1_dsi/
 
 # Container artifacts (multi-GB)
 environment/container.sif
@@ -96,6 +97,8 @@ AGENTS.md
 CLAUDE.md
 
 # Python package / build directories (agents install under many names)
+__pycache__/
+*.pyc
 .python_packages/
 .cache/
 # Pip cache variants (beyond .cache/)

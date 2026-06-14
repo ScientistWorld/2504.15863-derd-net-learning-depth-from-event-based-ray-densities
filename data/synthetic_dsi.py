@@ -41,6 +41,7 @@ def make_split(
 
     sub_dsis = np.empty((num_samples, depth_planes, patch_size, patch_size), dtype=np.float32)
     targets = np.empty((num_samples,), dtype=np.float32)
+    targets_3x3 = np.empty((num_samples, 9), dtype=np.float32)
     argmax_depth = np.empty((num_samples,), dtype=np.float32)
 
     min_plane, max_plane = 8, depth_planes - 9
@@ -51,6 +52,12 @@ def make_split(
         slope_x = rng.normal(0.0, 0.32)
         slope_y = rng.normal(0.0, 0.32)
         local_plane = true_plane + slope_x * (xx - center) + slope_y * (yy - center)
+        local_plane = np.clip(local_plane, min_plane, max_plane)
+        neighborhood = local_plane[
+            int(center) - 1 : int(center) + 2,
+            int(center) - 1 : int(center) + 2,
+        ]
+        targets_3x3[i] = (neighborhood.reshape(-1) / (depth_planes - 1)).astype(np.float32)
         sigma = rng.uniform(1.15, 2.0)
         true_ridge = np.exp(-((z - local_plane[None, :, :]) ** 2) / (2 * sigma**2)) * spatial
 
@@ -87,7 +94,12 @@ def make_split(
         sub_dsis[i] = volume
         argmax_depth[i] = int(np.argmax(volume[:, patch_size // 2, patch_size // 2])) / (depth_planes - 1)
 
-    return {"sub_dsis": sub_dsis, "targets": targets, "argmax_depth": argmax_depth}
+    return {
+        "sub_dsis": sub_dsis,
+        "targets": targets,
+        "targets_3x3": targets_3x3,
+        "argmax_depth": argmax_depth,
+    }
 
 
 def write_dataset(

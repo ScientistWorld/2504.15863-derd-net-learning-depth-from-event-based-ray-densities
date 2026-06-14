@@ -1,5 +1,5 @@
 #!/bin/bash
-# End-to-end reproduction for the available Sub-DSI benchmark settings.
+# End-to-end reproduction for the MVSEC Sub-DSI benchmark.
 
 set -euo pipefail
 cd /home/user
