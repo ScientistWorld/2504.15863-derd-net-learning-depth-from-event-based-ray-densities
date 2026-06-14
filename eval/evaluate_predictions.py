@@ -30,16 +30,33 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--derdnet-dir", type=Path, default=Path("checkpoints/derdnet"))
     parser.add_argument("--argmax-dir", type=Path, default=Path("checkpoints/argmax"))
+    parser.add_argument(
+        "--run",
+        action="append",
+        default=[],
+        metavar="NAME:DERDNET_DIR:ARGMAX_DIR",
+        help="Evaluate one experiment. Can be repeated.",
+    )
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
-    results = {}
-    if (args.argmax_dir / "predictions.npz").exists():
-        results["argmax_baseline"] = evaluate_method(args.argmax_dir)
-    if (args.derdnet_dir / "predictions.npz").exists():
-        results["derdnet_single_pixel"] = evaluate_method(args.derdnet_dir)
+    runs = args.run or [f"synthetic_subdsi_depth:{args.derdnet_dir}:{args.argmax_dir}"]
+    experiments = {}
+    for run in runs:
+        try:
+            name, derdnet_dir, argmax_dir = run.split(":", 2)
+        except ValueError as exc:
+            raise SystemExit(f"--run must have NAME:DERDNET_DIR:ARGMAX_DIR format, got: {run}") from exc
+        results = {}
+        argmax_path = Path(argmax_dir)
+        derdnet_path = Path(derdnet_dir)
+        if (argmax_path / "predictions.npz").exists():
+            results["argmax_baseline"] = evaluate_method(argmax_path)
+        if (derdnet_path / "predictions.npz").exists():
+            results["derdnet_single_pixel"] = evaluate_method(derdnet_path)
+        experiments[name] = {"results": results}
 
-    scores = {"experiments": {"synthetic_subdsi_depth": {"results": results}}}
+    scores = {"experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
     print(json.dumps(scores, indent=2, sort_keys=True))

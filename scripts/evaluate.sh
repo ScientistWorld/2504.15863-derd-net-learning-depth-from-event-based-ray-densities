@@ -7,4 +7,5 @@ cd /home/user
 python -m eval.evaluate_predictions \
   --derdnet-dir "${DERDNET_DIR:-checkpoints/derdnet}" \
   --argmax-dir "${ARGMAX_DIR:-checkpoints/argmax}" \
-  --output scoring/scores.json
+  --output scoring/scores.json \
+  "$@"

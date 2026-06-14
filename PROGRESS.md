@@ -6,23 +6,31 @@
 - Official notebook repository was inspected for architecture details, then excluded from git because it is an upstream fetched resource.
 - Implemented DERD-Net's single-pixel architecture in `method/derdnet/model.py`: normalized Sub-DSI input, 3D convolution, depth-axis GRU, dense regression head.
 - Implemented a procedural Sub-DSI benchmark in `data/synthetic_dsi.py` that creates noisy ray-density volumes with distractor peaks.
+- Added a harder procedural setting with stronger distractor peaks and higher noise for a `core_claim_plus` follow-up.
 - Implemented the MC-EMVS-style argmax baseline in `baseline/argmax/run_argmax.py`.
 - Implemented method-agnostic evaluation in `eval/`, reading prediction artifacts and writing `scoring/scores.json`.
 
 ## Results
 
-No compute job has completed yet. `scripts/run.sh` is prepared to generate data, train for 3 epochs, run the argmax baseline, evaluate, and validate scores.
+GPU job `3c8d65d5-958` completed successfully and passed `python validate.py --compare`.
+
+| Experiment | Method | Mean Abs Error (norm) | Bad Pix 0.05 (%) | Abs Rel (%) | SILog x100 | Points | Params (k) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| synthetic_subdsi_depth | argmax_baseline | 0.1561 | 46.95 | 50.05 | 66.99 | 2000 | 0.000 |
+| synthetic_subdsi_depth | derdnet_single_pixel | 0.0078 | 0.00 | 3.05 | 4.06 | 2000 | 70.913 |
+
+This supports the paper's core claim at scaled benchmark size: the actual DERD-Net computation learns depth from local Sub-DSI ray densities and outperforms a direct ray-density argmax baseline while keeping fixed coverage and lightweight parameter count.
 
 ## Remaining
 
-- Run the submitted GPU smoke job and inspect `scoring/scores.json`.
-- If DERD-Net does not clearly beat argmax on the procedural Sub-DSI benchmark, adjust the benchmark difficulty or training settings without changing the paper's algorithm.
+- Run the expanded job with both `synthetic_subdsi_depth` and `synthetic_subdsi_hard` to test whether the improvement persists under stronger distractors.
 - Future expansion: generate or acquire real MVSEC/DSEC DSIs and reproduce the paper's full cross-validation protocol.
 
 ## Issues
 
 - The original MVSEC/DSEC raw datasets are public but large, and the paper's release does not bundle full DSI files. The official repository is notebook-oriented, so this workspace wraps the method into reusable scripts.
 - PyTorch is not installed on the login environment, so model execution is deferred to the compute container.
+- The first smoke job used the scaled procedural data rather than real MVSEC/DSEC DSIs, so the current milestone is limited to `core_claim`.
 
 ## Deviations from Paper
 

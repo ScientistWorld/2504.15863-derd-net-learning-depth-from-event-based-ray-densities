@@ -31,6 +31,7 @@ data/downloads/
 !data/downloads/.gitkeep
 method/upstream/
 data/synthetic_dsi/
+data/synthetic_dsi_hard/
 
 # Container artifacts (multi-GB)
 environment/container.sif

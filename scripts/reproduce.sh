@@ -1,11 +1,8 @@
 #!/bin/bash
-# End-to-end reproduction on the default Sub-DSI benchmark.
+# End-to-end reproduction for the available Sub-DSI benchmark settings.
 
 set -euo pipefail
 cd /home/user
 
 bash scripts/download.sh
-python data/synthetic_dsi.py --output-dir "${DATA_DIR:-data/synthetic_dsi}"
-bash scripts/baseline.sh
-bash scripts/method.sh
-bash scripts/evaluate.sh
+bash scripts/run.sh

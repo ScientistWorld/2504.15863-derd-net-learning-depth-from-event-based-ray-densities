@@ -8,8 +8,8 @@
 
 ## Scoring
 - [x] `scoring/reference.json`
-- [ ] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json`
+- [x] Workspace validated via `python validate.py`
+- [x] `scoring/scores.json`
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -35,8 +35,8 @@
 - [x] No pretrained models required for default job
 
 ## Milestones
-- [ ] `method_runs`
-- [ ] `core_claim`
+- [x] `method_runs`
+- [x] `core_claim`
 - [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
