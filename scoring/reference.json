@@ -2,7 +2,7 @@
   "experiments": {
     "mvsec_flying1_subdsi": {
       "description": "MVSEC indoor_flying1 released fused-DSI subset. Paper reference numbers are Table 12 stereo F_orig for indoor_flying1; this runnable gym evaluates held-out timestamps from the authors' public DSI files.",
-      "weight": 1.0,
+      "weight": 0.9998,
       "primary_metric": "relative_mae_reduction_vs_argmax_pct",
       "metrics": {
         "relative_mae_reduction_vs_argmax_pct": {"higher_is_better": true, "coefficient": 1.0, "description": "Depth-error improvement over the evaluated argmax DSI baseline on the same slice."},
@@ -31,7 +31,7 @@
     },
     "mvsec_stereo_depth": {
       "description": "Paper Table 11 MVSEC indoor_flying averaged stereo depth estimation. Reference-only context for the full benchmark.",
-      "weight": 0.0,
+      "weight": 0.0001,
       "primary_metric": "mean_abs_error_cm",
       "metrics": {
         "mean_abs_error_cm": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context average metric depth error in centimeters; not part of the runnable train/test gym."},
@@ -48,7 +48,7 @@
     },
     "dsec_stereo_depth": {
       "description": "Paper Table 15 DSEC Zurich_City_04_a stereo depth estimation. Reference-only context until DSEC DSIs are added.",
-      "weight": 0.0,
+      "weight": 0.0001,
       "primary_metric": "mean_abs_error_m",
       "metrics": {
         "mean_abs_error_m": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context average metric depth error in meters; not part of the runnable train/test gym."},

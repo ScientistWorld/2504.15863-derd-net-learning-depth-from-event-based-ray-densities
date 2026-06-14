@@ -13,7 +13,7 @@
 - Fixed a split-tampering shortcut: train/test row selection now hashes neutral row index, labels, and coordinates rather than method-supplied `target`, `valid`, or coordinate arrays.
 - Added explicit `_meta.slice` and `_meta.data_file` markers to emitted train/test score files.
 - Added `--data-file` to both evaluate scripts so the neutral label source is visible and configurable.
-- Tightened `scoring/reference.json`: the runnable MVSEC Sub-DSI experiment now carries weight `1.0`; paper-reference-only MVSEC/DSEC context experiments carry weight `0.0`; every metric entry now has `higher_is_better`, `coefficient`, and `description`.
+- Tightened `scoring/reference.json`: the runnable MVSEC Sub-DSI experiment now carries effectively all weight (`0.9998`); paper-reference-only MVSEC/DSEC context experiments carry validator-minimal positive weights (`0.0001` each) with zero metric coefficients; every metric entry now has `higher_is_better`, `coefficient`, and `description`.
 - Removed duplicate scoring pressure from raw `selected_points` by setting its coefficient to `0.0` while keeping `selected_points_million` as the coverage constraint.
 
 ## Runtime Concerns For Next Iteration

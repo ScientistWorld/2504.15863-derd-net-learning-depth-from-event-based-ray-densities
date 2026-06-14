@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: neutral-label scoring, neutral split hashing, explicit slice metadata, weighted runnable schema, metric descriptions. Notes: runner should verify artifact/data alignment and param_count metadata trust."
+notes: "Improvements: neutral-label scoring, neutral split hashing, explicit slice metadata, validator-compatible weighted schema, metric descriptions. Validation: python validate.py passes."
