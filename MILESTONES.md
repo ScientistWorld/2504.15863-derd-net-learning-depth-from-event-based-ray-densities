@@ -28,4 +28,4 @@
 - The ensemble remains far better than the argmax baseline but underperforms the single DERD-Net on this saturated scaled benchmark, so the milestone remains `core_claim_plus`.
 
 ## Stop Justification
-- Current verified milestone is `core_claim_plus`. Real MVSEC/DSEC DSI generation, multi-pixel outputs, pose-noise studies, and a less saturated ensemble-improvement test remain documented future extensions.
+- Completed at milestone `core_claim_plus`.
