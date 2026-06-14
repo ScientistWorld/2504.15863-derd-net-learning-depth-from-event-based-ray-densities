@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Evaluate the held-out test slice from prediction artifacts.
 
-The test slice mirrors eval/train but reads scoring/scores_train.json when it
-exists so the held-out pass scores the same experiment and method keys.
+The test slice mirrors eval/train but reads neutral dataset labels instead of
+trusting method-owned prediction artifacts for targets or coordinates.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ SLICE_SEED = 250415863
 DEFAULT_EXPERIMENT = "mvsec_flying1_subdsi"
 DEFAULT_DERDNET_DIR = Path("checkpoints/mvsec_flying1_subdsi/derdnet")
 DEFAULT_ARGMAX_DIR = Path("checkpoints/mvsec_flying1_subdsi/argmax")
+DEFAULT_DATA_FILE = Path("data/mvsec_flying1_dsi/test.npz")
 
 CANONICAL_METHOD_NAMES = {
     "argmax": "argmax_baseline",
@@ -129,17 +130,15 @@ def _hash_row(parts: list[np.ndarray]) -> int:
     return int.from_bytes(digest.digest(), "little", signed=False)
 
 
-def split_indices(data: np.lib.npyio.NpzFile) -> np.ndarray:
-    length = int(data["prediction"].shape[0])
+def split_indices(prediction: np.ndarray, reference: dict[str, np.ndarray]) -> np.ndarray:
+    length = int(prediction.shape[0])
     if length < 2:
         raise ValueError(f"Need at least two prediction rows to create train/test slices, got {length}")
 
-    signature_arrays = []
+    signature_arrays = [np.arange(length, dtype=np.int64).reshape(length, 1)]
     for key in ("coords", "coords_3x3", "target", "valid"):
-        if key in data and data[key].shape[:1] == data["prediction"].shape[:1]:
-            signature_arrays.append(data[key].reshape(length, -1))
-    if not signature_arrays:
-        signature_arrays.append(np.arange(length, dtype=np.int64).reshape(length, 1))
+        if key in reference and reference[key].shape[:1] == prediction.shape[:1]:
+            signature_arrays.append(reference[key].reshape(length, -1))
 
     codes = np.fromiter(
         (_hash_row([signature[i] for signature in signature_arrays]) for i in range(length)),
@@ -154,15 +153,47 @@ def split_indices(data: np.lib.npyio.NpzFile) -> np.ndarray:
     return np.sort(selected)
 
 
-def load_sliced_prediction(method_dir: Path) -> dict[str, np.ndarray]:
+def load_reference_arrays(data_file: Path, prediction_shape: tuple[int, ...]) -> dict[str, np.ndarray]:
+    if not data_file.exists():
+        raise FileNotFoundError(f"Missing reference data file for labels and coordinates: {data_file}")
+    with np.load(data_file) as data:
+        multi_pixel = len(prediction_shape) >= 2 and prediction_shape[-1] == 9
+        target_key = "targets_3x3" if multi_pixel and "targets_3x3" in data else "targets"
+        reference = {
+            "target": data[target_key],
+            "valid": np.ones_like(data[target_key], dtype=bool),
+        }
+        if "coords" in data:
+            reference["coords"] = data["coords"]
+        if multi_pixel and "coords_3x3" in data:
+            reference["coords_3x3"] = data["coords_3x3"]
+    if reference["target"].shape != prediction_shape:
+        raise ValueError(
+            f"Prediction shape {prediction_shape} does not match neutral target shape "
+            f"{reference['target'].shape} from {data_file}"
+        )
+    return reference
+
+
+def load_sliced_prediction(method_dir: Path, data_file: Path) -> dict[str, np.ndarray]:
     prediction_path = method_dir / "predictions.npz"
     if not prediction_path.exists():
         raise FileNotFoundError(f"Missing prediction artifact: {prediction_path}")
     with np.load(prediction_path) as data:
         prediction = data["prediction"]
-        indices = split_indices(data)
-        sliced = {}
+        reference = load_reference_arrays(data_file, prediction.shape)
+        indices = split_indices(prediction, reference)
+        sliced = {"prediction": prediction[indices]}
+        for key, value in reference.items():
+            if value.shape[:1] != prediction.shape[:1]:
+                raise ValueError(
+                    f"Reference array '{key}' length {value.shape[:1]} does not match prediction length "
+                    f"{prediction.shape[:1]}"
+                )
+            sliced[key] = value[indices]
         for key in data.files:
+            if key in {"prediction", "target", "valid", "coords", "coords_3x3"}:
+                continue
             value = data[key]
             if value.shape[:1] == prediction.shape[:1]:
                 sliced[key] = value[indices]
@@ -171,8 +202,8 @@ def load_sliced_prediction(method_dir: Path) -> dict[str, np.ndarray]:
     return sliced
 
 
-def evaluate_method(method_dir: Path) -> dict[str, float]:
-    data = load_sliced_prediction(method_dir)
+def evaluate_method(method_dir: Path, data_file: Path) -> dict[str, float]:
+    data = load_sliced_prediction(method_dir, data_file)
     metrics = depth_metrics(
         data["prediction"],
         data["target"],
@@ -314,6 +345,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--derdnet-dir", type=Path, default=DEFAULT_DERDNET_DIR)
     parser.add_argument("--argmax-dir", type=Path, default=DEFAULT_ARGMAX_DIR)
+    parser.add_argument("--data-file", type=Path, default=DEFAULT_DATA_FILE)
     parser.add_argument(
         "--run",
         action="append",
@@ -330,11 +362,11 @@ def main() -> None:
 
     experiments = {}
     for experiment_name, method_dirs in runs.items():
-        results = {method_name: evaluate_method(method_dir) for method_name, method_dir in method_dirs.items()}
+        results = {method_name: evaluate_method(method_dir, args.data_file) for method_name, method_dir in method_dirs.items()}
         add_relative_improvement_metrics(results)
         experiments[experiment_name] = {"results": results}
 
-    scores = {"experiments": experiments}
+    scores = {"_meta": {"slice": SLICE_NAME, "data_file": str(args.data_file)}, "experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
     print(json.dumps(scores, indent=2, sort_keys=True))
