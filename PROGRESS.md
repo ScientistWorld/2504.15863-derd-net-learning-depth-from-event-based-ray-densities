@@ -37,14 +37,14 @@ The ensemble implementation reproduces the paper's disjoint-subset two-network a
 
 GPU job `49eb7228-2ae` completed the real MVSEC `mvsec_flying1_subdsi` experiment and passed `python validate.py --compare`. It built samples from all 205 released fused indoor_flying1 DSI files, using non-adjacent chronological blocks with 42,405 train samples, 9,722 validation samples, and 13,285 test samples.
 
-| Experiment | Method | Mean Abs Error (cm) | Median Abs Error (cm) | Bad Pix (%) | Abs Rel (%) | Delta 1.25 (%) | Unique Points | Params (k) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| mvsec_flying1_subdsi | argmax_baseline | 128.22 | 83.78 | 36.70 | 79.35 | 26.65 | 8,468 | 0.000 |
-| mvsec_flying1_subdsi | derdnet_single_pixel | 19.97 | 11.30 | 2.42 | 8.23 | 93.14 | 8,468 | 70.913 |
-| mvsec_flying1_subdsi | derdnet_ensemble | 19.85 | 10.59 | 2.45 | 8.38 | 92.83 | 8,468 | 141.826 |
-| mvsec_flying1_subdsi | derdnet_multi_pixel | 22.86 | 13.53 | 3.01 | 9.16 | 91.94 | 17,926 | 71.721 |
+| Experiment | Method | MAE Reduction vs Argmax (%) | Mean Abs Error (cm) | Median Abs Error (cm) | Bad Pix (%) | Abs Rel (%) | Delta 1.25 (%) | Unique Points | Params (k) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mvsec_flying1_subdsi | argmax_baseline | - | 128.22 | 83.78 | 36.70 | 79.35 | 26.65 | 8,468 | 0.000 |
+| mvsec_flying1_subdsi | derdnet_single_pixel | 84.43 | 19.97 | 11.30 | 2.42 | 8.23 | 93.14 | 8,468 | 70.913 |
+| mvsec_flying1_subdsi | derdnet_ensemble | 84.52 | 19.85 | 10.59 | 2.45 | 8.38 | 92.83 | 8,468 | 141.826 |
+| mvsec_flying1_subdsi | derdnet_multi_pixel | 82.17 | 22.86 | 13.53 | 3.01 | 9.16 | 91.94 | 17,926 | 71.721 |
 
-The real-data results support the core claim: the implemented DERD-Net computation substantially improves held-out MVSEC depth accuracy over the direct ray-density argmax baseline, while the scoring file also tracks parameter count and sparse-output coverage constraints. Absolute errors are worse than the paper's Table 12 numbers because this gym uses a reduced public indoor_flying1 DSI subset with a same-sequence chronological split and much sparser sampled evaluation points, but the relative effect is large and comes from the paper's actual method rather than a surrogate.
+The real-data results support the core claim: the implemented DERD-Net computation substantially improves held-out MVSEC depth accuracy over the direct ray-density argmax baseline, while the scoring file also tracks parameter count and sparse-output coverage constraints. The executable primary metric is relative MAE reduction versus the evaluated argmax baseline; raw centimeter errors remain reported as secondary metrics. Absolute errors are worse than the paper's Table 12 numbers because this gym uses a reduced public indoor_flying1 DSI subset with a same-sequence chronological split and much sparser sampled evaluation points, but the relative effect is large and comes from the paper's actual method rather than a surrogate.
 
 ## Remaining
 

@@ -62,6 +62,22 @@ def evaluate_method(method_dir: Path) -> dict[str, float]:
     return metrics
 
 
+def add_relative_improvement_metrics(results: dict[str, dict[str, float]]) -> None:
+    """Add claim-level metrics derived from evaluated baseline and method outputs."""
+    baseline = results.get("argmax_baseline")
+    if not baseline:
+        return
+    baseline_mae = baseline.get("mean_abs_error_cm")
+    if not isinstance(baseline_mae, (int, float)) or baseline_mae <= 0:
+        return
+    for method_name, metrics in results.items():
+        if method_name == "argmax_baseline":
+            continue
+        mae = metrics.get("mean_abs_error_cm")
+        if isinstance(mae, (int, float)):
+            metrics["relative_mae_reduction_vs_argmax_pct"] = float((baseline_mae - mae) / baseline_mae * 100.0)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--derdnet-dir", type=Path, default=Path("checkpoints/mvsec_flying1_subdsi/derdnet"))
@@ -94,6 +110,7 @@ def main() -> None:
         if len(parts) == 5:
             results["derdnet_ensemble"] = evaluate_method(Path(parts[3]))
             results["derdnet_multi_pixel"] = evaluate_method(Path(parts[4]))
+        add_relative_improvement_metrics(results)
         experiments[name] = {"results": results}
 
     scores = {"experiments": experiments}

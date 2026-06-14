@@ -32,6 +32,7 @@
           "median_abs_error_cm": 10.590650141239166,
           "median_abs_error_norm": 0.019255727529525757,
           "param_count_k": 141.826,
+          "relative_mae_reduction_vs_argmax_pct": 84.51936801249212,
           "selected_points": 8468.0,
           "selected_points_million": 0.008468,
           "silog_x100": 13.97098549298903
@@ -49,6 +50,7 @@
           "median_abs_error_cm": 13.532523810863495,
           "median_abs_error_norm": 0.024604588747024536,
           "param_count_k": 71.721,
+          "relative_mae_reduction_vs_argmax_pct": 82.17209870736583,
           "selected_points": 17926.0,
           "selected_points_million": 0.017926,
           "silog_x100": 14.033565851557059
@@ -66,6 +68,7 @@
           "median_abs_error_cm": 11.29557341337204,
           "median_abs_error_norm": 0.02053740620613098,
           "param_count_k": 70.913,
+          "relative_mae_reduction_vs_argmax_pct": 84.42882313353081,
           "selected_points": 8468.0,
           "selected_points_million": 0.008468,
           "silog_x100": 13.443949092644955

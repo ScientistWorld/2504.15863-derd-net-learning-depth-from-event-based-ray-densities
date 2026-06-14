@@ -2,7 +2,7 @@
 
 ## Metrics
 
-Depth quality is measured with mean absolute error, median absolute error, bad-pixel rate, absolute relative error, log RMSE, SILog, and delta accuracy thresholds. Completeness is measured as the number of selected pixels with valid estimates. Model size is reported as a constraint metric for the reusable benchmark.
+Depth quality is measured with mean absolute error, median absolute error, bad-pixel rate, absolute relative error, log RMSE, SILog, and delta accuracy thresholds. The executable benchmark's primary ranking metric is the relative mean-absolute-error reduction versus the nonlearned DSI argmax baseline, matching the paper's central improvement claim while still reporting raw centimeter errors. Completeness is measured as the number of selected pixels with valid estimates. Model size is reported as a constraint metric for the reusable benchmark.
 
 ## Baselines and Targets
 
