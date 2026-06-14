@@ -29,6 +29,36 @@
           "silog_x100": 4.062402678588754
         }
       }
+    },
+    "synthetic_subdsi_hard": {
+      "results": {
+        "argmax_baseline": {
+          "abs_relative_error_pct": 74.67675697342258,
+          "bad_pix_0.05_pct": 71.0,
+          "delta_1.25^2_pct": 51.949999999999996,
+          "delta_1.25^3_pct": 63.849999999999994,
+          "delta_1.25_pct": 36.35,
+          "log_rmse_x100": 81.5182157693833,
+          "mean_abs_error_norm": 0.2344999992325902,
+          "median_abs_error_norm": 0.20202019810676575,
+          "param_count_k": 0.0,
+          "selected_points": 2000.0,
+          "silog_x100": 81.51367412149281
+        },
+        "derdnet_single_pixel": {
+          "abs_relative_error_pct": 1.679903074532868,
+          "bad_pix_0.05_pct": 0.05,
+          "delta_1.25^2_pct": 99.95,
+          "delta_1.25^3_pct": 99.95,
+          "delta_1.25_pct": 99.9,
+          "log_rmse_x100": 3.86468662096513,
+          "mean_abs_error_norm": 0.0044116973169147965,
+          "median_abs_error_norm": 0.0035458505153656006,
+          "param_count_k": 70.913,
+          "selected_points": 2000.0,
+          "silog_x100": 3.6727014298184884
+        }
+      }
     }
   }
 }
