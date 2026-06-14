@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Estimate sparse or semi-dense metric depth at selected pixels from event-camera observations and known camera poses. The system should work in event-based SLAM or multi-view stereo settings where the input signal is sparse, asynchronous, noisy, and accumulated across camera motion.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Accurate event-camera depth enables high-speed robotics and tracking under motion blur or difficult lighting. A useful solution should recover reliable 3D edge structure without depending on synchronized conventional image frames.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system produces lower depth error than ray-density argmax baselines while maintaining or increasing the number of pixels with valid depth estimates. It should also keep model complexity small enough that per-pixel local inference remains practical for SLAM-style use.

@@ -1,20 +1,13 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Compute-node job: smoke-test the DERD-Net reproduction end to end.
 
-set -e
-
+set -euo pipefail
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+rm -rf data/synthetic_dsi checkpoints/derdnet checkpoints/argmax scoring/scores.json
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+python data/synthetic_dsi.py --output-dir data/synthetic_dsi --train 6000 --val 1000 --test 2000
+DATA_DIR=data/synthetic_dsi bash scripts/baseline.sh
+DATA_DIR=data/synthetic_dsi EPOCHS=3 BATCH_SIZE=64 bash scripts/method.sh
+bash scripts/evaluate.sh
+python validate.py --compare

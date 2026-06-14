@@ -1,20 +1,14 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Run the MC-EMVS-style argmax baseline on the same Sub-DSI test split.
 
-set -e
-
+set -euo pipefail
 cd /home/user
 
-# TODO: run baseline
+DATA_DIR="${DATA_DIR:-data/synthetic_dsi}"
+OUT_DIR="${BASELINE_OUT_DIR:-checkpoints/argmax}"
+
+if [ ! -e "$DATA_DIR/test.npz" ]; then
+  python data/synthetic_dsi.py --output-dir "$DATA_DIR"
+fi
+
+python -m baseline.argmax.run_argmax --data-dir "$DATA_DIR" --output-dir "$OUT_DIR"
