@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,5 +14,11 @@
 - Replaced active synthetic scoring targets with paper-reported MVSEC/DSEC references and fixed the executable MVSEC split to use non-adjacent chronological blocks.
 - Prepared a real MVSEC job to test whether DERD-Net beats the argmax ray-density baseline on held-out official data.
 
+### [2026-06-14 02:56] - core_claim
+- Job `49eb7228-2ae` completed successfully on one GPU and passed `python validate.py --compare`.
+- Built a real MVSEC indoor_flying1 held-out Sub-DSI benchmark from 205 released fused DSI files: 42,405 train samples, 9,722 validation samples, and 13,285 test samples.
+- DERD-Net single-pixel and ensemble variants reduced held-out mean absolute error from the argmax baseline's 128.22 cm to 19.97 cm and 19.85 cm, respectively.
+- The multi-pixel DERD-Net variant also beat the baseline at 22.86 cm MAE while increasing unique scored output coverage from 8,468 to 17,926 points.
+
 ## Stop Justification
-- Not stopped. A leakage-fixed real MVSEC reproduction job is being submitted to test the core claim.
+- Reproduction has reached `core_claim`: the paper's actual local Sub-DSI DERD-Net computation runs on official MVSEC-derived data and supports the central claim that learned event ray-density depth regression outperforms direct density-maximum depth selection under the tracked lightweight/coverage constraints. Higher milestones would require adding more MVSEC sequences, DSEC, or pose-noise robustness experiments.

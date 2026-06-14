@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Run leakage-fixed MVSEC indoor_flying1 reproduction with 205 official DSIs: build chronological Sub-DSI splits, train DERD-Net single/ensemble/multi-pixel variants, compare to argmax, and write scores.json."
+action: done
+milestone: core_claim
+notes: "Job 49eb7228-2ae completed the real MVSEC indoor_flying1 Sub-DSI reproduction. DERD-Net single/ensemble/multi-pixel outputs beat the argmax ray-density baseline under the tracked parameter-count and sparse-coverage constraints; validate.py --compare passes."
