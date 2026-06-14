@@ -2,7 +2,7 @@
 
 ## Data
 
-For the primary benchmark, use the MVSEC indoor_flying1 Sub-DSI splits produced by `data/mvsec_dsi_dataset.py` from the downloaded fused DSI files and official ground-truth bag. Do not train on the test split, change the held-out timestamp assignment, or replace the selected pixels with an easier subset. The procedural `data/synthetic_dsi.py` settings remain available as smoke tests; their generator parameters must stay fixed when comparing methods.
+For the primary benchmark, use the MVSEC indoor_flying1 Sub-DSI splits produced by `data/mvsec_dsi_dataset.py` from the downloaded fused DSI files and official ground-truth bag. Keep the chronological block split with gap regions fixed: train at `t <= 15.5s`, validation at `16.5s <= t <= 17.5s`, and test at `t >= 18.5s`. Do not train on the test split, use adjacent held-out timestamps, change the held-out timestamp assignment, or replace the selected pixels with an easier subset. The procedural `data/synthetic_dsi.py` settings remain available as smoke tests; their generator parameters must stay fixed when comparing methods.
 
 ## Prediction Format
 
@@ -14,7 +14,7 @@ For the benchmark, keep the model in the same lightweight local-depth regime: lo
 
 ## Evaluation
 
-Evaluate on the same selected test samples and the same depth normalization. Do not change the bad-pixel threshold, delta thresholds, physical depth range, or target normalization when comparing scores.
+Evaluate on the same selected test samples and the same depth normalization. For multi-pixel outputs, coverage is the number of unique image coordinates represented in the prediction artifact, not the flattened number of output entries. Do not change the bad-pixel threshold, delta thresholds, physical depth range, or target normalization when comparing scores.
 
 ## Compliance Checklist
 

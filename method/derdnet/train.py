@@ -68,13 +68,17 @@ def train(args: argparse.Namespace) -> None:
     target_key = "targets_3x3" if args.multi_pixel and "targets_3x3" in test_npz else "targets"
     targets = test_npz[target_key].astype(np.float32)
     per_model_params = parameter_count(models[0])
-    np.savez_compressed(
-        args.output_dir / "predictions.npz",
-        prediction=predictions.astype(np.float32),
-        target=targets,
-        argmax_depth=test_npz["argmax_depth"].astype(np.float32),
-        valid=np.ones_like(targets, dtype=bool),
-    )
+    artifact = {
+        "prediction": predictions.astype(np.float32),
+        "target": targets,
+        "argmax_depth": test_npz["argmax_depth"].astype(np.float32),
+        "valid": np.ones_like(targets, dtype=bool),
+    }
+    if "coords" in test_npz:
+        artifact["coords"] = test_npz["coords"].astype(np.int16)
+    if args.multi_pixel and "coords_3x3" in test_npz:
+        artifact["coords_3x3"] = test_npz["coords_3x3"].astype(np.int16)
+    np.savez_compressed(args.output_dir / "predictions.npz", **artifact)
     dataset_metadata_path = args.data_dir / "metadata.json"
     dataset_metadata = json.loads(dataset_metadata_path.read_text()) if dataset_metadata_path.exists() else {}
     (args.output_dir / "metadata.json").write_text(

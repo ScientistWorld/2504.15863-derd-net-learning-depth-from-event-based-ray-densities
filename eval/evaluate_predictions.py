@@ -30,6 +30,18 @@ def load_depth_range(method_dir: Path) -> tuple[float, float] | None:
     return float(depth_range[0]), float(depth_range[1])
 
 
+def unique_selected_points(data: np.lib.npyio.NpzFile) -> int | None:
+    if "coords_3x3" in data and data["prediction"].ndim >= 2 and data["prediction"].shape[-1] == 9:
+        coords = data["coords_3x3"].reshape(-1, 2)
+    elif "coords" in data:
+        coords = data["coords"].reshape(-1, 2)
+    else:
+        return None
+    if coords.size == 0:
+        return 0
+    return int(np.unique(coords.astype(np.int64), axis=0).shape[0])
+
+
 def evaluate_method(method_dir: Path) -> dict[str, float]:
     prediction_path = method_dir / "predictions.npz"
     if not prediction_path.exists():
@@ -41,14 +53,19 @@ def evaluate_method(method_dir: Path) -> dict[str, float]:
         data["valid"] if "valid" in data else None,
         depth_range_m=load_depth_range(method_dir),
     )
+    selected_points = unique_selected_points(data)
+    if selected_points is not None:
+        metrics["selected_points"] = float(selected_points)
+        if "selected_points_million" in metrics:
+            metrics["selected_points_million"] = float(selected_points / 1_000_000.0)
     metrics["param_count_k"] = load_param_count(method_dir) / 1000.0
     return metrics
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--derdnet-dir", type=Path, default=Path("checkpoints/derdnet"))
-    parser.add_argument("--argmax-dir", type=Path, default=Path("checkpoints/argmax"))
+    parser.add_argument("--derdnet-dir", type=Path, default=Path("checkpoints/mvsec_flying1_subdsi/derdnet"))
+    parser.add_argument("--argmax-dir", type=Path, default=Path("checkpoints/mvsec_flying1_subdsi/argmax"))
     parser.add_argument(
         "--run",
         action="append",
@@ -59,7 +76,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
-    runs = args.run or [f"synthetic_subdsi_depth:{args.derdnet_dir}:{args.argmax_dir}"]
+    runs = args.run or [f"mvsec_flying1_subdsi:{args.derdnet_dir}:{args.argmax_dir}"]
     experiments = {}
     for run in runs:
         parts = run.split(":")

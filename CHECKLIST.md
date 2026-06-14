@@ -8,8 +8,8 @@
 
 ## Scoring
 - [x] `scoring/reference.json`
-- [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json`
+- [x] Workspace reference validated via `python validate.py --reference-only`
+- [ ] `scoring/scores.json`
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`

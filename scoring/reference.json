@@ -2,7 +2,7 @@
   "experiments": {
     "mvsec_flying1_subdsi": {
       "description": "MVSEC indoor_flying1 released fused-DSI subset. Paper reference numbers are Table 12 stereo F_orig for indoor_flying1; this runnable gym evaluates held-out timestamps from the authors' public DSI files.",
-      "weight": 0.5,
+      "weight": 0.98,
       "primary_metric": "mean_abs_error_cm",
       "metrics": {
         "mean_abs_error_norm": {"higher_is_better": false, "coefficient": -0.6},
@@ -60,54 +60,6 @@
         "derdnet_single_pixel_stereo_f_orig": {"type": "proposed", "mean_abs_error_m": 1.61, "median_abs_error_m": 0.46, "bad_pix_pct": 4.12, "selected_points_million": 1.67},
         "derdnet_single_pixel_stereo_f_denser": {"type": "proposed", "mean_abs_error_m": 1.8, "median_abs_error_m": 0.54, "bad_pix_pct": 5.04, "selected_points_million": 4.64},
         "derdnet_multipixel_stereo_f_denser": {"type": "proposed", "mean_abs_error_m": 1.79, "median_abs_error_m": 0.54, "bad_pix_pct": 4.61, "selected_points_million": 14.74}
-      }
-    },
-    "synthetic_subdsi_depth": {
-      "description": "Scaled procedural Sub-DSI benchmark retained as a lightweight smoke test for the same local ray-density task.",
-      "weight": 0.24,
-      "primary_metric": "mean_abs_error_norm",
-      "metrics": {
-        "mean_abs_error_norm": {"higher_is_better": false, "coefficient": -1.0},
-        "median_abs_error_norm": {"higher_is_better": false, "coefficient": -0.6},
-        "bad_pix_0.05_pct": {"higher_is_better": false, "coefficient": -0.3},
-        "abs_relative_error_pct": {"higher_is_better": false, "coefficient": -0.2},
-        "log_rmse_x100": {"higher_is_better": false, "coefficient": -0.2},
-        "silog_x100": {"higher_is_better": false, "coefficient": -0.2},
-        "delta_1.25_pct": {"higher_is_better": true, "coefficient": 0.2},
-        "delta_1.25^2_pct": {"higher_is_better": true, "coefficient": 0.1},
-        "delta_1.25^3_pct": {"higher_is_better": true, "coefficient": 0.1},
-        "selected_points": {"higher_is_better": true, "coefficient": 0.2},
-        "param_count_k": {"higher_is_better": false, "coefficient": -0.1}
-      },
-      "results": {
-        "argmax_baseline": {"type": "baseline", "mean_abs_error_norm": 0.25, "median_abs_error_norm": 0.2, "bad_pix_0.05_pct": 70.0, "abs_relative_error_pct": 80.0, "log_rmse_x100": 80.0, "silog_x100": 70.0, "delta_1.25_pct": 35.0, "delta_1.25^2_pct": 50.0, "delta_1.25^3_pct": 60.0, "selected_points": 2000, "param_count_k": 0.0},
-        "derdnet_single_pixel": {"type": "proposed", "mean_abs_error_norm": 0.1, "median_abs_error_norm": 0.08, "bad_pix_0.05_pct": 35.0, "abs_relative_error_pct": 35.0, "log_rmse_x100": 45.0, "silog_x100": 40.0, "delta_1.25_pct": 65.0, "delta_1.25^2_pct": 80.0, "delta_1.25^3_pct": 90.0, "selected_points": 2000, "param_count_k": 72.0},
-        "derdnet_ensemble": {"type": "proposed", "mean_abs_error_norm": 0.09, "median_abs_error_norm": 0.07, "bad_pix_0.05_pct": 32.0, "abs_relative_error_pct": 32.0, "log_rmse_x100": 42.0, "silog_x100": 37.0, "delta_1.25_pct": 68.0, "delta_1.25^2_pct": 82.0, "delta_1.25^3_pct": 91.0, "selected_points": 2000, "param_count_k": 144.0},
-        "derdnet_multi_pixel": {"type": "proposed", "mean_abs_error_norm": 0.1, "median_abs_error_norm": 0.08, "bad_pix_0.05_pct": 35.0, "abs_relative_error_pct": 35.0, "log_rmse_x100": 45.0, "silog_x100": 40.0, "delta_1.25_pct": 65.0, "delta_1.25^2_pct": 80.0, "delta_1.25^3_pct": 90.0, "selected_points": 18000, "param_count_k": 72.0}
-      }
-    },
-    "synthetic_subdsi_hard": {
-      "description": "Harder scaled procedural Sub-DSI benchmark with stronger distractor peaks and weaker coherent depth ridges.",
-      "weight": 0.24,
-      "primary_metric": "mean_abs_error_norm",
-      "metrics": {
-        "mean_abs_error_norm": {"higher_is_better": false, "coefficient": -1.0},
-        "median_abs_error_norm": {"higher_is_better": false, "coefficient": -0.6},
-        "bad_pix_0.05_pct": {"higher_is_better": false, "coefficient": -0.3},
-        "abs_relative_error_pct": {"higher_is_better": false, "coefficient": -0.2},
-        "log_rmse_x100": {"higher_is_better": false, "coefficient": -0.2},
-        "silog_x100": {"higher_is_better": false, "coefficient": -0.2},
-        "delta_1.25_pct": {"higher_is_better": true, "coefficient": 0.2},
-        "delta_1.25^2_pct": {"higher_is_better": true, "coefficient": 0.1},
-        "delta_1.25^3_pct": {"higher_is_better": true, "coefficient": 0.1},
-        "selected_points": {"higher_is_better": true, "coefficient": 0.2},
-        "param_count_k": {"higher_is_better": false, "coefficient": -0.1}
-      },
-      "results": {
-        "argmax_baseline": {"type": "baseline", "mean_abs_error_norm": 0.3, "median_abs_error_norm": 0.25, "bad_pix_0.05_pct": 80.0, "abs_relative_error_pct": 100.0, "log_rmse_x100": 90.0, "silog_x100": 80.0, "delta_1.25_pct": 25.0, "delta_1.25^2_pct": 40.0, "delta_1.25^3_pct": 55.0, "selected_points": 2000, "param_count_k": 0.0},
-        "derdnet_single_pixel": {"type": "proposed", "mean_abs_error_norm": 0.13, "median_abs_error_norm": 0.1, "bad_pix_0.05_pct": 45.0, "abs_relative_error_pct": 45.0, "log_rmse_x100": 55.0, "silog_x100": 50.0, "delta_1.25_pct": 55.0, "delta_1.25^2_pct": 75.0, "delta_1.25^3_pct": 85.0, "selected_points": 2000, "param_count_k": 72.0},
-        "derdnet_ensemble": {"type": "proposed", "mean_abs_error_norm": 0.12, "median_abs_error_norm": 0.09, "bad_pix_0.05_pct": 42.0, "abs_relative_error_pct": 42.0, "log_rmse_x100": 52.0, "silog_x100": 47.0, "delta_1.25_pct": 58.0, "delta_1.25^2_pct": 77.0, "delta_1.25^3_pct": 86.0, "selected_points": 2000, "param_count_k": 144.0},
-        "derdnet_multi_pixel": {"type": "proposed", "mean_abs_error_norm": 0.13, "median_abs_error_norm": 0.1, "bad_pix_0.05_pct": 45.0, "abs_relative_error_pct": 45.0, "log_rmse_x100": 55.0, "silog_x100": 50.0, "delta_1.25_pct": 55.0, "delta_1.25^2_pct": 75.0, "delta_1.25^3_pct": 85.0, "selected_points": 18000, "param_count_k": 72.0}
       }
     }
   }

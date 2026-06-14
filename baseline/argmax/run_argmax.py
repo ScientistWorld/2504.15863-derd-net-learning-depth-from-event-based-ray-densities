@@ -18,12 +18,14 @@ def main() -> None:
 
     data = np.load(args.data_dir / "test.npz")
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        args.output_dir / "predictions.npz",
-        prediction=data["argmax_depth"].astype(np.float32),
-        target=data["targets"].astype(np.float32),
-        valid=np.ones_like(data["targets"], dtype=bool),
-    )
+    artifact = {
+        "prediction": data["argmax_depth"].astype(np.float32),
+        "target": data["targets"].astype(np.float32),
+        "valid": np.ones_like(data["targets"], dtype=bool),
+    }
+    if "coords" in data:
+        artifact["coords"] = data["coords"].astype(np.int16)
+    np.savez_compressed(args.output_dir / "predictions.npz", **artifact)
     dataset_metadata_path = args.data_dir / "metadata.json"
     dataset_metadata = json.loads(dataset_metadata_path.read_text()) if dataset_metadata_path.exists() else {}
     (args.output_dir / "metadata.json").write_text(

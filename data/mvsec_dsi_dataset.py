@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -168,6 +167,8 @@ def extract_samples(
     targets = np.empty((selected.shape[0],), dtype=np.float32)
     targets_3x3 = np.empty((selected.shape[0], 9), dtype=np.float32)
     argmax_targets = np.empty((selected.shape[0],), dtype=np.float32)
+    coords = np.empty((selected.shape[0], 2), dtype=np.int16)
+    coords_3x3 = np.empty((selected.shape[0], 9, 2), dtype=np.int16)
     for out_idx, (row, col) in enumerate(selected):
         sub = dsi_flipped[:, row - 3 : row + 4, col - 3 : col + 4].astype(np.float32, copy=True)
         max_val = float(np.max(sub))
@@ -177,12 +178,19 @@ def extract_samples(
         targets[out_idx] = depth_norm[row, col]
         targets_3x3[out_idx] = depth_norm[row - 1 : row + 2, col - 1 : col + 2].reshape(-1)
         argmax_targets[out_idx] = argmax[row, col]
+        coords[out_idx] = (row, col)
+        coords_3x3[out_idx] = np.array(
+            [(r, c) for r in range(row - 1, row + 2) for c in range(col - 1, col + 2)],
+            dtype=np.int16,
+        )
 
     return {
         "sub_dsis": sub_dsis,
         "targets": targets,
         "targets_3x3": targets_3x3,
         "argmax_depth": argmax_targets,
+        "coords": coords,
+        "coords_3x3": coords_3x3,
     }
 
 
@@ -206,9 +214,13 @@ def main() -> None:
     parser.add_argument("--no-undistort", action="store_true")
     parser.add_argument("--filter-size", type=int, default=5)
     parser.add_argument("--adaptive-threshold-c", type=int, default=-14)
-    parser.add_argument("--max-dsis", type=int, default=48)
-    parser.add_argument("--max-samples-per-dsi", type=int, default=1200)
+    parser.add_argument("--max-dsis", type=int, default=205)
+    parser.add_argument("--max-samples-per-dsi", type=int, default=500)
     parser.add_argument("--max-depth-time-s", type=float, default=25.0)
+    parser.add_argument("--train-end-s", type=float, default=15.5)
+    parser.add_argument("--val-start-s", type=float, default=16.5)
+    parser.add_argument("--val-end-s", type=float, default=17.5)
+    parser.add_argument("--test-start-s", type=float, default=18.5)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
@@ -226,9 +238,34 @@ def main() -> None:
         "undistort": not args.no_undistort,
         "depth_range_m": [MIN_DEPTH_M, MAX_DEPTH_M],
         "source": "MVSEC indoor_flying1 ground-truth bag plus DERD-Net authors' released fused DSIs",
+        "split_strategy": "chronological_blocks_with_gaps",
+        "split_times_s": {
+            "train_end": args.train_end_s,
+            "val_start": args.val_start_s,
+            "val_end": args.val_end_s,
+            "test_start": args.test_start_s,
+        },
     }
     for idx, dsi_file in enumerate(dsi_files):
         dsi_time = dsi_timestamp(dsi_file)
+        if dsi_time <= args.train_end_s:
+            split = "train"
+        elif args.val_start_s <= dsi_time <= args.val_end_s:
+            split = "val"
+        elif dsi_time >= args.test_start_s:
+            split = "test"
+        else:
+            metadata["dsis"].append(
+                {
+                    "file": dsi_file.name,
+                    "time_s": dsi_time,
+                    "nearest_depth_dt_s": None,
+                    "split": "gap",
+                    "samples": 0,
+                }
+            )
+            print(json.dumps(metadata["dsis"][-1]), flush=True)
+            continue
         depth_norm, dt = nearest_depth(frames, dsi_time)
         dsi = np.load(dsi_file).astype(np.float32)
         samples = extract_samples(
@@ -239,7 +276,6 @@ def main() -> None:
             max_samples=args.max_samples_per_dsi,
             rng=rng,
         )
-        split = "train" if idx % 5 not in {3, 4} else ("val" if idx % 5 == 3 else "test")
         split_parts[split].append(samples)
         metadata["dsis"].append(
             {

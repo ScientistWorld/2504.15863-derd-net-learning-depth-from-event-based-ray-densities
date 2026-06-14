@@ -1,7 +1,7 @@
 #!/bin/bash
-# Estimated download size: about 4.3 GB.
-# Disk usage: about 2.7 GB for MVSEC indoor_flying1 GT plus 1.7 GB for the
-# first 48 DERD-Net authors' fused DSI files used by the default MVSEC job.
+# Estimated download size: about 10 GB.
+# Disk usage: about 2.7 GB for MVSEC indoor_flying1 GT plus about 7.2 GB for
+# 205 DERD-Net authors' fused DSI files used by the MVSEC job.
 
 set -euo pipefail
 cd /home/user
@@ -27,7 +27,7 @@ fetch_file \
 # Public Nextcloud/WebDAV share published by the DERD-Net authors. The share
 # token is the username and the password is blank.
 DERDNET_DSI_SHARE_TOKEN="${DERDNET_DSI_SHARE_TOKEN:-ak2t9zZ5CmibAnD}"
-awk 'BEGIN { for (i = 0; i < 48; i++) printf "%.6fdsi_fused.npy\n", 10.5 + 0.05 * i }' |
+awk 'BEGIN { for (i = 0; i < 205; i++) printf "%.6fdsi_fused.npy\n", 10.5 + 0.05 * i }' |
 while read -r name; do
   fetch_file \
     "https://tubcloud.tu-berlin.de/public.php/webdav/${name}" \
