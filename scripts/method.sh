@@ -2,9 +2,11 @@
 # Train and run DERD-Net on the configured Sub-DSI benchmark.
 
 set -euo pipefail
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SCRIPT_DIR}/.."
 
-DATA_DIR="${DATA_DIR:-data/synthetic_dsi}"
+DEFAULT_DATA_DIR="data/mvsec_flying1_dsi"
+DATA_DIR="${DATA_DIR:-$DEFAULT_DATA_DIR}"
 OUT_DIR="${OUT_DIR:-checkpoints/derdnet}"
 EPOCHS="${EPOCHS:-3}"
 BATCH_SIZE="${BATCH_SIZE:-64}"
@@ -12,7 +14,11 @@ ENSEMBLE_SIZE="${ENSEMBLE_SIZE:-1}"
 MULTI_PIXEL="${MULTI_PIXEL:-0}"
 
 if [ ! -e "$DATA_DIR/train.npz" ]; then
-  python data/synthetic_dsi.py --output-dir "$DATA_DIR"
+  if [ "$DATA_DIR" = "$DEFAULT_DATA_DIR" ]; then
+    python data/mvsec_dsi_dataset.py --output-dir "$DATA_DIR"
+  else
+    python data/synthetic_dsi.py --output-dir "$DATA_DIR"
+  fi
 fi
 
 CMD=(python -m method.derdnet.train \

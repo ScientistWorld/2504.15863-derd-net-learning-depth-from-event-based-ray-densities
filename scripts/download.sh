@@ -4,7 +4,8 @@
 # 205 DERD-Net authors' fused DSI files used by the MVSEC job.
 
 set -euo pipefail
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SCRIPT_DIR}/.."
 
 mkdir -p data/downloads
 mkdir -p data/downloads/mvsec/indoor_flying data/downloads/mvsec_flying1_dsis
