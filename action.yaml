@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration runs post-hoc split scoring on compute.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: neutral-label scoring, neutral split hashing, explicit slice metadata, validator-compatible weighted schema, metric descriptions. Validation: python validate.py passes."
+notes: "Run evaluate_train.sh and evaluate_test.sh against frozen MVSEC Sub-DSI artifacts; populate scores_train/test."
