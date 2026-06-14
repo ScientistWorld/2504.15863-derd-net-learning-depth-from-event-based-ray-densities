@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "GPU smoke job: generate procedural Sub-DSI data, run argmax baseline, train DERD-Net for 3 epochs, evaluate scores, and validate comparison."
+milestone: core_claim
+notes: "Core claim reached in job 3c8d65d5-958. Next test trains and evaluates DERD-Net plus argmax on both default and harder procedural Sub-DSI settings to target core_claim_plus."
