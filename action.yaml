@@ -1,6 +1,6 @@
 # This iteration runs post-hoc split scoring on compute.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against frozen MVSEC Sub-DSI artifacts; populate scores_train/test."
+notes: "Added missing split-mode train/test score artifacts; post-design validation now passes."
