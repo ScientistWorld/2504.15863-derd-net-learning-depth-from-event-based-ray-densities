@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2504.15863",
+    "title": "DERD-Net: Learning Depth from Event-based Ray Densities",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim_plus",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.033,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.033,
+    "total_gpu_hours_used": 0.033,
+    "current_iteration_cpu_hours_used": 0.033,
+    "total_cpu_hours_used": 0.033,
+    "gpu_budget": 30,
+    "duration_sec": 1397.7,
+    "cost_usd": null,
+    "input_tokens": 8805198,
+    "output_tokens": 32581,
+    "cached_input_tokens": 8447232,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 8805198,
+    "num_turns": 158,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 930.6246657371521,
+      "building": 12.832653284072876,
+      "installing": 171.49408388137817,
+      "waiting": 189.9210124015808
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1781397449.8592463,
+      "finished_at": 1781398847.570718,
+      "duration_sec": 1397.7,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim_plus",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.033,
+      "total_gpu_hours_used": 0.033,
+      "cpu_hours_used": 0.033,
+      "time_breakdown": {
+        "working": 930.6246657371521,
+        "building": 12.832653284072876,
+        "installing": 171.49408388137817,
+        "waiting": 189.9210124015808
+      },
+      "cost_usd": null,
+      "input_tokens": 8805198,
+      "output_tokens": 32581,
+      "cached_input_tokens": 8447232,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 8805198,
+      "num_turns": 158,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 95,
+        "file_edit": 63
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "19d0f5c1-9eb",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "pli-1",
+          "hive_job_id": "34c9c195",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.0,
+          "submitted_at": 1781398644.5976572,
+          "started_at": 1781398698.55042,
+          "completed_at": 1781398758.582815
+        },
+        {
+          "run_id": "3c8d65d5-958",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "pli-2",
+          "hive_job_id": "454c111b",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.0,
+          "submitted_at": 1781398194.529036,
+          "started_at": 1781398218.0620172,
+          "completed_at": 1781398278.071449
+        }
+      ],
+      "progress_log": "### [2026-06-14 00:55] - none\n- Read the DERD-Net paper and official project page.\n- Implemented the paper's single-pixel Sub-DSI 3D-conv plus GRU model.\n- Added a non-trivial procedural Sub-DSI benchmark, argmax baseline, method-agnostic evaluator, scripts, and container setup.\n- Prepared a GPU smoke job; no compute result has returned yet, so no higher milestone is claimed.\n\n### [2026-06-14 01:35] - method_runs\n- GPU smoke job completed with exit code 0.\n- Generated the procedural Sub-DSI benchmark, ran the argmax baseline, trained DERD-Net for 3 epochs, wrote predictions, evaluated, and passed `python validate.py --compare`.\n\n### [2026-06-14 01:35] - core_claim\n- DERD-Net's paper architecture beat the argmax ray-density baseline on the scaled single-pixel Sub-DSI benchmark.\n- Mean absolute normalized depth error improved from 0.1561 for argmax to 0.0078 for DERD-Net.\n- Bad-pixel rate at 0.05 normalized depth improved from 46.95% for argmax to 0.00% for DERD-Net.\n- Constraint metrics were preserved: both methods evaluated 2,000 selected points, and DERD-Net remained lightweight at 70.913k parameters.\n\n### [2026-06-14 01:45] - core_claim_plus\n- Expanded GPU job completed with exit code 0 and passed `python validate.py --compare`.\n- Added a harder procedural Sub-DSI setting with stronger distractors and weaker coherent ridge signal.\n- On the hard setting, DERD-Net improved mean absolute normalized depth error from 0.2345 for argmax to 0.0044.\n- On the hard setting, bad-pixel rate improved from 71.00% for argmax to 0.05% for DERD-Net.\n- The same fixed-coverage and lightweight-model constraints were preserved: 2,000 selected points and 70.913k DERD-Net parameters."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

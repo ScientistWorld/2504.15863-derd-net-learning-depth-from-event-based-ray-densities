@@ -28,4 +28,4 @@
 - The same fixed-coverage and lightweight-model constraints were preserved: 2,000 selected points and 70.913k DERD-Net parameters.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `core_claim_plus`.
