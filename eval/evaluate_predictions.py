@@ -5,11 +5,24 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
 from eval.metrics import depth_metrics
+
+DEFAULT_EXPERIMENT = "mvsec_flying1_subdsi"
+DEFAULT_DERDNET_DIR = Path("checkpoints/mvsec_flying1_subdsi/derdnet")
+DEFAULT_ARGMAX_DIR = Path("checkpoints/mvsec_flying1_subdsi/argmax")
+DEFAULT_DATA_FILE = Path("data/mvsec_flying1_dsi/test.npz")
+
+CANONICAL_METHOD_NAMES = {
+    "argmax": "argmax_baseline",
+    "derdnet": "derdnet_single_pixel",
+    "derdnet_ensemble": "derdnet_ensemble",
+    "derdnet_multi_pixel": "derdnet_multi_pixel",
+}
 
 
 def load_param_count(method_dir: Path) -> float:
@@ -30,7 +43,7 @@ def load_depth_range(method_dir: Path) -> tuple[float, float] | None:
     return float(depth_range[0]), float(depth_range[1])
 
 
-def unique_selected_points(data: np.lib.npyio.NpzFile) -> int | None:
+def unique_selected_points(data: dict[str, np.ndarray]) -> int | None:
     if "coords_3x3" in data and data["prediction"].ndim >= 2 and data["prediction"].shape[-1] == 9:
         coords = data["coords_3x3"].reshape(-1, 2)
     elif "coords" in data:
@@ -42,11 +55,44 @@ def unique_selected_points(data: np.lib.npyio.NpzFile) -> int | None:
     return int(np.unique(coords.astype(np.int64), axis=0).shape[0])
 
 
-def evaluate_method(method_dir: Path) -> dict[str, float]:
+def load_reference_arrays(data_file: Path, prediction_shape: tuple[int, ...]) -> dict[str, np.ndarray]:
+    if not data_file.exists():
+        raise FileNotFoundError(f"Missing reference data file for labels and coordinates: {data_file}")
+    with np.load(data_file) as data:
+        multi_pixel = len(prediction_shape) >= 2 and prediction_shape[-1] == 9
+        target_key = "targets_3x3" if multi_pixel and "targets_3x3" in data else "targets"
+        reference = {
+            "target": data[target_key],
+            "valid": np.ones_like(data[target_key], dtype=bool),
+        }
+        if "coords" in data:
+            reference["coords"] = data["coords"]
+        if multi_pixel and "coords_3x3" in data:
+            reference["coords_3x3"] = data["coords_3x3"]
+    if reference["target"].shape != prediction_shape:
+        raise ValueError(
+            f"Prediction shape {prediction_shape} does not match neutral target shape "
+            f"{reference['target'].shape} from {data_file}"
+        )
+    return reference
+
+
+def load_prediction(method_dir: Path, data_file: Path) -> dict[str, np.ndarray]:
     prediction_path = method_dir / "predictions.npz"
     if not prediction_path.exists():
         raise FileNotFoundError(f"Missing prediction artifact: {prediction_path}")
-    data = np.load(prediction_path)
+    with np.load(prediction_path) as artifact:
+        prediction = artifact["prediction"]
+        data = {"prediction": prediction}
+        data.update(load_reference_arrays(data_file, prediction.shape))
+    return data
+
+
+def evaluate_method(method_dir: Path, data_file: Path) -> dict[str, float]:
+    prediction_path = method_dir / "predictions.npz"
+    if not prediction_path.exists():
+        raise FileNotFoundError(f"Missing prediction artifact: {prediction_path}")
+    data = load_prediction(method_dir, data_file)
     metrics = depth_metrics(
         data["prediction"],
         data["target"],
@@ -78,10 +124,79 @@ def add_relative_improvement_metrics(results: dict[str, dict[str, float]]) -> No
             metrics["relative_mae_reduction_vs_argmax_pct"] = float((baseline_mae - mae) / baseline_mae * 100.0)
 
 
+def method_name_from_dir(method_dir: Path, used: set[str]) -> str:
+    base_name = CANONICAL_METHOD_NAMES.get(method_dir.name, method_dir.name)
+    safe_name = re.sub(r"[^A-Za-z0-9_.-]+", "_", base_name).strip("_") or "method"
+    name = safe_name
+    suffix = 2
+    while name in used:
+        name = f"{safe_name}_{suffix}"
+        suffix += 1
+    used.add(name)
+    return name
+
+
+def discover_methods(root: Path) -> dict[str, Path]:
+    used: set[str] = set()
+    methods: dict[str, Path] = {}
+    if not root.exists():
+        return methods
+    for prediction_path in sorted(root.glob("*/predictions.npz")):
+        method_dir = prediction_path.parent
+        methods[method_name_from_dir(method_dir, used)] = method_dir
+    return methods
+
+
+def default_experiment_roots(derdnet_dir: Path, argmax_dir: Path) -> list[Path]:
+    if derdnet_dir.parent == argmax_dir.parent:
+        return [derdnet_dir.parent]
+    return [argmax_dir.parent, derdnet_dir.parent]
+
+
+def parse_run(run: str) -> tuple[str, dict[str, Path]]:
+    parts = run.split(":")
+    if len(parts) not in {3, 4, 5}:
+        raise SystemExit(
+            "--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR] "
+            f"format, got: {run}"
+        )
+    name, derdnet_dir, argmax_dir = parts[:3]
+    methods = {
+        "argmax_baseline": Path(argmax_dir),
+        "derdnet_single_pixel": Path(derdnet_dir),
+    }
+    if len(parts) >= 4:
+        methods["derdnet_ensemble"] = Path(parts[3])
+    if len(parts) == 5:
+        methods["derdnet_multi_pixel"] = Path(parts[4])
+    return name, methods
+
+
+def build_runs(args: argparse.Namespace) -> dict[str, dict[str, Path]]:
+    if args.run:
+        return dict(parse_run(run) for run in args.run)
+
+    methods: dict[str, Path] = {}
+    used_names: set[str] = set()
+    for root in default_experiment_roots(args.derdnet_dir, args.argmax_dir):
+        for method_name, method_dir in discover_methods(root).items():
+            name = method_name
+            suffix = 2
+            while name in used_names:
+                name = f"{method_name}_{suffix}"
+                suffix += 1
+            used_names.add(name)
+            methods[name] = method_dir
+    if not methods:
+        raise SystemExit("No prediction artifacts found; expected method directories containing predictions.npz")
+    return {DEFAULT_EXPERIMENT: methods}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--derdnet-dir", type=Path, default=Path("checkpoints/mvsec_flying1_subdsi/derdnet"))
-    parser.add_argument("--argmax-dir", type=Path, default=Path("checkpoints/mvsec_flying1_subdsi/argmax"))
+    parser.add_argument("--derdnet-dir", type=Path, default=DEFAULT_DERDNET_DIR)
+    parser.add_argument("--argmax-dir", type=Path, default=DEFAULT_ARGMAX_DIR)
+    parser.add_argument("--data-file", type=Path, default=DEFAULT_DATA_FILE)
     parser.add_argument(
         "--run",
         action="append",
@@ -92,24 +207,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
-    runs = args.run or [f"mvsec_flying1_subdsi:{args.derdnet_dir}:{args.argmax_dir}"]
     experiments = {}
-    for run in runs:
-        parts = run.split(":")
-        if len(parts) not in {3, 4, 5}:
-            raise SystemExit(
-                "--run must have NAME:DERDNET_DIR:ARGMAX_DIR[:ENSEMBLE_DIR][:MULTIPIXEL_DIR] "
-                f"format, got: {run}"
-            )
-        name, derdnet_dir, argmax_dir = parts[:3]
-        results = {}
-        results["argmax_baseline"] = evaluate_method(Path(argmax_dir))
-        results["derdnet_single_pixel"] = evaluate_method(Path(derdnet_dir))
-        if len(parts) == 4:
-            results["derdnet_ensemble"] = evaluate_method(Path(parts[3]))
-        if len(parts) == 5:
-            results["derdnet_ensemble"] = evaluate_method(Path(parts[3]))
-            results["derdnet_multi_pixel"] = evaluate_method(Path(parts[4]))
+    for name, method_dirs in build_runs(args).items():
+        results = {method_name: evaluate_method(method_dir, args.data_file) for method_name, method_dir in method_dirs.items()}
         add_relative_improvement_metrics(results)
         experiments[name] = {"results": results}
 

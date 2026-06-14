@@ -21,3 +21,4 @@ DATA_DIR="$DATA_DIR" OUT_DIR="$RUN_ROOT/derdnet_multi_pixel" EPOCHS="$EPOCHS" BA
 
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
+bash scripts/evaluate.sh

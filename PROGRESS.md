@@ -9,6 +9,7 @@
 - Added a harder procedural setting with stronger distractor peaks and higher noise for a `core_claim_plus` follow-up.
 - Implemented the MC-EMVS-style argmax baseline in `baseline/argmax/run_argmax.py`.
 - Implemented method-agnostic evaluation in `eval/`, reading prediction artifacts and writing `scoring/scores.json`.
+- Hardened the top-level evaluator so `scoring/scores.json` reads predictions from method artifacts but labels, masks, and coordinates from the neutral dataset file instead of trusting method-owned label arrays.
 - Added optional two-member ensemble training matching the paper's ensemble-learning procedure: two DERD-Net instances train on disjoint training subsets and predictions are averaged at inference.
 - Hardened evaluation so missing expected prediction artifacts fail the run instead of silently producing incomplete scores.
 - Downloaded verified official data for the real MVSEC path: MVSEC `indoor_flying1_gt.bag` and the 205 available fused `indoor_flying1` DSI files from the DERD-Net authors' public WebDAV share; `scripts/download.sh` can repopulate them on a fresh clone.
@@ -58,6 +59,7 @@ The real-data results support the core claim: the implemented DERD-Net computati
 - PyTorch is not installed on the login environment, so model execution is deferred to the compute container.
 - The completed real MVSEC run covers one sequence and one chronological split, so the current verified milestone is `core_claim` rather than `core_claim_plus`.
 - The two-model ensemble runs and is scored. It is marginally best on mean/median centimeter error in the real MVSEC run, but not across every secondary metric.
+- A final packaging audit found that `scripts/run.sh` refreshed train/test split scores but not the main `scoring/scores.json`; `scripts/run.sh` now calls `scripts/evaluate.sh` after the split evaluators, and `python validate.py --compare` passes after the change.
 
 ## Deviations from Paper
 
