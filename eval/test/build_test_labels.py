@@ -61,11 +61,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
-    if OUT.exists() and not args.force:
-        print("exists:", OUT)
-        return
     with np.load(INDEX) as z:
         idx = {k: z[k] for k in z.files}
+    if OUT.exists() and not args.force:
+        with np.load(OUT) as z:
+            same = all(np.array_equal(z[k], idx[k]) for k in ("frame", "row", "col", "in_forig", "in_fdenser"))
+        if not same:
+            raise SystemExit(f"{OUT} does not match the rows of {INDEX}; the test rows must stay fixed "
+                             "(data/mvsec_xseq_rows.npz). Rebuild with --force only when changing the test set on purpose.")
+        print("exists and matches the test rows:", OUT)
+        return
     depth = load_depth_at(idx["frame_time_s"])
     frame, rows, cols = idx["frame"], idx["row"].astype(np.int64), idx["col"].astype(np.int64)
     centre = np.empty(len(frame), dtype=np.float32)

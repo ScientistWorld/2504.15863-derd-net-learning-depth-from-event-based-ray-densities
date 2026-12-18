@@ -23,11 +23,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
-    if OUT.exists() and not args.force:
-        print("exists:", OUT)
-        return
     with np.load(SRC / "index.npz") as z:
         idx = {k: z[k] for k in z.files}
+    if OUT.exists() and not args.force:
+        with np.load(OUT) as z:
+            same = all(z[k].shape == idx[k].shape and np.array_equal(z[k], idx[k]) for k in ("frame", "row", "col"))
+        if same:
+            print("exists and matches the validation rows:", OUT)
+            return
+        print("validation rows changed; rebuilding", OUT)
     with np.load(SRC / "labels.npz") as z:
         lab = {k: z[k] for k in z.files}
     np.savez_compressed(

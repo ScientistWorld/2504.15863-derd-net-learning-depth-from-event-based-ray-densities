@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: core_claim
-notes: "Hardening finished. Cross-sequence MVSEC benchmark (train indoor_flying2+3, test unseen indoor_flying1, 159 frames) rebuilt from raw bags. Hidden answers in eval/test; evaluator fixes rows, range and baselines, and gives failed runs worst values. Paper-setting DERD-Net reference, hidden test, seed 0: 33.7 / 37.5 / 39.0 % MAE reduction vs argmax (F_orig / F_denser / 3x3; 3-seed mean 37.6 / 40.3 / 39.2). The paper's 9x9 variant beats every reference seed beyond test noise (44.5 / 48.0 / 44.9 %). All shortcuts, brute force and hand-written rules score below the reference. See HARDENING.md."
+notes: "Rebuild the development splits so the train slice measures the same thing as the hidden test. Validation becomes three 4 s blocks spread over each training flight, instead of the last 12 s only. Training gets every frame with up to 600 pixels, closer to the paper's all-frames, all-pixels setting. The frozen test rows and answers are unchanged. Retrain the paper-setting DERD-Net reference, score both slices, and rerun all hardening probes (seeds, variants, shortcuts, paired bootstrap)."

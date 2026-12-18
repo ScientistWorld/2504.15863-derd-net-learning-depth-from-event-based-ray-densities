@@ -10,6 +10,12 @@ export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 
 python -c "import torch, numpy, cv2, rosbags; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
+# 0. one-off for this job: resample the development splits (whole-flight validation
+#    blocks, all frames) while keeping the frozen test rows; retrain from scratch
+if [ "${RESAMPLE_DEV:-1}" = "1" ]; then
+  rm -rf data/mvsec_xseq checkpoints/mvsec_xseq tmp/hardening
+  python -u -m data.build_mvsec_xseq --resample-dev
+fi
 # 1. test-flight inputs (poses, depth-map timestamps, event bounds) -> data/mvsec_poses/
 python -u eval/test/export_flying1_inputs.py
 # 2. DSIs from raw events + Sub-DSIs at selected pixels -> data/mvsec_xseq/{train,val,test}
@@ -26,6 +32,6 @@ bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
 bash scripts/evaluate.sh
 
-if [ "${HARDENING:-0}" = "1" ]; then
+if [ "${HARDENING:-1}" = "1" ]; then  # on for this job only
   bash method/checks/hardening.sh
 fi

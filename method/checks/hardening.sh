@@ -10,7 +10,7 @@ cd "${SCRIPT_DIR}/../.."
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 H=tmp/hardening
 mkdir -p "$H/preds" "$H/logs" "$H/shortcuts" "$H/authors" notes
-BUDGET_S="${HARDENING_BUDGET_S:-14400}"   # stop launching new trainings after 4 h of hardening time
+BUDGET_S="${HARDENING_BUDGET_S:-12600}"   # stop launching new trainings after 3.5 h of hardening time
 
 ln -sfn "$PWD/checkpoints/mvsec_xseq/derdnet" "$H/preds/ref_s0"
 
