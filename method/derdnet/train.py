@@ -1,38 +1,44 @@
 #!/usr/bin/env python3
-"""Train DERD-Net on Sub-DSI samples and write reusable prediction artifacts."""
+"""Train DERD-Net on the cross-sequence MVSEC Sub-DSI benchmark and write predictions.
+
+Reference setting (paper Tab. 2 and the authors' training notebook): 7x7 Sub-DSIs
+normalised by their maximum, AdamW lr 1e-3, batch 64, 3 epochs, MAE loss on
+normalised depth (targets clipped to [0, 1]), F_denser training pixels, ensemble
+learning with two networks trained on the even / odd DSIs whose predictions
+are averaged. A single-pixel and a multi-pixel (3x3 output) ensemble are trained.
+
+Outputs (in --out):
+  val_predictions.npz / test_predictions.npz  depth_m (N,), depth_3x3_m (N, 9)
+  metadata.json                               settings, parameter counts, history
+  model_*.pt                                  weights
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
+import sys
+import time
 from pathlib import Path
 
 import numpy as np
 import torch
 from torch import nn
-from torch.utils.data import DataLoader, Dataset, Subset
 
-from method.derdnet.model import PixelwiseConvGRU, parameter_count
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from data.mvsec_xseq import DEPTH_MAX_M, DEPTH_MIN_M, crop_and_normalise, load_split  # noqa: E402
+from method.derdnet.model import PixelwiseConvGRU, parameter_count  # noqa: E402
+
+SPAN = DEPTH_MAX_M - DEPTH_MIN_M
+T0 = time.time()
 
 
-class SubDSIDataset(Dataset):
-    def __init__(self, path: Path, *, multi_pixel: bool = False) -> None:
-        data = np.load(path)
-        self.sub_dsis = data["sub_dsis"].astype(np.float32)
-        if multi_pixel:
-            if "targets_3x3" in data:
-                self.targets = data["targets_3x3"].astype(np.float32)
-            else:
-                self.targets = np.repeat(data["targets"].astype(np.float32)[:, None], 9, axis=1)
-        else:
-            self.targets = data["targets"].astype(np.float32)[:, None]
-
-    def __len__(self) -> int:
-        return int(self.targets.shape[0])
-
-    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:
-        return torch.from_numpy(self.sub_dsis[idx]), torch.from_numpy(self.targets[idx])
+def log(*a):
+    print(f"[train {time.time() - T0:7.1f}s]", *a, flush=True)
 
 
 def set_seed(seed: int) -> None:
@@ -42,150 +48,159 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
-def train(args: argparse.Namespace) -> None:
-    set_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
-    train_data = SubDSIDataset(args.data_dir / "train.npz", multi_pixel=args.multi_pixel)
-    val_npz = np.load(args.data_dir / "val.npz")
-    test_npz = np.load(args.data_dir / "test.npz")
-
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    models: list[nn.Module] = []
-    histories: list[list[dict[str, float]]] = []
-    checkpoints: list[str] = []
-
-    for member, subset in enumerate(ensemble_subsets(train_data, args.ensemble_size, args.seed), start=1):
-        set_seed(args.seed + member - 1)
-        model = PixelwiseConvGRU(multi_pixel=args.multi_pixel).to(device)
-        history = train_model(model, subset, val_npz, device, args, member)
-        checkpoint = args.output_dir / f"derdnet_single_pixel_member{member}.pt"
-        torch.save({"state_dict": model.state_dict(), "args": vars(args), "param_count": parameter_count(model)}, checkpoint)
-        models.append(model)
-        histories.append(history)
-        checkpoints.append(str(checkpoint))
-
-    predictions = predict_ensemble(models, test_npz["sub_dsis"], device, args.batch_size)
-    target_key = "targets_3x3" if args.multi_pixel and "targets_3x3" in test_npz else "targets"
-    targets = test_npz[target_key].astype(np.float32)
-    per_model_params = parameter_count(models[0])
-    artifact = {
-        "prediction": predictions.astype(np.float32),
-        "target": targets,
-        "argmax_depth": test_npz["argmax_depth"].astype(np.float32),
-        "valid": np.ones_like(targets, dtype=bool),
-    }
-    if "coords" in test_npz:
-        artifact["coords"] = test_npz["coords"].astype(np.int16)
-    if args.multi_pixel and "coords_3x3" in test_npz:
-        artifact["coords_3x3"] = test_npz["coords_3x3"].astype(np.int16)
-    np.savez_compressed(args.output_dir / "predictions.npz", **artifact)
-    dataset_metadata_path = args.data_dir / "metadata.json"
-    dataset_metadata = json.loads(dataset_metadata_path.read_text()) if dataset_metadata_path.exists() else {}
-    (args.output_dir / "metadata.json").write_text(
-        json.dumps(
-            {
-                "method": method_name(args.multi_pixel, args.ensemble_size),
-                "checkpoints": checkpoints,
-                "ensemble_size": args.ensemble_size,
-                "param_count": per_model_params * args.ensemble_size,
-                "param_count_per_model": per_model_params,
-                "depth_range_m": dataset_metadata.get("depth_range_m"),
-                "history": histories,
-            },
-            indent=2,
-        )
-        + "\n"
-    )
+def prepare_inputs(sub_dsis: np.ndarray, rows: np.ndarray, radius: int, centre_only: bool, device, chunk: int = 20000) -> torch.Tensor:
+    parts = []
+    for s in range(0, len(rows), chunk):
+        x = crop_and_normalise(sub_dsis[rows[s : s + chunk]], radius)
+        if centre_only:  # ablation: every position sees the centre pixel's ray-density column
+            x = np.ascontiguousarray(np.broadcast_to(x[:, :, radius : radius + 1, radius : radius + 1], x.shape))
+        parts.append(torch.as_tensor(x, dtype=torch.float16).to(device))
+    return torch.cat(parts)
 
 
-def ensemble_subsets(dataset: Dataset, ensemble_size: int, seed: int) -> list[Dataset]:
-    if ensemble_size < 1:
-        raise ValueError("--ensemble-size must be at least 1")
-    if ensemble_size == 1:
-        return [dataset]
-    rng = np.random.default_rng(seed)
-    indices = rng.permutation(len(dataset))
-    return [Subset(dataset, chunk.tolist()) for chunk in np.array_split(indices, ensemble_size)]
+def norm_targets(depth_m: np.ndarray) -> np.ndarray:
+    return np.clip((depth_m.astype(np.float32) - DEPTH_MIN_M) / SPAN, 0.0, 1.0)  # NaN stays NaN
 
 
-def train_model(
-    model: nn.Module,
-    train_data: Dataset,
-    val_npz: np.lib.npyio.NpzFile,
-    device: torch.device,
-    args: argparse.Namespace,
-    member: int,
-) -> list[dict[str, float]]:
-    loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
-    loss_fn = nn.L1Loss()
-    history: list[dict[str, float]] = []
-    for epoch in range(args.epochs):
+def masked_l1(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    ok = ~torch.isnan(target)
+    return torch.abs(pred[ok] - target[ok]).mean()
+
+
+@torch.no_grad()
+def predict(models: list[nn.Module], x: torch.Tensor, bs: int = 8192) -> np.ndarray:
+    outs = []
+    for m in models:
+        m.eval()
+        outs.append(torch.cat([m(x[s : s + bs]) for s in range(0, len(x), bs)]).clamp(0, 1))
+    return torch.stack(outs).mean(0).cpu().numpy().astype(np.float64)
+
+
+def train_member(x: torch.Tensor, y: torch.Tensor, rows: np.ndarray, multi: bool, args, seed: int, val: tuple | None, tag: str):
+    set_seed(seed)
+    model = PixelwiseConvGRU(args.radius, args.radius, multi_pixel=multi).to(x.device)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
+    steps_per_epoch = math.ceil(len(rows) / args.batch_size)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs * steps_per_epoch) if args.cosine else None
+    gen = torch.Generator().manual_seed(seed)
+    rows_t = torch.as_tensor(rows, device=x.device)
+    hist = []
+    for ep in range(args.epochs):
         model.train()
-        running = 0.0
-        seen = 0
-        for sub_dsis, targets in loader:
-            sub_dsis = sub_dsis.to(device)
-            targets = targets.to(device)
-            optimizer.zero_grad(set_to_none=True)
-            loss = loss_fn(model(sub_dsis), targets)
+        perm = rows_t[torch.randperm(len(rows), generator=gen).to(x.device)]
+        tot, seen = torch.zeros((), device=x.device), 0
+        for s in range(0, len(perm), args.batch_size):
+            idx = perm[s : s + args.batch_size]
+            out = model(x[idx])
+            loss = masked_l1(out, y[idx]) if multi else torch.abs(out[:, 0] - y[idx]).mean()
+            opt.zero_grad(set_to_none=True)
             loss.backward()
-            optimizer.step()
-            running += float(loss.item()) * sub_dsis.shape[0]
-            seen += sub_dsis.shape[0]
-        val_prediction = predict_array(model, val_npz["sub_dsis"], device, args.batch_size)
-        if args.multi_pixel and "targets_3x3" in val_npz:
-            val_targets = val_npz["targets_3x3"]
-        else:
-            val_targets = val_npz["targets"][:, None]
-        val_mae = float(np.mean(np.abs(val_prediction - val_targets)))
-        history.append(
-            {
-                "member": member,
-                "epoch": epoch + 1,
-                "train_mae_norm": running / max(seen, 1),
-                "val_mae_norm": val_mae,
-            }
-        )
-        print(json.dumps(history[-1]), flush=True)
-    return history
-
-
-def predict_array(model: nn.Module, sub_dsis: np.ndarray, device: torch.device, batch_size: int) -> np.ndarray:
-    model.eval()
-    outputs: list[np.ndarray] = []
-    with torch.no_grad():
-        for start in range(0, len(sub_dsis), batch_size):
-            batch = torch.from_numpy(sub_dsis[start : start + batch_size].astype(np.float32)).to(device)
-            outputs.append(model(batch).detach().cpu().numpy())
-    return np.concatenate(outputs, axis=0)
-
-
-def predict_ensemble(models: list[nn.Module], sub_dsis: np.ndarray, device: torch.device, batch_size: int) -> np.ndarray:
-    predictions = [predict_array(model, sub_dsis, device, batch_size) for model in models]
-    return np.mean(np.stack(predictions, axis=0), axis=0)
-
-
-def method_name(multi_pixel: bool, ensemble_size: int) -> str:
-    if multi_pixel:
-        return "derdnet_multi_pixel_ensemble" if ensemble_size > 1 else "derdnet_multi_pixel"
-    return "derdnet_ensemble" if ensemble_size > 1 else "derdnet_single_pixel"
+            opt.step()
+            if sched is not None:
+                sched.step()
+            tot += loss.detach() * len(idx)
+            seen += len(idx)
+        rec = {"member": tag, "epoch": ep + 1, "train_mae_cm": float(tot) / seen * SPAN * 100}
+        if val is not None:
+            xv, yv = val
+            p = predict([model], xv)
+            yv = yv if multi else yv[:, None]
+            ok = np.isfinite(yv)
+            rec["val_mae_cm"] = float(np.mean(np.abs(p[ok] - yv[ok])) * SPAN * 100)
+        hist.append(rec)
+        log(json.dumps(rec))
+    return model, hist
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path, default=Path("data/synthetic_dsi"))
-    parser.add_argument("--output-dir", type=Path, default=Path("checkpoints/derdnet"))
-    parser.add_argument("--epochs", type=int, default=3)
-    parser.add_argument("--batch-size", type=int, default=64)
-    parser.add_argument("--lr", type=float, default=1e-3)
-    parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--num-workers", type=int, default=2)
-    parser.add_argument("--ensemble-size", type=int, default=1)
-    parser.add_argument("--multi-pixel", action="store_true")
-    parser.add_argument("--cpu", action="store_true")
-    args = parser.parse_args()
-    train(args)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data-root", type=Path, default=ROOT / "data/mvsec_xseq")
+    ap.add_argument("--out", type=Path, default=ROOT / "checkpoints/mvsec_xseq/derdnet")
+    ap.add_argument("--radius", type=int, default=3, help="Sub-DSI radius (3 -> 7x7, paper default; 4 -> 9x9)")
+    ap.add_argument("--epochs", type=int, default=3)
+    ap.add_argument("--batch-size", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--cosine", action="store_true")
+    ap.add_argument("--ensemble", type=int, default=2, help="members trained on disjoint DSI subsets (frame index mod E)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--train-frac", type=float, default=1.0)
+    ap.add_argument("--train-pixels", choices=["fdenser", "forig"], default="fdenser")
+    ap.add_argument("--include-val", action="store_true", help="also train on the validation block")
+    ap.add_argument("--centre-only", action="store_true", help="ablation: drop the spatial context of the Sub-DSI")
+    ap.add_argument("--multi-head", choices=["learned", "copy"], default="learned",
+                    help="learned 3x3 head (paper multi-pixel network) or copy the single-pixel estimate to the 3x3")
+    args = ap.parse_args()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    args.out.mkdir(parents=True, exist_ok=True)
+    set_seed(args.seed)
+
+    tr = load_split("train", args.data_root)
+    va = load_split("val", args.data_root)
+    te = load_split("test", args.data_root, with_labels=False)
+    rows = np.flatnonzero(tr["in_fdenser"] if args.train_pixels == "fdenser" else tr["in_forig"])
+    rows = rows[np.isfinite(tr["depth"][rows])]
+    if args.train_frac < 1.0:
+        rows = np.sort(np.random.default_rng(args.seed).choice(rows, int(len(rows) * args.train_frac), replace=False))
+    log("train rows", len(rows), "val rows", len(va["depth"]), "test rows", te["meta"]["num_rows"])
+
+    x_tr = prepare_inputs(tr["sub_dsis"], rows, args.radius, args.centre_only, device)
+    y1 = torch.as_tensor(norm_targets(tr["depth"][rows]), device=device)
+    y9 = torch.as_tensor(norm_targets(tr["depth_3x3"][rows]), device=device)
+    frame_of = tr["frame"][rows]
+    if args.include_val:
+        vrows = np.flatnonzero((va["in_fdenser"] if args.train_pixels == "fdenser" else va["in_forig"]) & np.isfinite(va["depth"]))
+        x_tr = torch.cat([x_tr, prepare_inputs(va["sub_dsis"], vrows, args.radius, args.centre_only, device)])
+        y1 = torch.cat([y1, torch.as_tensor(norm_targets(va["depth"][vrows]), device=device)])
+        y9 = torch.cat([y9, torch.as_tensor(norm_targets(va["depth_3x3"][vrows]), device=device)])
+        frame_of = np.concatenate([frame_of, va["frame"][vrows] + int(tr["frame"].max()) + 1])
+    all_va = np.arange(len(va["depth"]))
+    x_va = prepare_inputs(va["sub_dsis"], all_va, args.radius, args.centre_only, device)
+    val_ok = np.isfinite(va["depth"])
+    x_va_ok = x_va[torch.as_tensor(np.flatnonzero(val_ok), device=device)]
+    val_single = (x_va_ok, norm_targets(va["depth"][val_ok]))
+    val_multi = (x_va_ok, norm_targets(va["depth_3x3"][val_ok]))
+    log("inputs on", device, tuple(x_tr.shape), x_tr.dtype)
+
+    member_rows = [np.flatnonzero(frame_of % args.ensemble == m) for m in range(args.ensemble)]
+    heads = {"single": False} if args.multi_head == "copy" else {"single": False, "multi": True}
+    models: dict[str, list[nn.Module]] = {}
+    history = []
+    for head, multi in heads.items():
+        models[head] = []
+        for m, r in enumerate(member_rows):
+            model, hist = train_member(x_tr, y9 if multi else y1, r, multi, args, args.seed * 100 + m + (50 if multi else 0),
+                                       val_multi if multi else val_single, f"{head}{m}")
+            models[head].append(model)
+            history += hist
+            torch.save({"state_dict": model.state_dict(), "radius": args.radius, "multi_pixel": multi}, args.out / f"model_{head}_member{m}.pt")
+    del x_tr, y1, y9
+
+    def write(split: str, data: dict, x: torch.Tensor | None) -> None:
+        if x is None:
+            x = prepare_inputs(data["sub_dsis"], np.arange(int(data["meta"]["num_rows"])), args.radius, args.centre_only, device)
+        z1 = predict(models["single"], x)[:, 0]
+        z9 = predict(models["multi"], x) if "multi" in models else np.repeat(z1[:, None], 9, axis=1)
+        np.savez_compressed(args.out / f"{split}_predictions.npz",
+                            depth_m=(DEPTH_MIN_M + SPAN * z1).astype(np.float32),
+                            depth_3x3_m=(DEPTH_MIN_M + SPAN * z9).astype(np.float32))
+        log("wrote", split, "predictions", len(z1))
+
+    write("val", va, x_va)
+    del x_va
+    write("test", te, None)
+    p1 = parameter_count(models["single"][0])
+    meta = {
+        "method": "DERD-Net (ensemble of %d, %dx%d Sub-DSI)" % (args.ensemble, 2 * args.radius + 1, 2 * args.radius + 1),
+        "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
+        "param_count_per_network": {h: parameter_count(ms[0]) for h, ms in models.items()},
+        "networks": {h: len(ms) for h, ms in models.items()},
+        "param_count_single_pixel_ensemble": p1 * args.ensemble,
+        "train_rows": int(len(rows)),
+        "history": history,
+        "seconds": time.time() - T0,
+    }
+    (args.out / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+    log("done", json.dumps({k: meta[k] for k in ("param_count_per_network", "train_rows", "seconds")}))
 
 
 if __name__ == "__main__":

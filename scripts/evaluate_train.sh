@@ -1,13 +1,11 @@
 #!/bin/bash
-# Visible train-slice evaluator. It reads prediction artifacts and writes scores_train.json.
+# Visible train-slice evaluator (validation blocks of indoor_flying2/3). Scores
+# every method directory under checkpoints/mvsec_xseq/ (or $PRED_ROOT) and writes
+# scoring/scores_train.json.
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/.."
 
-python -m eval.train.evaluate_predictions \
-  --derdnet-dir "${DERDNET_DIR:-checkpoints/mvsec_flying1_subdsi/derdnet}" \
-  --argmax-dir "${ARGMAX_DIR:-checkpoints/mvsec_flying1_subdsi/argmax}" \
-  --data-file "${DATA_FILE:-data/mvsec_flying1_dsi/test.npz}" \
-  --output scoring/scores_train.json \
-  "$@"
+rm -f scoring/scores_train.json
+python -m eval.train.evaluate --pred-root "${PRED_ROOT:-checkpoints/mvsec_xseq}" --output scoring/scores_train.json

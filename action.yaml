@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Diagnostic: rebuild MVSEC indoor_flying1 DSIs from raw events and match conventions against the released DSIs; check GT alignment and authors' released weights on the gym test set; summarise indoor_flying2/3 bags."
+notes: "Hardening job: build the cross-sequence MVSEC benchmark (train indoor_flying2+3, test indoor_flying1) from raw bags with the validated DSI generator; hidden test labels in eval/test; train the DERD-Net reference with paper settings (linear output, F_denser training pixels, even/odd ensemble, 3 epochs); score train/test; run hardening probes (seed repeats, 9x9 / no-EL / weak / centre-only / train+val / cosine variants, shortcut and invalid-output sets, authors' weights) with paired per-frame bootstrap against the reference."

@@ -28,7 +28,12 @@ class DSIConfig:
     depth_min: float = 1.0
     depth_max: float = 6.5
     num_planes: int = 100
-    spacing: str = "inverse"  # "inverse" (uniform in 1/z) or "linear"
+    # Conventions below are the ones that reproduce the DSIs released by the
+    # DERD-Net authors (volume correlation 0.99, see data/dsi_generator_validation.json):
+    # planes linear in depth from 1 m (plane 0) to 6.5 m (plane 99), 1 s of events
+    # centred on the reference time, left-camera reference view with the rectified
+    # projection intrinsics and no rectification rotation, harmonic-mean fusion.
+    spacing: str = "linear"  # "linear" or "inverse" (uniform in 1/z)
     near_first: bool = True  # plane 0 is depth_min
     width: int = 346
     height: int = 260

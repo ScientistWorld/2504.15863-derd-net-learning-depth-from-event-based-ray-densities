@@ -12,6 +12,11 @@
    released DSIs and (c) from regenerated DSIs, to check labels and generator.
 4. Summarise the indoor_flying 2/3 bags (durations, motion) for the
    cross-sequence benchmark.
+
+Historical audit script of the gym builder (job 775a007d-3de): stage 5a reads
+the retired previous-gym files (data/mvsec_flying1_dsi), and stages 4-5 read the
+hidden indoor_flying1 ground truth. Its findings are summarised in
+data/dsi_generator_validation.json; it is not part of any pipeline.
 """
 
 from __future__ import annotations
@@ -141,7 +146,7 @@ def main():
     calib = read_calib()
 
     # ---------------- read flying1 ----------------
-    data_bag, gt_bag = DL / "indoor_flying1_data.bag", DL / "indoor_flying1_gt.bag"
+    data_bag, gt_bag = DL / "indoor_flying1_data.bag", ROOT / "eval/test/downloads/indoor_flying1_gt.bag"
     REPORT["flying1_topics"] = {"data": topic_summary(data_bag), "gt": topic_summary(gt_bag)}
     log("topics", json.dumps(REPORT["flying1_topics"])[:2000])
     evL = read_events(data_bag, LEFT_EVENTS)

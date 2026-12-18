@@ -1,0 +1,257 @@
+{
+ "_about": "Check of data/emvs_dsi.py against the 205 fused DSIs the DERD-Net authors released for MVSEC indoor_flying1 (10.5-20.7 s). Produced by method/checks/diagnose_dsi_and_labels.py (job 775a007d-3de). corr_vol: Pearson correlation of the full 100x260x346 volumes; corr_conf: of the per-pixel max (confidence) maps; scale_sum: ratio of total ray counts (regenerated / released); argmax_within1_at_sel: share of selected pixels whose argmax plane differs by at most one plane.",
+ "chosen_config": {
+  "depth_min": 1.0,
+  "depth_max": 6.5,
+  "num_planes": 100,
+  "spacing": "linear",
+  "near_first": true,
+  "width": 346,
+  "height": 260,
+  "span_s": 1.0,
+  "window": "centered",
+  "pose_cam_to_world": true,
+  "right_extrinsic_inverse": true,
+  "rectified_reference": false,
+  "reference_intrinsics": "P",
+  "fusion": "harmonic"
+ },
+ "released_file_time_origin": {
+  "origin_minus_data_bag_start_s": -2.86102294921875e-06,
+  "origin_minus_first_depth_stamp_s": -0.2884654998779297
+ },
+ "convention_search_top": [
+  {
+   "cfg": {
+    "spacing": "linear",
+    "near_first": true,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": false,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.992,
+   "corr_conf": 0.9926
+  },
+  {
+   "cfg": {
+    "spacing": "linear",
+    "near_first": true,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": true,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.8812,
+   "corr_conf": 0.9263
+  },
+  {
+   "cfg": {
+    "spacing": "linear",
+    "near_first": true,
+    "right_extrinsic_inverse": false,
+    "rectified_reference": false,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.7887,
+   "corr_conf": 0.8376
+  },
+  {
+   "cfg": {
+    "spacing": "linear",
+    "near_first": false,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": false,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.7819,
+   "corr_conf": 0.9926
+  },
+  {
+   "cfg": {
+    "spacing": "inverse",
+    "near_first": true,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": false,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.7625,
+   "corr_conf": 0.9922
+  },
+  {
+   "cfg": {
+    "spacing": "linear",
+    "near_first": false,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": true,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.7591,
+   "corr_conf": 0.9263
+  },
+  {
+   "cfg": {
+    "spacing": "inverse",
+    "near_first": true,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": true,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.7583,
+   "corr_conf": 0.9276
+  },
+  {
+   "cfg": {
+    "spacing": "inverse",
+    "near_first": false,
+    "right_extrinsic_inverse": true,
+    "rectified_reference": false,
+    "reference_intrinsics": "P"
+   },
+   "corr_vol": 0.7396,
+   "corr_conf": 0.9922
+  }
+ ],
+ "validation_10_dsis": [
+  {
+   "t_rel": 10.5,
+   "corr_vol": 0.9944,
+   "corr_conf": 0.9915,
+   "scale_sum": 1.0051,
+   "max_rel": 44.1597,
+   "max_gen": 44.0246,
+   "argmax_within1_at_sel": 0.8962,
+   "argmax_within3_at_sel": 0.9624,
+   "n_sel_rel": 2341,
+   "n_sel_gen": 2351,
+   "sel_iou": 0.5254
+  },
+  {
+   "t_rel": 11.5,
+   "corr_vol": 0.9969,
+   "corr_conf": 0.9972,
+   "scale_sum": 0.9911,
+   "max_rel": 44.7663,
+   "max_gen": 44.8208,
+   "argmax_within1_at_sel": 0.979,
+   "argmax_within3_at_sel": 0.9962,
+   "n_sel_rel": 1571,
+   "n_sel_gen": 1556,
+   "sel_iou": 0.792
+  },
+  {
+   "t_rel": 12.5,
+   "corr_vol": 0.998,
+   "corr_conf": 0.9982,
+   "scale_sum": 0.9976,
+   "max_rel": 40.3138,
+   "max_gen": 39.116,
+   "argmax_within1_at_sel": 0.9535,
+   "argmax_within3_at_sel": 0.993,
+   "n_sel_rel": 2151,
+   "n_sel_gen": 2126,
+   "sel_iou": 0.774
+  },
+  {
+   "t_rel": 13.5,
+   "corr_vol": 0.9939,
+   "corr_conf": 0.9949,
+   "scale_sum": 0.9782,
+   "max_rel": 23.1035,
+   "max_gen": 23.0924,
+   "argmax_within1_at_sel": 0.9452,
+   "argmax_within3_at_sel": 0.9795,
+   "n_sel_rel": 292,
+   "n_sel_gen": 311,
+   "sel_iou": 0.5703
+  },
+  {
+   "t_rel": 14.5,
+   "corr_vol": 0.9958,
+   "corr_conf": 0.9972,
+   "scale_sum": 0.9935,
+   "max_rel": 33.1261,
+   "max_gen": 32.97,
+   "argmax_within1_at_sel": 0.9137,
+   "argmax_within3_at_sel": 0.9808,
+   "n_sel_rel": 626,
+   "n_sel_gen": 579,
+   "sel_iou": 0.7264
+  },
+  {
+   "t_rel": 16.0,
+   "corr_vol": 0.9666,
+   "corr_conf": 0.9638,
+   "scale_sum": 0.9912,
+   "max_rel": 50.5433,
+   "max_gen": 50.8857,
+   "argmax_within1_at_sel": 0.8101,
+   "argmax_within3_at_sel": 0.957,
+   "n_sel_rel": 1675,
+   "n_sel_gen": 1670,
+   "sel_iou": 0.2792
+  },
+  {
+   "t_rel": 17.0,
+   "corr_vol": 0.9947,
+   "corr_conf": 0.9935,
+   "scale_sum": 1.002,
+   "max_rel": 57.1489,
+   "max_gen": 57.3245,
+   "argmax_within1_at_sel": 0.9833,
+   "argmax_within3_at_sel": 0.9953,
+   "n_sel_rel": 1495,
+   "n_sel_gen": 1439,
+   "sel_iou": 0.6999
+  },
+  {
+   "t_rel": 18.5,
+   "corr_vol": 0.995,
+   "corr_conf": 0.9958,
+   "scale_sum": 0.9952,
+   "max_rel": 36.7795,
+   "max_gen": 36.056,
+   "argmax_within1_at_sel": 0.9448,
+   "argmax_within3_at_sel": 0.9875,
+   "n_sel_rel": 562,
+   "n_sel_gen": 570,
+   "sel_iou": 0.7715
+  },
+  {
+   "t_rel": 19.5,
+   "corr_vol": 0.9933,
+   "corr_conf": 0.9937,
+   "scale_sum": 1.0263,
+   "max_rel": 36.1172,
+   "max_gen": 36.9265,
+   "argmax_within1_at_sel": 0.9834,
+   "argmax_within3_at_sel": 0.9934,
+   "n_sel_rel": 301,
+   "n_sel_gen": 301,
+   "sel_iou": 0.7654
+  },
+  {
+   "t_rel": 20.5,
+   "corr_vol": 0.9879,
+   "corr_conf": 0.991,
+   "scale_sum": 0.9953,
+   "max_rel": 32.6164,
+   "max_gen": 31.1545,
+   "argmax_within1_at_sel": 0.9387,
+   "argmax_within3_at_sel": 0.9953,
+   "n_sel_rel": 424,
+   "n_sel_gen": 429,
+   "sel_iou": 0.6958
+  }
+ ],
+ "validation_summary": {
+  "corr_vol_min": 0.9666,
+  "corr_vol_median": 0.9947,
+  "scale_sum_range": [
+   0.9782,
+   1.0263
+  ],
+  "argmax_within1_at_sel_range": [
+   0.8101,
+   0.9834
+  ]
+ }
+}

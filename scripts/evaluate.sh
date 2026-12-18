@@ -1,12 +1,9 @@
 #!/bin/bash
-# Self-contained evaluator. It reads prediction artifacts and writes scores.json.
+# Main evaluator: same scoring as the hidden test, written to scoring/scores.json.
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/.."
 
-python -m eval.evaluate_predictions \
-  --derdnet-dir "${DERDNET_DIR:-checkpoints/mvsec_flying1_subdsi/derdnet}" \
-  --argmax-dir "${ARGMAX_DIR:-checkpoints/mvsec_flying1_subdsi/argmax}" \
-  --output scoring/scores.json \
-  "$@"
+rm -f scoring/scores.json
+python -m eval.test.evaluate --pred-root "${PRED_ROOT:-checkpoints/mvsec_xseq}" --output scoring/scores.json

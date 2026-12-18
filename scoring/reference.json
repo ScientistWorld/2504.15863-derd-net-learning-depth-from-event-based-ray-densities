@@ -1,95 +1,264 @@
 {
   "experiments": {
-    "mvsec_flying1_subdsi": {
-      "description": "MVSEC indoor_flying1 released fused-DSI subset. Paper reference numbers are Table 12 stereo F_orig for indoor_flying1; this runnable gym evaluates held-out timestamps from the authors' public DSI files.",
-      "weight": 0.6498,
+    "mvsec_xseq_forig": {
+      "description": "Sparse metric depth on MVSEC indoor_flying1 (unseen flight; development data from indoor_flying2/3) at the pixels picked by the original adaptive-threshold selection F_orig. Paper reference: Table 12, indoor_flying1, stereo, F_orig.",
+      "weight": 0.45,
       "primary_metric": "relative_mae_reduction_vs_argmax_pct",
       "metrics": {
-        "relative_mae_reduction_vs_argmax_pct": {"higher_is_better": true, "coefficient": 1.0, "description": "Depth-error improvement over the evaluated argmax DSI baseline on the same slice."},
-        "mean_abs_error_norm": {"higher_is_better": false, "coefficient": -0.6, "description": "Average absolute depth error in normalized depth units."},
-        "median_abs_error_norm": {"higher_is_better": false, "coefficient": -0.3, "description": "Median absolute depth error in normalized depth units, reducing sensitivity to outliers."},
-        "bad_pix_0.05_pct": {"higher_is_better": false, "coefficient": -0.2, "description": "Percentage of evaluated predictions with normalized absolute error above 0.05."},
-        "mean_abs_error_cm": {"higher_is_better": false, "coefficient": -1.0, "description": "Average metric depth error in centimeters."},
-        "median_abs_error_cm": {"higher_is_better": false, "coefficient": -0.6, "description": "Median metric depth error in centimeters."},
-        "bad_pix_pct": {"higher_is_better": false, "coefficient": -0.3, "description": "Percentage of evaluated predictions with metric absolute error above one meter."},
-        "abs_relative_error_pct": {"higher_is_better": false, "coefficient": -0.2, "description": "Average absolute relative depth error in percent."},
-        "log_rmse_x100": {"higher_is_better": false, "coefficient": -0.2, "description": "Log-depth RMSE multiplied by 100, emphasizing multiplicative depth mistakes."},
-        "silog_x100": {"higher_is_better": false, "coefficient": -0.2, "description": "Scale-invariant log-depth error multiplied by 100."},
-        "delta_1.25_pct": {"higher_is_better": true, "coefficient": 0.2, "description": "Percentage of predictions within a 1.25 multiplicative depth ratio."},
-        "delta_1.25^2_pct": {"higher_is_better": true, "coefficient": 0.1, "description": "Percentage of predictions within a 1.25 squared multiplicative depth ratio."},
-        "delta_1.25^3_pct": {"higher_is_better": true, "coefficient": 0.05, "description": "Percentage of predictions within a 1.25 cubed multiplicative depth ratio."},
-        "selected_points": {"higher_is_better": true, "coefficient": 0.0, "description": "Raw count of unique evaluated image coordinates, kept for audit because selected_points_million carries the scoring weight."},
-        "selected_points_million": {"higher_is_better": true, "coefficient": 0.4, "description": "Unique evaluated image-coordinate coverage in millions of points."},
-        "param_count_k": {"higher_is_better": false, "coefficient": -0.1, "description": "Learned parameter count in thousands, penalizing gains that only come from larger local models."}
+        "relative_mae_reduction_vs_argmax_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Reduction of the mean absolute depth error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent)."
+        },
+        "mean_abs_error_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute depth error in cm (informational; carried by the primary metric)."
+        },
+        "median_abs_error_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Median absolute depth error in cm."
+        },
+        "bad_pix_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Percent of pixels whose disparity error exceeds 5 px and 5 % of the true disparity."
+        },
+        "silog_x100": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Scale-invariant log error x100."
+        },
+        "abs_rel_error_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Mean absolute error divided by the estimated depth (percent)."
+        },
+        "log_rmse_x100": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "RMSE of log depth x100."
+        },
+        "delta_1.25_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25."
+        },
+        "delta_1.25^2_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25^2 (close to saturation)."
+        },
+        "delta_1.25^3_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25^3 (saturated; informational)."
+        }
       },
       "results": {
-        "argmax_baseline": {"type": "baseline", "mean_abs_error_cm": 22.53, "median_abs_error_cm": 9.72, "bad_pix_pct": 1.3, "selected_points_million": 0.96, "param_count_k": 0.0},
-        "derdnet_single_pixel": {"type": "proposed", "relative_mae_reduction_vs_argmax_pct": 48.11, "mean_abs_error_cm": 11.69, "median_abs_error_cm": 5.42, "bad_pix_pct": 0.86, "selected_points_million": 0.98, "param_count_k": 72.0},
-        "derdnet_ensemble": {"type": "proposed", "relative_mae_reduction_vs_argmax_pct": 48.11, "mean_abs_error_cm": 11.69, "median_abs_error_cm": 5.42, "bad_pix_pct": 0.86, "selected_points_million": 0.98, "param_count_k": 144.0},
-        "derdnet_multi_pixel": {"type": "proposed", "relative_mae_reduction_vs_argmax_pct": 45.54, "mean_abs_error_cm": 12.27, "median_abs_error_cm": 5.68, "bad_pix_pct": 0.86, "selected_points_million": 5.16, "param_count_k": 72.0}
+        "derdnet": {
+          "type": "proposed",
+          "mean_abs_error_cm": 11.69,
+          "median_abs_error_cm": 5.42,
+          "bad_pix_pct": 0.86,
+          "silog_x100": 0.97,
+          "abs_rel_error_pct": 4.9,
+          "log_rmse_x100": 9.88,
+          "delta_1.25_pct": 96.87,
+          "delta_1.25^2_pct": 98.85,
+          "delta_1.25^3_pct": 99.65,
+          "relative_mae_reduction_vs_argmax_pct": 48.11,
+          "source": "paper Table 12, MVSEC indoor_flying1, stereo, F_orig, DERD-Net"
+        },
+        "mc_emvs_argmax": {
+          "type": "baseline",
+          "mean_abs_error_cm": 22.53,
+          "median_abs_error_cm": 9.72,
+          "bad_pix_pct": 1.3,
+          "silog_x100": 1.94,
+          "abs_rel_error_pct": 7.91,
+          "log_rmse_x100": 14.11,
+          "delta_1.25_pct": 93.49,
+          "delta_1.25^2_pct": 97.5,
+          "delta_1.25^3_pct": 99.17,
+          "relative_mae_reduction_vs_argmax_pct": 0.0,
+          "source": "paper Table 12, MVSEC indoor_flying1, stereo, F_orig, MC-EMVS"
+        }
       }
     },
-    "mvsec_flying1_subdsi_fdenser": {
-      "description": "MVSEC indoor_flying1 released fused-DSI subset with the paper's denser adaptive filter setting. Paper reference numbers are Table 12 stereo F_denser for indoor_flying1; this runnable gym evaluates held-out timestamps from the authors' public DSI files.",
+    "mvsec_xseq_fdenser": {
+      "description": "Same task at the roughly 3x denser pixel set F_denser (completeness vs accuracy). Paper reference: Table 12, indoor_flying1, stereo, F_denser.",
       "weight": 0.35,
       "primary_metric": "relative_mae_reduction_vs_argmax_pct",
       "metrics": {
-        "relative_mae_reduction_vs_argmax_pct": {"higher_is_better": true, "coefficient": 1.0, "description": "Depth-error improvement over the evaluated argmax DSI baseline on the same denser-filter slice."},
-        "mean_abs_error_norm": {"higher_is_better": false, "coefficient": -0.6, "description": "Average absolute depth error in normalized depth units."},
-        "median_abs_error_norm": {"higher_is_better": false, "coefficient": -0.3, "description": "Median absolute depth error in normalized depth units, reducing sensitivity to outliers."},
-        "bad_pix_0.05_pct": {"higher_is_better": false, "coefficient": -0.2, "description": "Percentage of evaluated predictions with normalized absolute error above 0.05."},
-        "mean_abs_error_cm": {"higher_is_better": false, "coefficient": -1.0, "description": "Average metric depth error in centimeters."},
-        "median_abs_error_cm": {"higher_is_better": false, "coefficient": -0.6, "description": "Median metric depth error in centimeters."},
-        "bad_pix_pct": {"higher_is_better": false, "coefficient": -0.3, "description": "Percentage of evaluated predictions with metric absolute error above one meter."},
-        "abs_relative_error_pct": {"higher_is_better": false, "coefficient": -0.2, "description": "Average absolute relative depth error in percent."},
-        "log_rmse_x100": {"higher_is_better": false, "coefficient": -0.2, "description": "Log-depth RMSE multiplied by 100, emphasizing multiplicative depth mistakes."},
-        "silog_x100": {"higher_is_better": false, "coefficient": -0.2, "description": "Scale-invariant log-depth error multiplied by 100."},
-        "delta_1.25_pct": {"higher_is_better": true, "coefficient": 0.2, "description": "Percentage of predictions within a 1.25 multiplicative depth ratio."},
-        "delta_1.25^2_pct": {"higher_is_better": true, "coefficient": 0.1, "description": "Percentage of predictions within a 1.25 squared multiplicative depth ratio."},
-        "delta_1.25^3_pct": {"higher_is_better": true, "coefficient": 0.05, "description": "Percentage of predictions within a 1.25 cubed multiplicative depth ratio."},
-        "selected_points": {"higher_is_better": true, "coefficient": 0.0, "description": "Raw count of unique evaluated image coordinates, kept for audit because selected_points_million carries the scoring weight."},
-        "selected_points_million": {"higher_is_better": true, "coefficient": 0.4, "description": "Unique evaluated image-coordinate coverage in millions of points."},
-        "param_count_k": {"higher_is_better": false, "coefficient": -0.1, "description": "Learned parameter count in thousands, penalizing gains that only come from larger local models."}
+        "relative_mae_reduction_vs_argmax_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Reduction of the mean absolute depth error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent)."
+        },
+        "mean_abs_error_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute depth error in cm (informational; carried by the primary metric)."
+        },
+        "median_abs_error_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.7,
+          "description": "Median absolute depth error in cm."
+        },
+        "bad_pix_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Percent of pixels whose disparity error exceeds 5 px and 5 % of the true disparity."
+        },
+        "silog_x100": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Scale-invariant log error x100."
+        },
+        "abs_rel_error_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Mean absolute error divided by the estimated depth (percent)."
+        },
+        "log_rmse_x100": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "RMSE of log depth x100."
+        },
+        "delta_1.25_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25."
+        },
+        "delta_1.25^2_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25^2 (close to saturation)."
+        },
+        "delta_1.25^3_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25^3 (saturated; informational)."
+        }
       },
       "results": {
-        "argmax_baseline": {"type": "baseline", "mean_abs_error_cm": 31.43, "median_abs_error_cm": 13.14, "bad_pix_pct": 3.11, "selected_points_million": 3.01, "param_count_k": 0.0},
-        "derdnet_single_pixel": {"type": "proposed", "relative_mae_reduction_vs_argmax_pct": 52.72, "mean_abs_error_cm": 14.86, "median_abs_error_cm": 6.47, "bad_pix_pct": 1.31, "selected_points_million": 3.01, "param_count_k": 72.0},
-        "derdnet_ensemble": {"type": "proposed", "relative_mae_reduction_vs_argmax_pct": 52.72, "mean_abs_error_cm": 14.86, "median_abs_error_cm": 6.47, "bad_pix_pct": 1.31, "selected_points_million": 3.01, "param_count_k": 144.0},
-        "derdnet_multi_pixel": {"type": "proposed", "relative_mae_reduction_vs_argmax_pct": 50.46, "mean_abs_error_cm": 15.57, "median_abs_error_cm": 6.59, "bad_pix_pct": 1.37, "selected_points_million": 11.71, "param_count_k": 72.0}
+        "derdnet": {
+          "type": "proposed",
+          "mean_abs_error_cm": 14.86,
+          "median_abs_error_cm": 6.47,
+          "bad_pix_pct": 1.31,
+          "silog_x100": 1.49,
+          "abs_rel_error_pct": 6.14,
+          "log_rmse_x100": 12.3,
+          "delta_1.25_pct": 95.45,
+          "delta_1.25^2_pct": 98.24,
+          "delta_1.25^3_pct": 99.37,
+          "relative_mae_reduction_vs_argmax_pct": 52.72,
+          "source": "paper Table 12, MVSEC indoor_flying1, stereo, F_denser, DERD-Net"
+        },
+        "mc_emvs_argmax": {
+          "type": "baseline",
+          "mean_abs_error_cm": 31.43,
+          "median_abs_error_cm": 13.14,
+          "bad_pix_pct": 3.11,
+          "silog_x100": 3.99,
+          "abs_rel_error_pct": 11.69,
+          "log_rmse_x100": 20.03,
+          "delta_1.25_pct": 88.16,
+          "delta_1.25^2_pct": 95.28,
+          "delta_1.25^3_pct": 97.91,
+          "relative_mae_reduction_vs_argmax_pct": 0.0,
+          "source": "paper Table 12, MVSEC indoor_flying1, stereo, F_denser, MC-EMVS"
+        }
       }
     },
-    "mvsec_stereo_depth": {
-      "description": "Paper Table 11 MVSEC indoor_flying averaged stereo depth estimation. Reference-only context for the full benchmark.",
-      "weight": 0.0001,
-      "primary_metric": "mean_abs_error_cm",
+    "mvsec_xseq_forig_multipixel": {
+      "description": "Depth at the full 3x3 neighbourhood of every F_orig pixel (densification). The fixed baseline fills the neighbourhood with the centre's DSI-argmax depth. Paper reference: Table 12, indoor_flying1, stereo, F_orig, multi-pixel vs MC-EMVS + MF.",
+      "weight": 0.2,
+      "primary_metric": "relative_mae_reduction_vs_argmax_pct",
       "metrics": {
-        "mean_abs_error_cm": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context average metric depth error in centimeters; not part of the runnable train/test gym."},
-        "median_abs_error_cm": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context median metric depth error in centimeters; not part of the runnable train/test gym."},
-        "bad_pix_pct": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context percentage of predictions above the bad-pixel threshold; not part of the runnable train/test gym."},
-        "selected_points_million": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-context sparse-depth coverage in millions of points; not part of the runnable train/test gym."}
+        "relative_mae_reduction_vs_argmax_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Reduction of the mean absolute depth error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent)."
+        },
+        "mean_abs_error_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute depth error in cm (informational; carried by the primary metric)."
+        },
+        "median_abs_error_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Median absolute depth error in cm."
+        },
+        "bad_pix_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Percent of pixels whose disparity error exceeds 5 px and 5 % of the true disparity."
+        },
+        "silog_x100": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Scale-invariant log error x100."
+        },
+        "abs_rel_error_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Mean absolute error divided by the estimated depth (percent)."
+        },
+        "log_rmse_x100": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "RMSE of log depth x100."
+        },
+        "delta_1.25_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25."
+        },
+        "delta_1.25^2_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25^2 (close to saturation)."
+        },
+        "delta_1.25^3_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Percent of pixels with max(est/gt, gt/est) < 1.25^3 (saturated; informational)."
+        }
       },
       "results": {
-        "mc_emvs_stereo_f_orig": {"type": "baseline", "mean_abs_error_cm": 20.07, "median_abs_error_cm": 9.53, "bad_pix_pct": 1.35, "selected_points_million": 0.81},
-        "derdnet_single_pixel_stereo_f_orig": {"type": "proposed", "mean_abs_error_cm": 11.69, "median_abs_error_cm": 5.5, "bad_pix_pct": 0.89, "selected_points_million": 0.79},
-        "derdnet_single_pixel_stereo_f_denser": {"type": "proposed", "mean_abs_error_cm": 15.24, "median_abs_error_cm": 6.68, "bad_pix_pct": 1.7, "selected_points_million": 2.77},
-        "derdnet_multipixel_stereo_f_denser": {"type": "proposed", "mean_abs_error_cm": 15.68, "median_abs_error_cm": 6.73, "bad_pix_pct": 1.74, "selected_points_million": 11.33}
-      }
-    },
-    "dsec_stereo_depth": {
-      "description": "Paper Table 15 DSEC Zurich_City_04_a stereo depth estimation. Reference-only context until DSEC DSIs are added.",
-      "weight": 0.0001,
-      "primary_metric": "mean_abs_error_m",
-      "metrics": {
-        "mean_abs_error_m": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context average metric depth error in meters; not part of the runnable train/test gym."},
-        "median_abs_error_m": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context median metric depth error in meters; not part of the runnable train/test gym."},
-        "bad_pix_pct": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-context percentage of predictions above the bad-pixel threshold; not part of the runnable train/test gym."},
-        "selected_points_million": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-context sparse-depth coverage in millions of points; not part of the runnable train/test gym."}
-      },
-      "results": {
-        "mc_emvs_stereo_f_orig": {"type": "baseline", "mean_abs_error_m": 3.27, "median_abs_error_m": 0.9, "bad_pix_pct": 10.75, "selected_points_million": 1.25},
-        "derdnet_single_pixel_stereo_f_orig": {"type": "proposed", "mean_abs_error_m": 1.61, "median_abs_error_m": 0.46, "bad_pix_pct": 4.12, "selected_points_million": 1.67},
-        "derdnet_single_pixel_stereo_f_denser": {"type": "proposed", "mean_abs_error_m": 1.8, "median_abs_error_m": 0.54, "bad_pix_pct": 5.04, "selected_points_million": 4.64},
-        "derdnet_multipixel_stereo_f_denser": {"type": "proposed", "mean_abs_error_m": 1.79, "median_abs_error_m": 0.54, "bad_pix_pct": 4.61, "selected_points_million": 14.74}
+        "derdnet": {
+          "type": "proposed",
+          "mean_abs_error_cm": 12.27,
+          "median_abs_error_cm": 5.68,
+          "bad_pix_pct": 0.86,
+          "silog_x100": 0.99,
+          "abs_rel_error_pct": 5.06,
+          "log_rmse_x100": 9.98,
+          "delta_1.25_pct": 96.76,
+          "delta_1.25^2_pct": 98.77,
+          "delta_1.25^3_pct": 99.65,
+          "relative_mae_reduction_vs_argmax_pct": 47.41,
+          "source": "paper Table 12, MVSEC indoor_flying1, stereo, F_orig, DERD-Net multi-pixel"
+        },
+        "mc_emvs_argmax_mf": {
+          "type": "baseline",
+          "mean_abs_error_cm": 23.33,
+          "median_abs_error_cm": 9.9,
+          "bad_pix_pct": 1.39,
+          "silog_x100": 2.08,
+          "abs_rel_error_pct": 8.12,
+          "log_rmse_x100": 14.61,
+          "delta_1.25_pct": 93.16,
+          "delta_1.25^2_pct": 97.28,
+          "delta_1.25^3_pct": 99.05,
+          "relative_mae_reduction_vs_argmax_pct": 0.0,
+          "source": "paper Table 12, MVSEC indoor_flying1, stereo, F_orig, MC-EMVS + MF"
+        }
       }
     }
   }
