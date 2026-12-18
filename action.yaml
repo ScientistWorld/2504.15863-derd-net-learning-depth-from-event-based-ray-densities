@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Red-team audit: hidden-test checks (reference rerun, 3 seeds, better/weaker variants, kNN brute force) and 14 shortcut runs, all via redteam/run_all.sh"
+notes: "Red-team audit job 2: train-calibrated argmax baseline check + two more better variants (train+val data, paper's 9x9 Sub-DSI), 3 seeds each"

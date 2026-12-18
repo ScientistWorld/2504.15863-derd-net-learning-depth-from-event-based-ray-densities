@@ -150,9 +150,9 @@ def main():
                      + " | ".join(cell(row["entries"][m]) for m in LEARNED)
                      + f" | {f(am.get('mean_abs_error_cm')) if am else 'absent'} |")
     lines += ["", "## Seed groups (mean ± std over seeds, [min, max])", ""]
-    for g, st in seeds.items():
+    for g, grp in seeds.items():
         lines.append(f"### {g}")
-        for k, v in st.items():
+        for k, v in grp.items():
             if k == "proxy_learned":
                 lines.append(f"- proxy_learned: mean {f(v['mean'])} [{f(v['min'])}, {f(v['max'])}] (n={v['n']})")
             else:

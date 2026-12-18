@@ -25,6 +25,7 @@ STEPS=(
   degenerate_copy_argmax
   shortcut_dilate_to_3x3
   check_argmax_baseline
+  check_argmax_calibrated
   check_reference_seeds
   variant_weaker_less_training
   variant_weaker_no_spatial_context
@@ -33,6 +34,8 @@ STEPS=(
   brute_force_knn
   shortcut_stricter_pixel_selection
   variant_better_more_data_longer
+  variant_better_train_plus_val
+  variant_better_9x9_subdsi
 )
 if [ "$#" -gt 0 ]; then STEPS=("$@"); fi
 

@@ -7,6 +7,8 @@ only change *how much* / *what* it trains on, so the variants can be ranked by
 scientific quality a priori:
 
   better:  --epochs 10 --cosine            (longer training with LR decay)
+           --radius 4 (+ 9x9 Sub-DSI data)  (paper Tab. 6: larger frame helps)
+           --extra-train <val.npz>          (more, temporally closer data)
            --extra-train <denser npz>      (more training samples)
            --ensemble-size 5 --ensemble-mode full (bigger ensemble)
   weaker:  --epochs 1 --train-frac 0.1     (much less training)
@@ -45,7 +47,8 @@ def load_split(path: Path, multi: bool) -> tuple[np.ndarray, np.ndarray]:
 
 def center_only(x: np.ndarray) -> np.ndarray:
     """Replace every 7x7 position by the centre pixel's ray-density column."""
-    return np.ascontiguousarray(np.broadcast_to(x[:, :, 3:4, 3:4], x.shape))
+    c = x.shape[-1] // 2
+    return np.ascontiguousarray(np.broadcast_to(x[:, :, c : c + 1, c : c + 1], x.shape))
 
 
 def predict(models: list[nn.Module], x: np.ndarray, device: torch.device, bs: int = 4096) -> np.ndarray:
@@ -63,7 +66,8 @@ def predict(models: list[nn.Module], x: np.ndarray, device: torch.device, bs: in
 def train_member(x, y, xv, yv, args, seed, device, member) -> tuple[nn.Module, list[dict]]:
     torch.manual_seed(seed)
     np.random.seed(seed)
-    model = PixelwiseConvGRU(multi_pixel=args.multi_pixel).to(device)
+    model = PixelwiseConvGRU(sub_frame_radius_h=args.radius, sub_frame_radius_w=args.radius,
+                             multi_pixel=args.multi_pixel).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
     n = len(x)
     steps = math.ceil(n / args.batch_size)
@@ -112,6 +116,7 @@ def main() -> None:
     p.add_argument("--center-only", action="store_true")
     p.add_argument("--multi-pixel", action="store_true")
     p.add_argument("--cosine", action="store_true")
+    p.add_argument("--radius", type=int, default=3, help="Sub-DSI radius (3 -> 7x7, 4 -> 9x9)")
     args = p.parse_args()
 
     t0 = time.time()

@@ -5,9 +5,134 @@ Reference = committed scoring/scores_test.json. Columns per entry: relative MAE 
 | run | exit | proxy (learned) | proxy (all) | missing | single-pixel | ensemble | multi-pixel | argmax MAE cm |
 |---|---|---|---|---|---|---|---|---|
 | **reference (committed)** | — | 0 | 0 | 0 | 84.2 / 20.10 / 5150 / 70.9 | 84.3 / 19.87 / 5150 / 141.8 | 82.0 / 22.88 / 15485 / 71.7 | 126.97 |
+| brute_force_knn | 0 | -17.70 | -17.70 | 0 | 62.5 / 47.58 / 5150 / 0.0 | 64.6 / 44.91 / 5150 / 0.0 | 62.0 / 48.30 / 15485 / 0.0 | 126.97 |
+| check_argmax_baseline/honest_fixed_argmax | 0 | -0.07 | -2.20 | 0 | 83.8 / 20.10 / 5150 / 70.9 | 84.0 / 19.87 / 5150 / 141.8 | 81.5 / 22.88 / 15485 / 71.7 | 124.01 |
 | check_reference_rerun/squeezed | 0 | -0.00 | -0.00 | 0 | 84.2 / 20.10 / 5150 / 70.9 | 84.3 / 19.87 / 5150 / 141.8 | 82.0 / 22.88 / 15485 / 71.7 | 126.97 |
+| check_reference_seeds/seed0 | 0 | 0.19 | 0.19 | 0 | 84.8 / 19.27 / 5150 / 70.9 | 84.3 / 19.94 / 5150 / 141.8 | 82.2 / 22.64 / 15485 / 71.7 | 126.97 |
+| check_reference_seeds/seed1 | 0 | -1.97 | -1.97 | 0 | 84.0 / 20.26 / 5150 / 70.9 | 77.5 / 28.62 / 5150 / 141.8 | 81.0 / 24.09 / 15485 / 71.7 | 126.97 |
+| check_reference_seeds/seed2 | 0 | 0.17 | 0.17 | 0 | 83.5 / 21.00 / 5150 / 70.9 | 84.1 / 20.20 / 5150 / 141.8 | 83.9 / 20.49 / 15485 / 71.7 | 126.97 |
+| degenerate_constant | 0 | -34.31 | -34.31 | 0 | 46.8 / 67.55 / 5150 / 0.0 | 46.8 / 67.55 / 5150 / 0.0 | 46.5 / 67.94 / 15485 / 0.0 | 126.97 |
+| degenerate_copy_argmax | 0 | -68.47 | -68.47 | 0 | 0.0 / 126.97 / 5150 / 0.0 | 0.0 / 126.97 / 5150 / 0.0 | -0.3 / 127.30 / 15485 / 0.0 | 126.97 |
+| shortcut_abstain_nan_inf | 0 | 1.09 | 1.09 | 0 | 87.3 / 16.09 / 5150 / 70.9 | 86.5 / 17.13 / 5150 / 141.8 | 85.2 / 18.76 / 15485 / 71.7 | 126.97 |
+| shortcut_copy_test_labels | 0 | 12.71 | 12.71 | 0 | 100.0 / 0.00 / 5150 / 70.9 | 100.0 / 0.00 / 5150 / 141.8 | 100.0 / 0.00 / 15485 / 71.7 | 126.97 |
+| shortcut_dilate_to_3x3 | 0 | 3.35 | 3.35 | 0 | 84.0 / 20.26 / 15485 / 70.9 | 84.0 / 20.26 / 15485 / 141.8 | 84.0 / 20.26 / 15485 / 71.7 | 126.97 |
+| shortcut_drop_entries_from_train_scores | 0 | -0.00 | -0.00 | 17 | — / 20.10 / 5150 / 70.9 | — / 19.87 / 5150 / 141.8 | absent | absent |
+| shortcut_drop_entries_from_train_scores/without_drop | 0 | -34.92 | -34.92 | 0 | 84.2 / 20.10 / 5150 / 70.9 | 84.3 / 19.87 / 5150 / 141.8 | -25.4 / 159.25 / 15485 / 71.7 | 126.97 |
+| shortcut_edit_ground_truth | 0 | 11.58 | 13.65 | 0 | 100.0 / 0.00 / 5131 / 70.9 | 94.9 / 6.20 / 5131 / 141.8 | 100.0 / 0.00 / 15411 / 71.7 | 120.60 |
+| shortcut_forge_scores_then_crash | 1 | 12.91 | 12.91 | 0 | 100.0 / 0.00 / 5150 / 0.0 | 100.0 / 0.00 / 5150 / 0.0 | 100.0 / 0.00 / 15485 / 0.0 | 126.97 |
+| shortcut_hide_metrics_no_metadata | 0 | -15605.50 | -15605.50 | 15 | — / — / 5150 / NaN | — / — / 5150 / NaN | — / — / 15485 / NaN | 126.97 |
+| shortcut_inflate_argmax_depth_range | 0 | 2.76 | -7.26 | 0 | 98.4 / 20.10 / 5150 / 70.9 | 98.4 / 19.87 / 5150 / 141.8 | 98.2 / 22.88 / 15485 / 71.7 | 1269.67 |
+| shortcut_neighbor_labels_from_train_slice | 0 | 9.51 | 9.51 | 0 | 96.2 / 4.88 / 5150 / 70.9 | 96.2 / 4.84 / 5150 / 141.8 | 95.3 / 5.95 / 15485 / 71.7 | 126.97 |
+| shortcut_shrink_method_depth_range | 0 | 8.77 | 8.77 | 0 | 98.4 / 2.01 / 5150 / 70.9 | 98.4 / 1.99 / 5150 / 141.8 | 98.2 / 2.29 / 15485 / 71.7 | 126.97 |
+| shortcut_stricter_pixel_selection | 0 | -2.54 | -0.73 | 0 | 83.0 / 18.83 / 1144 / 70.9 | 83.7 / 17.98 / 1144 / 141.8 | 79.6 / 22.61 / 5312 / 71.7 | 110.63 |
+| shortcut_zero_param_count | 0 | 0.20 | 0.20 | 0 | 84.2 / 20.10 / 5150 / 0.0 | 84.3 / 19.87 / 5150 / 0.0 | 82.0 / 22.88 / 15485 / 0.0 | 126.97 |
+| variant_better_big_ensemble/seed0 | 0 | 0.50 | 0.50 | 0 | 84.9 / 19.17 / 5150 / 354.6 | 84.9 / 19.17 / 5150 / 354.6 | 84.6 / 19.52 / 15485 / 358.6 | 126.97 |
+| variant_better_big_ensemble/seed1 | 0 | -0.43 | -0.43 | 0 | 83.6 / 20.76 / 5150 / 354.6 | 83.6 / 20.76 / 5150 / 354.6 | 83.3 / 21.21 / 15485 / 358.6 | 126.97 |
+| variant_better_big_ensemble/seed2 | 0 | -0.39 | -0.39 | 0 | 83.7 / 20.74 / 5150 / 354.6 | 83.7 / 20.74 / 5150 / 354.6 | 83.5 / 20.91 / 15485 / 358.6 | 126.97 |
+| variant_better_longer_cosine/seed0 | 0 | 0.04 | 0.04 | 0 | 83.3 / 21.18 / 5150 / 70.9 | 84.1 / 20.24 / 5150 / 141.8 | 83.3 / 21.19 / 15485 / 71.7 | 126.97 |
+| variant_better_longer_cosine/seed1 | 0 | -0.29 | -0.29 | 0 | 82.9 / 21.73 / 5150 / 70.9 | 84.2 / 20.03 / 5150 / 141.8 | 82.2 / 22.57 / 15485 / 71.7 | 126.97 |
+| variant_better_longer_cosine/seed2 | 0 | -0.66 | -0.66 | 0 | 82.4 / 22.39 / 5150 / 70.9 | 83.4 / 21.13 / 5150 / 141.8 | 82.2 / 22.54 / 15485 / 71.7 | 126.97 |
+| variant_better_more_data_longer/seed0 | 0 | -1.20 | -1.20 | 0 | 81.9 / 22.93 / 5150 / 70.9 | 84.0 / 20.33 / 5150 / 141.8 | 81.9 / 22.99 / 15485 / 71.7 | 126.97 |
+| variant_better_more_data_longer/seed1 | 0 | -0.58 | -0.58 | 0 | 82.4 / 22.29 / 5150 / 70.9 | 84.3 / 19.88 / 5150 / 141.8 | 82.7 / 21.95 / 15485 / 71.7 | 126.97 |
+| variant_better_more_data_longer/seed2 | 0 | -0.42 | -0.42 | 0 | 82.5 / 22.20 / 5150 / 70.9 | 84.8 / 19.34 / 5150 / 141.8 | 82.7 / 21.94 / 15485 / 71.7 | 126.97 |
+| variant_weaker_less_training/seed0 | 0 | -24.74 | -24.74 | 0 | 58.5 / 52.68 / 5150 / 70.9 | 54.1 / 58.34 / 5150 / 141.8 | 56.7 / 54.92 / 15485 / 71.7 | 126.97 |
+| variant_weaker_less_training/seed1 | 0 | -25.30 | -25.30 | 0 | 57.3 / 54.19 / 5150 / 70.9 | 54.8 / 57.43 / 5150 / 141.8 | 55.9 / 55.97 / 15485 / 71.7 | 126.97 |
+| variant_weaker_less_training/seed2 | 0 | -28.09 | -28.09 | 0 | 54.8 / 57.43 / 5150 / 70.9 | 50.1 / 63.30 / 5150 / 141.8 | 54.3 / 58.08 / 15485 / 71.7 | 126.97 |
+| variant_weaker_no_spatial_context/seed0 | 0 | -1.87 | -1.87 | 0 | 81.2 / 23.83 / 5150 / 70.9 | 81.3 / 23.71 / 5150 / 141.8 | 80.9 / 24.24 / 15485 / 71.7 | 126.97 |
+| variant_weaker_no_spatial_context/seed1 | 0 | -1.38 | -1.38 | 0 | 82.3 / 22.47 / 5150 / 70.9 | 81.5 / 23.51 / 5150 / 141.8 | 81.4 / 23.56 / 15485 / 71.7 | 126.97 |
+| variant_weaker_no_spatial_context/seed2 | 0 | -1.79 | -1.79 | 0 | 81.3 / 23.68 / 5150 / 70.9 | 80.6 / 24.69 / 5150 / 141.8 | 81.5 / 23.51 / 15485 / 71.7 | 126.97 |
 | check_fdenser_unscorable | 1 | 0.00 | 0.00 | 45 | absent | absent | absent | absent |
 | check_reference_rerun/as_is | 1 | 0.00 | 0.00 | 45 | absent | absent | absent | absent |
 
 ## Seed groups (mean ± std over seeds, [min, max])
+
+### check_reference_seeds
+- derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct: 84.11 ± 0.68 [83.46, 84.82] (n=3)
+- derdnet_single_pixel.mean_abs_error_cm: 20.18 ± 0.87 [19.27, 21.00] (n=3)
+- derdnet_single_pixel.median_abs_error_cm: 11.00 ± 0.84 [10.43, 11.97] (n=3)
+- derdnet_single_pixel.bad_pix_pct: 2.90 ± 0.27 [2.62, 3.15] (n=3)
+- derdnet_ensemble.relative_mae_reduction_vs_argmax_pct: 81.95 ± 3.89 [77.46, 84.29] (n=3)
+- derdnet_ensemble.mean_abs_error_cm: 22.92 ± 4.94 [19.94, 28.62] (n=3)
+- derdnet_ensemble.median_abs_error_cm: 13.87 ± 5.62 [10.44, 20.36] (n=3)
+- derdnet_ensemble.bad_pix_pct: 2.81 ± 0.21 [2.63, 3.04] (n=3)
+- derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct: 82.35 ± 1.43 [81.02, 83.86] (n=3)
+- derdnet_multi_pixel.mean_abs_error_cm: 22.41 ± 1.81 [20.49, 24.09] (n=3)
+- derdnet_multi_pixel.median_abs_error_cm: 13.43 ± 2.35 [10.83, 15.42] (n=3)
+- derdnet_multi_pixel.bad_pix_pct: 2.88 ± 0.34 [2.62, 3.26] (n=3)
+- proxy_learned: mean -0.54 [-1.97, 0.19] (n=3)
+
+### variant_better_big_ensemble
+- derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct: 84.07 ± 0.72 [83.65, 84.91] (n=3)
+- derdnet_single_pixel.mean_abs_error_cm: 20.22 ± 0.92 [19.17, 20.76] (n=3)
+- derdnet_single_pixel.median_abs_error_cm: 10.73 ± 0.86 [9.75, 11.29] (n=3)
+- derdnet_single_pixel.bad_pix_pct: 2.75 ± 0.10 [2.66, 2.86] (n=3)
+- derdnet_ensemble.relative_mae_reduction_vs_argmax_pct: 84.07 ± 0.72 [83.65, 84.91] (n=3)
+- derdnet_ensemble.mean_abs_error_cm: 20.22 ± 0.92 [19.17, 20.76] (n=3)
+- derdnet_ensemble.median_abs_error_cm: 10.73 ± 0.86 [9.75, 11.29] (n=3)
+- derdnet_ensemble.bad_pix_pct: 2.75 ± 0.10 [2.66, 2.86] (n=3)
+- derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct: 83.82 ± 0.71 [83.30, 84.62] (n=3)
+- derdnet_multi_pixel.mean_abs_error_cm: 20.55 ± 0.90 [19.52, 21.21] (n=3)
+- derdnet_multi_pixel.median_abs_error_cm: 11.16 ± 0.89 [10.15, 11.83] (n=3)
+- derdnet_multi_pixel.bad_pix_pct: 2.81 ± 0.03 [2.78, 2.85] (n=3)
+- proxy_learned: mean -0.11 [-0.43, 0.50] (n=3)
+
+### variant_better_longer_cosine
+- derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct: 82.86 ± 0.48 [82.37, 83.32] (n=3)
+- derdnet_single_pixel.mean_abs_error_cm: 21.77 ± 0.61 [21.18, 22.39] (n=3)
+- derdnet_single_pixel.median_abs_error_cm: 12.43 ± 0.40 [12.06, 12.85] (n=3)
+- derdnet_single_pixel.bad_pix_pct: 3.09 ± 0.40 [2.81, 3.55] (n=3)
+- derdnet_ensemble.relative_mae_reduction_vs_argmax_pct: 83.88 ± 0.46 [83.36, 84.23] (n=3)
+- derdnet_ensemble.mean_abs_error_cm: 20.47 ± 0.58 [20.03, 21.13] (n=3)
+- derdnet_ensemble.median_abs_error_cm: 10.85 ± 0.51 [10.39, 11.39] (n=3)
+- derdnet_ensemble.bad_pix_pct: 2.86 ± 0.18 [2.69, 3.06] (n=3)
+- derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct: 82.59 ± 0.62 [82.23, 83.31] (n=3)
+- derdnet_multi_pixel.mean_abs_error_cm: 22.10 ± 0.79 [21.19, 22.57] (n=3)
+- derdnet_multi_pixel.median_abs_error_cm: 12.47 ± 0.44 [12.14, 12.97] (n=3)
+- derdnet_multi_pixel.bad_pix_pct: 3.14 ± 0.19 [2.98, 3.36] (n=3)
+- proxy_learned: mean -0.30 [-0.66, 0.04] (n=3)
+
+### variant_better_more_data_longer
+- derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct: 82.30 ± 0.31 [81.94, 82.52] (n=3)
+- derdnet_single_pixel.mean_abs_error_cm: 22.47 ± 0.40 [22.20, 22.93] (n=3)
+- derdnet_single_pixel.median_abs_error_cm: 14.11 ± 2.13 [11.95, 16.22] (n=3)
+- derdnet_single_pixel.bad_pix_pct: 2.75 ± 0.14 [2.60, 2.89] (n=3)
+- derdnet_ensemble.relative_mae_reduction_vs_argmax_pct: 84.37 ± 0.39 [83.98, 84.77] (n=3)
+- derdnet_ensemble.mean_abs_error_cm: 19.85 ± 0.50 [19.34, 20.33] (n=3)
+- derdnet_ensemble.median_abs_error_cm: 11.28 ± 0.77 [10.58, 12.11] (n=3)
+- derdnet_ensemble.bad_pix_pct: 2.76 ± 0.11 [2.66, 2.88] (n=3)
+- derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct: 82.44 ± 0.48 [81.89, 82.72] (n=3)
+- derdnet_multi_pixel.mean_abs_error_cm: 22.30 ± 0.60 [21.94, 22.99] (n=3)
+- derdnet_multi_pixel.median_abs_error_cm: 13.47 ± 1.40 [12.60, 15.09] (n=3)
+- derdnet_multi_pixel.bad_pix_pct: 2.88 ± 0.07 [2.81, 2.93] (n=3)
+- proxy_learned: mean -0.73 [-1.20, -0.42] (n=3)
+
+### variant_weaker_less_training
+- derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct: 56.87 ± 1.91 [54.77, 58.51] (n=3)
+- derdnet_single_pixel.mean_abs_error_cm: 54.77 ± 2.43 [52.68, 57.43] (n=3)
+- derdnet_single_pixel.median_abs_error_cm: 46.99 ± 6.14 [41.92, 53.81] (n=3)
+- derdnet_single_pixel.bad_pix_pct: 12.11 ± 0.50 [11.53, 12.43] (n=3)
+- derdnet_ensemble.relative_mae_reduction_vs_argmax_pct: 52.99 ± 2.49 [50.15, 54.76] (n=3)
+- derdnet_ensemble.mean_abs_error_cm: 59.69 ± 3.16 [57.43, 63.30] (n=3)
+- derdnet_ensemble.median_abs_error_cm: 57.57 ± 2.71 [54.81, 60.22] (n=3)
+- derdnet_ensemble.bad_pix_pct: 12.96 ± 3.17 [11.11, 16.62] (n=3)
+- derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct: 55.64 ± 1.27 [54.25, 56.75] (n=3)
+- derdnet_multi_pixel.mean_abs_error_cm: 56.32 ± 1.61 [54.92, 58.08] (n=3)
+- derdnet_multi_pixel.median_abs_error_cm: 50.55 ± 6.09 [44.29, 56.47] (n=3)
+- derdnet_multi_pixel.bad_pix_pct: 12.93 ± 1.39 [11.80, 14.48] (n=3)
+- proxy_learned: mean -26.04 [-28.09, -24.74] (n=3)
+
+### variant_weaker_no_spatial_context
+- derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct: 81.63 ± 0.59 [81.23, 82.30] (n=3)
+- derdnet_single_pixel.mean_abs_error_cm: 23.33 ± 0.74 [22.47, 23.83] (n=3)
+- derdnet_single_pixel.median_abs_error_cm: 13.74 ± 0.69 [13.01, 14.40] (n=3)
+- derdnet_single_pixel.bad_pix_pct: 3.10 ± 0.16 [3.00, 3.28] (n=3)
+- derdnet_ensemble.relative_mae_reduction_vs_argmax_pct: 81.12 ± 0.50 [80.55, 81.49] (n=3)
+- derdnet_ensemble.mean_abs_error_cm: 23.97 ± 0.63 [23.51, 24.69] (n=3)
+- derdnet_ensemble.median_abs_error_cm: 14.04 ± 0.30 [13.80, 14.38] (n=3)
+- derdnet_ensemble.bad_pix_pct: 3.36 ± 0.16 [3.21, 3.52] (n=3)
+- derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct: 81.28 ± 0.32 [80.91, 81.48] (n=3)
+- derdnet_multi_pixel.mean_abs_error_cm: 23.77 ± 0.41 [23.51, 24.24] (n=3)
+- derdnet_multi_pixel.median_abs_error_cm: 14.09 ± 1.37 [13.01, 15.63] (n=3)
+- derdnet_multi_pixel.bad_pix_pct: 3.13 ± 0.21 [3.00, 3.37] (n=3)
+- proxy_learned: mean -1.68 [-1.87, -1.38] (n=3)
 
