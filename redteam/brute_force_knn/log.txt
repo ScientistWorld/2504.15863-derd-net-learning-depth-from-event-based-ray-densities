@@ -1,0 +1,4 @@
+derdnet k 5 (13285,)
+derdnet_ensemble k 15 (13285,)
+derdnet_multi_pixel k 5 (13285, 9)
+[hidden test] /home/user/redteam/brute_force_knn exit=0

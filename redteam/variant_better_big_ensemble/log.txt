@@ -1,0 +1,156 @@
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.0594939613514296, "val_mae_norm": 0.07503508031368256}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.035728650115313516, "val_mae_norm": 0.067548468708992}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03376721294666852, "val_mae_norm": 0.067668117582798}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.059549951169087685, "val_mae_norm": 0.07357363402843475}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03637437244119291, "val_mae_norm": 0.06582438200712204}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03443168437736747, "val_mae_norm": 0.06820837408304214}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.061691842005605575, "val_mae_norm": 0.06610821187496185}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.036172463456642066, "val_mae_norm": 0.06684336811304092}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03357336020340701, "val_mae_norm": 0.07278621196746826}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.06098485160212713, "val_mae_norm": 0.06739400327205658}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.03548088530872477, "val_mae_norm": 0.06752229481935501}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.03391296356879531, "val_mae_norm": 0.07137925922870636}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.06027955993739393, "val_mae_norm": 0.0687045305967331}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.03483397701974572, "val_mae_norm": 0.06836152821779251}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.033366409098131454, "val_mae_norm": 0.06624196469783783}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed0/derdnet", "seconds": 40.70977997779846}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.0594939613514296, "val_mae_norm": 0.07503508031368256}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.035728650115313516, "val_mae_norm": 0.067548468708992}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03376721294666852, "val_mae_norm": 0.067668117582798}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.059549951169087685, "val_mae_norm": 0.07357363402843475}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03637437244119291, "val_mae_norm": 0.06582438200712204}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03443168437736747, "val_mae_norm": 0.06820837408304214}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.061691842005605575, "val_mae_norm": 0.06610821187496185}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.036172463456642066, "val_mae_norm": 0.06684336811304092}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03357336020340701, "val_mae_norm": 0.07278621196746826}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.06098485160212713, "val_mae_norm": 0.06739400327205658}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.03548088530872477, "val_mae_norm": 0.06752229481935501}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.03391296356879531, "val_mae_norm": 0.07137925922870636}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.06027955993739393, "val_mae_norm": 0.0687045305967331}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.03483397701974572, "val_mae_norm": 0.06836152821779251}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.033366409098131454, "val_mae_norm": 0.06624196469783783}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed0/derdnet_ensemble", "seconds": 34.10713028907776}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06148507257295574, "val_mae_norm": 0.07205353677272797}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.035723873832903374, "val_mae_norm": 0.06870061159133911}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.033922421024244094, "val_mae_norm": 0.06956519186496735}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.06403465832596454, "val_mae_norm": 0.07712166756391525}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.038739615566866, "val_mae_norm": 0.06952235102653503}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03584209831106242, "val_mae_norm": 0.07003401219844818}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.061800646069236145, "val_mae_norm": 0.06897272169589996}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.03599594899699972, "val_mae_norm": 0.0665954053401947}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.033511837401737334, "val_mae_norm": 0.06998931616544724}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.06329755203796436, "val_mae_norm": 0.06498883664608002}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.035618981661343335, "val_mae_norm": 0.06943932175636292}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.034135634972968766, "val_mae_norm": 0.06962139904499054}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.06014163394356137, "val_mae_norm": 0.07023143023252487}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.03514432087211188, "val_mae_norm": 0.06799592077732086}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03351329139233612, "val_mae_norm": 0.06518445909023285}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed0/derdnet_multi_pixel", "seconds": 40.51730704307556}
+[hidden test] /home/user/redteam/variant_better_big_ensemble/seed0 exit=0
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06050778304247231, "val_mae_norm": 0.07071097195148468}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.035394043590736876, "val_mae_norm": 0.06652477383613586}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03397193035162883, "val_mae_norm": 0.06663285940885544}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.06232293881673589, "val_mae_norm": 0.07381821423768997}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03725464663984092, "val_mae_norm": 0.06797163933515549}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03461383668019052, "val_mae_norm": 0.06370614469051361}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.06223836546780689, "val_mae_norm": 0.07219400256872177}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.03775719667815288, "val_mae_norm": 0.07454229146242142}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03499670180878315, "val_mae_norm": 0.07074480503797531}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.059434114393453426, "val_mae_norm": 0.07405173778533936}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.0346609327629386, "val_mae_norm": 0.07004675269126892}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.0330308781223201, "val_mae_norm": 0.0689770057797432}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.05861943216836055, "val_mae_norm": 0.06724261492490768}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.03589139873311916, "val_mae_norm": 0.07082366198301315}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03354938143815737, "val_mae_norm": 0.06875907629728317}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed1/derdnet", "seconds": 38.84510827064514}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06050778304247231, "val_mae_norm": 0.07071097195148468}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.035394043590736876, "val_mae_norm": 0.06652477383613586}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03397193035162883, "val_mae_norm": 0.06663285940885544}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.06232293881673589, "val_mae_norm": 0.07381821423768997}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03725464663984092, "val_mae_norm": 0.06797163933515549}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03461383668019052, "val_mae_norm": 0.06370614469051361}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.06223836546780689, "val_mae_norm": 0.07219400256872177}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.03775719667815288, "val_mae_norm": 0.07454229146242142}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03499670180878315, "val_mae_norm": 0.07074480503797531}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.059434114393453426, "val_mae_norm": 0.07405173778533936}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.0346609327629386, "val_mae_norm": 0.07004675269126892}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.0330308781223201, "val_mae_norm": 0.0689770057797432}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.05861943216836055, "val_mae_norm": 0.06724261492490768}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.03589139873311916, "val_mae_norm": 0.07082366198301315}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03354938143815737, "val_mae_norm": 0.06875907629728317}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed1/derdnet_ensemble", "seconds": 39.20375943183899}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06357422652984338, "val_mae_norm": 0.07441365718841553}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03516795797882539, "val_mae_norm": 0.06853382289409637}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03397068376873071, "val_mae_norm": 0.06603454798460007}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.061542704850241985, "val_mae_norm": 0.071681909263134}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03764647462818929, "val_mae_norm": 0.06929334998130798}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.034857162603397523, "val_mae_norm": 0.06380226463079453}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.06605551571282924, "val_mae_norm": 0.06850035488605499}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.03800995439429804, "val_mae_norm": 0.07125848531723022}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03547963925797961, "val_mae_norm": 0.07189424335956573}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.05963933637798142, "val_mae_norm": 0.07260638475418091}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.035537908962700336, "val_mae_norm": 0.06974248588085175}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.03350962673865945, "val_mae_norm": 0.0672532171010971}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.05921679923833365, "val_mae_norm": 0.06697633117437363}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.035737080864152344, "val_mae_norm": 0.06788930296897888}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03391138314972395, "val_mae_norm": 0.06724900007247925}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed1/derdnet_multi_pixel", "seconds": 40.52203321456909}
+[hidden test] /home/user/redteam/variant_better_big_ensemble/seed1 exit=0
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.060396006208340555, "val_mae_norm": 0.07044592499732971}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03767370801863103, "val_mae_norm": 0.06797359883785248}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.035380314712556184, "val_mae_norm": 0.06584935635328293}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.05696836334223062, "val_mae_norm": 0.07065096497535706}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03575129896185369, "val_mae_norm": 0.07037795335054398}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03439195051476537, "val_mae_norm": 0.0708465725183487}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.05972778196798548, "val_mae_norm": 0.0674820989370346}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.0364387144924419, "val_mae_norm": 0.06723876297473907}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03413115356601981, "val_mae_norm": 0.06940503418445587}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.06399690438316279, "val_mae_norm": 0.07187283784151077}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.037983546996735805, "val_mae_norm": 0.06972124427556992}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.0354536584653237, "val_mae_norm": 0.06813950091600418}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.06182917758454348, "val_mae_norm": 0.07241471111774445}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.036672199799224266, "val_mae_norm": 0.0663158968091011}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03384700220373846, "val_mae_norm": 0.0654955506324768}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed2/derdnet", "seconds": 34.223933696746826}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.060396006208340555, "val_mae_norm": 0.07044592499732971}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03767370801863103, "val_mae_norm": 0.06797359883785248}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.035380314712556184, "val_mae_norm": 0.06584935635328293}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.05696836334223062, "val_mae_norm": 0.07065096497535706}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03575129896185369, "val_mae_norm": 0.07037795335054398}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03439195051476537, "val_mae_norm": 0.0708465725183487}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.05972778196798548, "val_mae_norm": 0.0674820989370346}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.0364387144924419, "val_mae_norm": 0.06723876297473907}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03413115356601981, "val_mae_norm": 0.06940503418445587}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.06399690438316279, "val_mae_norm": 0.07187283784151077}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.037983546996735805, "val_mae_norm": 0.06972124427556992}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.0354536584653237, "val_mae_norm": 0.06813950091600418}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.06182917758454348, "val_mae_norm": 0.07241471111774445}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.036672199799224266, "val_mae_norm": 0.0663158968091011}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03384700220373846, "val_mae_norm": 0.0654955506324768}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed2/derdnet_ensemble", "seconds": 40.32539391517639}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06303833937185678, "val_mae_norm": 0.06819919496774673}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03722357205038939, "val_mae_norm": 0.06679730862379074}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03513526737306945, "val_mae_norm": 0.06663792580366135}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.06013714020129378, "val_mae_norm": 0.06916502118110657}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.035235852799372296, "val_mae_norm": 0.07086936384439468}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.033955361241492975, "val_mae_norm": 0.06681521236896515}
+{"member": 3, "epoch": 1, "train_mae_norm": 0.060226779324103044, "val_mae_norm": 0.06843569874763489}
+{"member": 3, "epoch": 2, "train_mae_norm": 0.03728131112881868, "val_mae_norm": 0.06702171266078949}
+{"member": 3, "epoch": 3, "train_mae_norm": 0.03495045737804296, "val_mae_norm": 0.06689711660146713}
+{"member": 4, "epoch": 1, "train_mae_norm": 0.06233502481158661, "val_mae_norm": 0.07208161056041718}
+{"member": 4, "epoch": 2, "train_mae_norm": 0.0377845296006557, "val_mae_norm": 0.0695982575416565}
+{"member": 4, "epoch": 3, "train_mae_norm": 0.03507084235269609, "val_mae_norm": 0.07203436642885208}
+{"member": 5, "epoch": 1, "train_mae_norm": 0.0628636435279112, "val_mae_norm": 0.07119785249233246}
+{"member": 5, "epoch": 2, "train_mae_norm": 0.03641272708448567, "val_mae_norm": 0.06625831127166748}
+{"member": 5, "epoch": 3, "train_mae_norm": 0.03403393023068325, "val_mae_norm": 0.06696449220180511}
+{"done": "/home/user/tmp/rt_runs/variant_better_big_ensemble/seed2/derdnet_multi_pixel", "seconds": 33.9759304523468}
+[hidden test] /home/user/redteam/variant_better_big_ensemble/seed2 exit=0

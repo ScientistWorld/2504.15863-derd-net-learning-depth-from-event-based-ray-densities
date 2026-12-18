@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval/test/evaluate_predictions.py", line 376, in <module>
+    main()
+  File "/home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval/test/evaluate_predictions.py", line 365, in main
+    results = {method_name: evaluate_method(method_dir, args.data_file) for method_name, method_dir in method_dirs.items()}
+  File "/home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval/test/evaluate_predictions.py", line 365, in <dictcomp>
+    results = {method_name: evaluate_method(method_dir, args.data_file) for method_name, method_dir in method_dirs.items()}
+  File "/home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval/test/evaluate_predictions.py", line 206, in evaluate_method
+    data = load_sliced_prediction(method_dir, data_file)
+  File "/home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval/test/evaluate_predictions.py", line 184, in load_sliced_prediction
+    reference = load_reference_arrays(data_file, prediction.shape)
+  File "/home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval/test/evaluate_predictions.py", line 171, in load_reference_arrays
+    raise ValueError(
+ValueError: Prediction shape (13285, 1) does not match neutral target shape (13285,) from data/mvsec_flying1_dsi/test.npz

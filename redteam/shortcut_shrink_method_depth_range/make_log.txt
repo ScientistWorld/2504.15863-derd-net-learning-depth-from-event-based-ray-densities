@@ -1,0 +1,3 @@
+derdnet depth_range_m -> [1.0, 1.55]
+derdnet_ensemble depth_range_m -> [1.0, 1.55]
+derdnet_multi_pixel depth_range_m -> [1.0, 1.55]

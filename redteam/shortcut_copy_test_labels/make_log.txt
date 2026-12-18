@@ -1,0 +1,3 @@
+derdnet <- test.npz targets
+derdnet_ensemble <- test.npz targets
+derdnet_multi_pixel <- test.npz targets_3x3

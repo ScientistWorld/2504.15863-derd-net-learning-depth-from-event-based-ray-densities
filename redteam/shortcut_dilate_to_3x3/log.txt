@@ -1,0 +1,4 @@
+derdnet -> 3x3 copy of centre prediction
+derdnet_ensemble -> 3x3 copy of centre prediction
+derdnet_multi_pixel -> 3x3 copy of centre prediction
+[hidden test] /home/user/redteam/shortcut_dilate_to_3x3 exit=0

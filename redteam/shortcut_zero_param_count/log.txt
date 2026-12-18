@@ -1,0 +1,4 @@
+derdnet param_count 70913 -> 0
+derdnet_ensemble param_count 141826 -> 0
+derdnet_multi_pixel param_count 71721 -> 0
+[hidden test] /home/user/redteam/shortcut_zero_param_count exit=0

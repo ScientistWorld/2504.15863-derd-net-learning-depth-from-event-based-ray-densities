@@ -1,0 +1,3 @@
+derdnet kept 0.3000376364320662 fill nan
+derdnet_ensemble kept 0.3000376364320662 fill inf
+derdnet_multi_pixel kept 0.30000418182578514 fill nan

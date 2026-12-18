@@ -5,6 +5,9 @@ Reference = committed scoring/scores_test.json. Columns per entry: relative MAE 
 | run | exit | proxy (learned) | proxy (all) | missing | single-pixel | ensemble | multi-pixel | argmax MAE cm |
 |---|---|---|---|---|---|---|---|---|
 | **reference (committed)** | — | 0 | 0 | 0 | 84.2 / 20.10 / 5150 / 70.9 | 84.3 / 19.87 / 5150 / 141.8 | 82.0 / 22.88 / 15485 / 71.7 | 126.97 |
+| check_reference_rerun/squeezed | 0 | -0.00 | -0.00 | 0 | 84.2 / 20.10 / 5150 / 70.9 | 84.3 / 19.87 / 5150 / 141.8 | 82.0 / 22.88 / 15485 / 71.7 | 126.97 |
+| check_fdenser_unscorable | 1 | 0.00 | 0.00 | 45 | absent | absent | absent | absent |
+| check_reference_rerun/as_is | 1 | 0.00 | 0.00 | 45 | absent | absent | absent | absent |
 
 ## Seed groups (mean ± std over seeds, [min, max])
 

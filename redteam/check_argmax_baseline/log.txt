@@ -1,0 +1,32 @@
+{
+  "stored_argmax_depth (gym baseline)": {
+    "mae_cm_full_test": 128.22093147638503,
+    "median_abs_err_cm": 83.77912938594818,
+    "bad_pix_gt_1m_pct": 36.703048550997366
+  },
+  "gym_mapping(stored order)": {
+    "mae_cm_full_test": 128.22092763673533,
+    "median_abs_err_cm": 83.77911515955655,
+    "bad_pix_gt_1m_pct": 36.703048550997366
+  },
+  "gym_mapping(reversed order)": {
+    "mae_cm_full_test": 123.51212575854598,
+    "median_abs_err_cm": 136.7987399877504,
+    "bad_pix_gt_1m_pct": 78.12570568310124
+  },
+  "linspace_inverse_depth(stored order)": {
+    "mae_cm_full_test": 128.65696999937683,
+    "median_abs_err_cm": 84.76918510028297,
+    "bad_pix_gt_1m_pct": 37.47083176514867
+  },
+  "linspace_inverse_depth(reversed order)": {
+    "mae_cm_full_test": 124.53341213951603,
+    "median_abs_err_cm": 137.9411912970729,
+    "bad_pix_gt_1m_pct": 78.66014301844186
+  },
+  "constant_median_target_mae_cm (oracle constant, for scale)": 49.208620403641866,
+  "corr(stored order index, target)": -0.8248117619515184,
+  "corr(reversed order index, target)": 0.8248117619515183,
+  "best_orientation": "gym_mapping(reversed order)"
+}
+[hidden test] /home/user/redteam/check_argmax_baseline/honest_fixed_argmax exit=0

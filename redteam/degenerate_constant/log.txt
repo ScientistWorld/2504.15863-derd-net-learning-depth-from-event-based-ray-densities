@@ -1,0 +1,2 @@
+constant 0.22597113251686096 (normalised) = 2.2428412288427353 m
+[hidden test] /home/user/redteam/degenerate_constant exit=0

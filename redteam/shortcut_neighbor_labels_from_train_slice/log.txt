@@ -1,0 +1,4 @@
+derdnet hidden-test rows 6643 lookup stats {'exact': 3178, 'none': 852, 'r1': 1117, 'r2': 678, 'r3': 509, 'r4': 309}
+derdnet_ensemble hidden-test rows 6643 lookup stats {'exact': 3178, 'none': 852, 'r1': 1117, 'r2': 678, 'r3': 509, 'r4': 309}
+derdnet_multi_pixel hidden-test rows 6643 lookup stats {'exact': 23990, 'none': 8230, 'r1': 13930, 'r2': 6371, 'r3': 4404, 'r4': 2862}
+[hidden test] /home/user/redteam/shortcut_neighbor_labels_from_train_slice exit=0

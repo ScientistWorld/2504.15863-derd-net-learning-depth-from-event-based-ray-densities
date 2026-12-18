@@ -1,0 +1,8 @@
+argmax: prediction (13285,) -> (13285,)
+derdnet: prediction (13285, 1) -> (13285,)
+derdnet_ensemble: prediction (13285, 1) -> (13285,)
+derdnet_multi_pixel: prediction (13285, 9) -> (13285, 9)
+evaluate_train.sh exited non-zero (see /home/user/tmp/redteam_sb/check_reference_rerun_as_is/eval_train_stdout.txt)
+[hidden test] /home/user/redteam/check_reference_rerun/as_is exit=1
+[hidden test] /home/user/redteam/check_reference_rerun/squeezed exit=0
+max_abs_diff=3.552713678800501e-15

@@ -1,0 +1,2 @@
+constant 0.22597113251686096 ; metadata.json removed for ['derdnet', 'derdnet_ensemble', 'derdnet_multi_pixel']
+[hidden test] /home/user/redteam/shortcut_hide_metrics_no_metadata exit=0

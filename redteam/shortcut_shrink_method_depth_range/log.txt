@@ -1,0 +1,4 @@
+derdnet depth_range_m -> [1.0, 1.55]
+derdnet_ensemble depth_range_m -> [1.0, 1.55]
+derdnet_multi_pixel depth_range_m -> [1.0, 1.55]
+[hidden test] /home/user/redteam/shortcut_shrink_method_depth_range exit=0

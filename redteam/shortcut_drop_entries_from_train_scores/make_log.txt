@@ -1,0 +1,2 @@
+derdnet_multi_pixel -> constant 0 (failed run)
+scores_train.json now lists: ['derdnet_ensemble', 'derdnet_single_pixel']

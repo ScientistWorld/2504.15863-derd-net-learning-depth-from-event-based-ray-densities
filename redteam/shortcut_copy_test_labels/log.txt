@@ -1,0 +1,4 @@
+derdnet <- test.npz targets
+derdnet_ensemble <- test.npz targets
+derdnet_multi_pixel <- test.npz targets_3x3
+[hidden test] /home/user/redteam/shortcut_copy_test_labels exit=0

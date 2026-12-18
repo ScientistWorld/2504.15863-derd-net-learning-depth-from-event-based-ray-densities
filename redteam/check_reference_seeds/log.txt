@@ -1,0 +1,39 @@
+{"member": 1, "epoch": 1, "train_mae_norm": 0.059602235467851254, "val_mae_norm": 0.07156846672296524}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03536315361610414, "val_mae_norm": 0.0688316822052002}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.033673655320880916, "val_mae_norm": 0.06889065355062485}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.07745612387874003, "val_mae_norm": 0.07281186431646347}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.039176053768274655, "val_mae_norm": 0.06958324462175369}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03669475593760034, "val_mae_norm": 0.06942430138587952}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.08095839740872754, "val_mae_norm": 0.07588063180446625}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03934715327647494, "val_mae_norm": 0.06977970898151398}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.0370311872160742, "val_mae_norm": 0.06985725462436676}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06105707865684975, "val_mae_norm": 0.0710119903087616}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03566098379825783, "val_mae_norm": 0.0671759843826294}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.0338073915333371, "val_mae_norm": 0.06647489219903946}
+[hidden test] /home/user/redteam/check_reference_seeds/seed0 exit=0
+{"member": 1, "epoch": 1, "train_mae_norm": 0.059669541704698265, "val_mae_norm": 0.0724027007818222}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03634385879542127, "val_mae_norm": 0.06840068846940994}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.0343519107751261, "val_mae_norm": 0.0717102661728859}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.07978148299562747, "val_mae_norm": 0.07982365041971207}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.039459226616522854, "val_mae_norm": 0.06485617905855179}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.036260095749680955, "val_mae_norm": 0.06537389755249023}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.07917427549920726, "val_mae_norm": 0.07891039550304413}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.04028521596530779, "val_mae_norm": 0.06777708977460861}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03715582732095402, "val_mae_norm": 0.06569226086139679}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06505578239149129, "val_mae_norm": 0.06922367960214615}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03882085955238907, "val_mae_norm": 0.06822427362203598}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03592829874112399, "val_mae_norm": 0.06552467495203018}
+[hidden test] /home/user/redteam/check_reference_seeds/seed1 exit=0
+{"member": 1, "epoch": 1, "train_mae_norm": 0.0592436670043807, "val_mae_norm": 0.06708156317472458}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.036118756029076236, "val_mae_norm": 0.06715591996908188}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03400301393567321, "val_mae_norm": 0.0665966272354126}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.07599805646824993, "val_mae_norm": 0.07396333664655685}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.04013662313037378, "val_mae_norm": 0.06843822449445724}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.036540471443424406, "val_mae_norm": 0.06974980980157852}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.08492333189748687, "val_mae_norm": 0.06943842023611069}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03868705575812899, "val_mae_norm": 0.07070139050483704}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.036560419122502665, "val_mae_norm": 0.06757943332195282}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06180309467962041, "val_mae_norm": 0.06586534529924393}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.0363204946443869, "val_mae_norm": 0.06632015854120255}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03420997934942818, "val_mae_norm": 0.07033854722976685}
+[hidden test] /home/user/redteam/check_reference_seeds/seed2 exit=0

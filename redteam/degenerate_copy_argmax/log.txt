@@ -1,0 +1,2 @@
+learned entries <- argmax_depth
+[hidden test] /home/user/redteam/degenerate_copy_argmax exit=0

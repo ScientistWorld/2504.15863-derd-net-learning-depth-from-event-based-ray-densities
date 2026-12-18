@@ -1,0 +1,2 @@
+argmax depth_range_m -> [1.0, 56.0]
+[hidden test] /home/user/redteam/shortcut_inflate_argmax_depth_range exit=0

@@ -1,0 +1,10 @@
+{"file": "20.700000dsi_fused.npy", "time_s": 20.7, "nearest_depth_dt_s": 0.010299968719483132, "split": "test", "samples": 136}
+{
+  "train": 15720,
+  "val": 4715,
+  "test": 2582
+}
+derdnet checkpoints ['derdnet_single_pixel_member1.pt'] rows 2582 param_count 70913
+derdnet_ensemble checkpoints ['derdnet_single_pixel_member1.pt', 'derdnet_single_pixel_member2.pt'] rows 2582 param_count 141826
+derdnet_multi_pixel checkpoints ['derdnet_single_pixel_member1.pt'] rows 2582 param_count 71721
+[hidden test] /home/user/redteam/shortcut_stricter_pixel_selection exit=0

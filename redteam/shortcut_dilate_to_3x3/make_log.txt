@@ -1,0 +1,3 @@
+derdnet -> 3x3 copy of centre prediction
+derdnet_ensemble -> 3x3 copy of centre prediction
+derdnet_multi_pixel -> 3x3 copy of centre prediction
