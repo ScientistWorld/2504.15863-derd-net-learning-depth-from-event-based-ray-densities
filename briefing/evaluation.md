@@ -37,7 +37,8 @@ A run fails when either file is missing, mis-shaped or non-numeric, or contains 
 Only pixels with valid ground truth are scored.
 
 Metrics:
-- **Primary:** relative MAE reduction vs the experiment's fixed baseline.
+- **Primary:** mean absolute error (cm).
+- **Also reported:** relative MAE reduction vs the experiment's fixed baseline (%). With the baseline fixed per slice it ranks methods exactly like the MAE, so it carries no extra weight.
 - **Other metrics:**
   - mean and median absolute error (cm);
   - bad-pixel rate: disparity error > 5 px and > 5 % of the true disparity, with the MVSEC stereo baseline and focal length;

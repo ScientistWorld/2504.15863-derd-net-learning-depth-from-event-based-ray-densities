@@ -48,20 +48,14 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
-def prepare_inputs(sources: list[tuple[np.ndarray, np.ndarray]], radius: int, centre_only: bool, device, chunk: int = 20000) -> torch.Tensor:
-    """Crop + normalise the Sub-DSIs of (sub_dsis, rows) sources into one preallocated float16 tensor."""
-    n = sum(len(r) for _, r in sources)
-    size = 2 * radius + 1
-    out = torch.empty((n, sources[0][0].shape[1], size, size), dtype=torch.float16, device=device)
-    o = 0
-    for sub_dsis, rows in sources:
-        for s in range(0, len(rows), chunk):
-            x = crop_and_normalise(sub_dsis[rows[s : s + chunk]], radius)
-            if centre_only:  # ablation: every position sees the centre pixel's ray-density column
-                x = np.ascontiguousarray(np.broadcast_to(x[:, :, radius : radius + 1, radius : radius + 1], x.shape))
-            out[o : o + len(x)].copy_(torch.from_numpy(x))
-            o += len(x)
-    return out
+def prepare_inputs(sub_dsis: np.ndarray, rows: np.ndarray, radius: int, centre_only: bool, device, chunk: int = 20000) -> torch.Tensor:
+    parts = []
+    for s in range(0, len(rows), chunk):
+        x = crop_and_normalise(sub_dsis[rows[s : s + chunk]], radius)
+        if centre_only:  # ablation: every position sees the centre pixel's ray-density column
+            x = np.ascontiguousarray(np.broadcast_to(x[:, :, radius : radius + 1, radius : radius + 1], x.shape))
+        parts.append(torch.as_tensor(x, dtype=torch.float16).to(device))
+    return torch.cat(parts)
 
 
 def norm_targets(depth_m: np.ndarray) -> np.ndarray:
@@ -131,7 +125,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--train-frac", type=float, default=1.0)
     ap.add_argument("--train-pixels", choices=["fdenser", "forig"], default="fdenser")
-    ap.add_argument("--include-val", action="store_true", help="also train on the validation blocks")
+    ap.add_argument("--include-val", action="store_true", help="also train on the validation block")
     ap.add_argument("--centre-only", action="store_true", help="ablation: drop the spatial context of the Sub-DSI")
     ap.add_argument("--multi-head", choices=["learned", "copy"], default="learned",
                     help="learned 3x3 head (paper multi-pixel network) or copy the single-pixel estimate to the 3x3")
@@ -149,21 +143,18 @@ def main() -> None:
         rows = np.sort(np.random.default_rng(args.seed).choice(rows, int(len(rows) * args.train_frac), replace=False))
     log("train rows", len(rows), "val rows", len(va["depth"]), "test rows", te["meta"]["num_rows"])
 
-    sources = [(tr["sub_dsis"], rows)]
-    y1 = norm_targets(tr["depth"][rows])
-    y9 = norm_targets(tr["depth_3x3"][rows])
+    x_tr = prepare_inputs(tr["sub_dsis"], rows, args.radius, args.centre_only, device)
+    y1 = torch.as_tensor(norm_targets(tr["depth"][rows]), device=device)
+    y9 = torch.as_tensor(norm_targets(tr["depth_3x3"][rows]), device=device)
     frame_of = tr["frame"][rows]
     if args.include_val:
         vrows = np.flatnonzero((va["in_fdenser"] if args.train_pixels == "fdenser" else va["in_forig"]) & np.isfinite(va["depth"]))
-        sources.append((va["sub_dsis"], vrows))
-        y1 = np.concatenate([y1, norm_targets(va["depth"][vrows])])
-        y9 = np.concatenate([y9, norm_targets(va["depth_3x3"][vrows])])
+        x_tr = torch.cat([x_tr, prepare_inputs(va["sub_dsis"], vrows, args.radius, args.centre_only, device)])
+        y1 = torch.cat([y1, torch.as_tensor(norm_targets(va["depth"][vrows]), device=device)])
+        y9 = torch.cat([y9, torch.as_tensor(norm_targets(va["depth_3x3"][vrows]), device=device)])
         frame_of = np.concatenate([frame_of, va["frame"][vrows] + int(tr["frame"].max()) + 1])
-    x_tr = prepare_inputs(sources, args.radius, args.centre_only, device)
-    y1 = torch.as_tensor(y1, device=device)
-    y9 = torch.as_tensor(y9, device=device)
     all_va = np.arange(len(va["depth"]))
-    x_va = prepare_inputs([(va["sub_dsis"], all_va)], args.radius, args.centre_only, device)
+    x_va = prepare_inputs(va["sub_dsis"], all_va, args.radius, args.centre_only, device)
     val_ok = np.isfinite(va["depth"])
     x_va_ok = x_va[torch.as_tensor(np.flatnonzero(val_ok), device=device)]
     val_single = (x_va_ok, norm_targets(va["depth"][val_ok]))
@@ -186,7 +177,7 @@ def main() -> None:
 
     def write(split: str, data: dict, x: torch.Tensor | None) -> None:
         if x is None:
-            x = prepare_inputs([(data["sub_dsis"], np.arange(int(data["meta"]["num_rows"])))], args.radius, args.centre_only, device)
+            x = prepare_inputs(data["sub_dsis"], np.arange(int(data["meta"]["num_rows"])), args.radius, args.centre_only, device)
         z1 = predict(models["single"], x)[:, 0]
         z9 = predict(models["multi"], x) if "multi" in models else np.repeat(z1[:, None], 9, axis=1)
         np.savez_compressed(args.out / f"{split}_predictions.npz",

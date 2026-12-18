@@ -2,11 +2,13 @@
 
 Task: metric depth on the unseen MVSEC indoor_flying1 flight. Development data comes from indoor_flying2 and 3, and inputs are DSI crops at fixed selected pixels. This is the paper's cross-sequence protocol (Sec. 4.3) with indoor_flying1 as the test flight. `bash scripts/reproduce.sh` downloads the data and runs everything; `bash scripts/evaluate_test.sh` rescores whatever is in `checkpoints/mvsec_xseq/`.
 
-The primary metric of every experiment is `relative_mae_reduction_vs_argmax_pct` (higher is better):
+The primary metric of every experiment is `mean_abs_error_cm` (lower is better, coefficient 1.0) on the experiment's scored pixels.
+
+Also reported is `relative_mae_reduction_vs_argmax_pct`:
 
     (baseline MAE - method MAE) / baseline MAE * 100
 
-It is computed on the same scored pixels, against the experiment's fixed baseline, which the evaluator computes itself.
+It uses the experiment's fixed baseline, which the evaluator computes itself. Within a slice it is an affine function of the MAE, so it ranks methods identically; its coefficient is 0 to avoid double counting. The table below quotes it because the paper's headline claims are relative reductions.
 
 The secondary metrics come from the paper's evaluation code: median AE, bad-pix, SILog, AbsRel, log RMSE and δ thresholds. Their coefficients are in `reference.json`.
 

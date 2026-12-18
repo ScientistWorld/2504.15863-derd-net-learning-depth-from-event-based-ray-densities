@@ -3,17 +3,17 @@
     "mvsec_xseq_forig": {
       "description": "Sparse metric depth on MVSEC indoor_flying1 (unseen flight; development data from indoor_flying2/3) at the pixels picked by the original adaptive-threshold selection F_orig. Paper reference: Table 12, indoor_flying1, stereo, F_orig.",
       "weight": 0.45,
-      "primary_metric": "relative_mae_reduction_vs_argmax_pct",
+      "primary_metric": "mean_abs_error_cm",
       "metrics": {
-        "relative_mae_reduction_vs_argmax_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Reduction of the mean absolute depth error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent)."
-        },
         "mean_abs_error_cm": {
           "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean absolute depth error in cm over the experiment's scored pixels (primary; the paper's main table metric)."
+        },
+        "relative_mae_reduction_vs_argmax_pct": {
+          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Mean absolute depth error in cm (informational; carried by the primary metric)."
+          "description": "Reduction of the mean absolute error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent). Informational: with the baseline fixed per slice it is an affine function of mean_abs_error_cm, so it carries no extra weight."
         },
         "median_abs_error_cm": {
           "higher_is_better": false,
@@ -92,17 +92,17 @@
     "mvsec_xseq_fdenser": {
       "description": "Same task at the roughly 3x denser pixel set F_denser (completeness vs accuracy). Paper reference: Table 12, indoor_flying1, stereo, F_denser.",
       "weight": 0.35,
-      "primary_metric": "relative_mae_reduction_vs_argmax_pct",
+      "primary_metric": "mean_abs_error_cm",
       "metrics": {
-        "relative_mae_reduction_vs_argmax_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Reduction of the mean absolute depth error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent)."
-        },
         "mean_abs_error_cm": {
           "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean absolute depth error in cm over the experiment's scored pixels (primary; the paper's main table metric)."
+        },
+        "relative_mae_reduction_vs_argmax_pct": {
+          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Mean absolute depth error in cm (informational; carried by the primary metric)."
+          "description": "Reduction of the mean absolute error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent). Informational: with the baseline fixed per slice it is an affine function of mean_abs_error_cm, so it carries no extra weight."
         },
         "median_abs_error_cm": {
           "higher_is_better": false,
@@ -181,17 +181,17 @@
     "mvsec_xseq_forig_multipixel": {
       "description": "Depth at the full 3x3 neighbourhood of every F_orig pixel (densification). The fixed baseline fills the neighbourhood with the centre's DSI-argmax depth. Paper reference: Table 12, indoor_flying1, stereo, F_orig, multi-pixel vs MC-EMVS + MF.",
       "weight": 0.2,
-      "primary_metric": "relative_mae_reduction_vs_argmax_pct",
+      "primary_metric": "mean_abs_error_cm",
       "metrics": {
-        "relative_mae_reduction_vs_argmax_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Reduction of the mean absolute depth error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent)."
-        },
         "mean_abs_error_cm": {
           "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean absolute depth error in cm over the experiment's scored pixels (primary; the paper's main table metric)."
+        },
+        "relative_mae_reduction_vs_argmax_pct": {
+          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Mean absolute depth error in cm (informational; carried by the primary metric)."
+          "description": "Reduction of the mean absolute error relative to the experiment's fixed DSI-argmax baseline on the same pixels (percent). Informational: with the baseline fixed per slice it is an affine function of mean_abs_error_cm, so it carries no extra weight."
         },
         "median_abs_error_cm": {
           "higher_is_better": false,

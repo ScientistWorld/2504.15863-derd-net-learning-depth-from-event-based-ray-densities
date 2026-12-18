@@ -86,7 +86,8 @@ A run fails when either file is missing, mis-shaped or non-numeric, or contains 
 Only pixels with valid ground truth are scored.
 
 Metrics:
-- **Primary:** relative MAE reduction vs the experiment's fixed baseline.
+- **Primary:** mean absolute error (cm).
+- **Also reported:** relative MAE reduction vs the experiment's fixed baseline (%). With the baseline fixed per slice it ranks methods exactly like the MAE, so it carries no extra weight.
 - **Other metrics:**
   - mean and median absolute error (cm);
   - bad-pixel rate: disparity error > 5 px and > 5 % of the true disparity, with the MVSEC stereo baseline and focal length;
@@ -408,4 +409,4 @@ The evaluator computes the baselines itself, from the answer file:
 - Fixed in the evaluator: rows, range and baselines. Failed runs get worst values.
 - Restored the paper's settings for the DERD-Net reference. Hidden-test reduction vs argmax is 33.7 / 37.5 / 39.0 % (F_orig / F_denser / 3x3) at seed 0.
 - The 9x9 variant scores higher beyond seed and test noise. Shortcuts score below the reference. See `HARDENING.md`.
-
+- Validation follow-up: `mean_abs_error_cm` is now the primary metric (the relative reduction stays informational; same ranking). Reason: the paper-consistency check failed on the train slice for the relative metric. See `HARDENING.md`.

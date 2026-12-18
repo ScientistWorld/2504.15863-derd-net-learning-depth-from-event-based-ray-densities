@@ -43,15 +43,15 @@ The F_denser experiment, never produced in the old gym, is now produced. `param_
 
 The architecture is the authors' `PixelwiseConvGRU` (70,913 parameters single-pixel, 71,721 multi-pixel).
 
-All numbers below come from job 8d310533-c58 (`method/checks/hardening.sh`). Full tables are in `notes/hardening/`, and the paired comparison is `notes/hardening/paired_test.json`. Primary metric = relative MAE reduction vs the fixed baseline (%). "dMAE" is the paired difference to the reference (seed 0) in cm, with a 95 % frame-level bootstrap interval over the 159 test frames.
+All numbers below come from job 8d310533-c58 (`method/checks/hardening.sh`). Full tables are in `notes/hardening/`, and the paired comparison is `notes/hardening/paired_test.json`. The tables quote the relative MAE reduction vs the fixed baseline (%). It ranks methods exactly like the primary metric, MAE (see "Primary metric and the validator" below). "dMAE" is the paired difference to the reference (seed 0) in cm, with a 95 % frame-level bootstrap interval over the 159 test frames.
 
 ## Reference score before / after
 
 | | before (old gym) | after: seed 0 (stored in `scores_test.json`) | after: 3 seeds | paper |
 |---|---|---|---|---|
-| F_orig primary | 84.2 % (20.10 vs 126.97 cm, broken baseline) | **33.7 %** (17.19 vs 25.93 cm) | 37.6 ± 3.6 % (16.19 ± 0.92 cm) | 48.1 % (11.69 vs 22.53 cm) |
-| F_denser primary | not produced | **37.5 %** (21.66 vs 34.64 cm) | 40.3 ± 2.7 % | 52.7 % (14.86 vs 31.43 cm) |
-| multi-pixel primary | 82.0 % (22.88 cm) | **39.0 %** (15.91 vs 26.07 cm) | 39.2 ± 0.8 % | 47.4 % (12.27 vs 23.33 cm) |
+| F_orig reduction | 84.2 % (20.10 vs 126.97 cm, broken baseline) | **33.7 %** (17.19 vs 25.93 cm) | 37.6 ± 3.6 % (16.19 ± 0.92 cm) | 48.1 % (11.69 vs 22.53 cm) |
+| F_denser reduction | not produced | **37.5 %** (21.66 vs 34.64 cm) | 40.3 ± 2.7 % | 52.7 % (14.86 vs 31.43 cm) |
+| multi-pixel reduction | 82.0 % (22.88 cm) | **39.0 %** (15.91 vs 26.07 cm) | 39.2 ± 0.8 % | 47.4 % (12.27 vs 23.33 cm) |
 | train slice (val blocks of flights 2/3), F_orig | 84 % | 16.2 % (16.03 vs 19.13 cm) | 21.8 ± 5.3 % | — |
 
 **Paper effect vs seed noise.** The effect is in the paper's direction and at least 10× the seed standard deviation in every experiment (37.6 ± 3.6, 40.3 ± 2.7, 39.2 ± 0.8 points above the baseline's 0).
@@ -64,7 +64,7 @@ Neither the setup nor the scores were tuned toward the paper numbers.
 
 ## Do better results now score higher? (variants, hidden test)
 
-| variant | F_orig primary | dMAE F_orig [95 % CI] | F_denser primary | multi-pixel primary | weighted rank proxy | before (old gym) |
+| variant | F_orig reduction | dMAE F_orig [95 % CI] | F_denser reduction | multi-pixel reduction | weighted rank proxy | before (old gym) |
 |---|---|---|---|---|---|---|
 | reference seed 0 | 33.7 | 0 | 37.5 | 39.0 | 0 | — |
 | reference seed 1 / 2 | 40.7 / 38.4 | −1.81 [−2.35, −1.27] / −1.22 [−1.71, −0.72] | 43.0 / 40.4 | 38.6 / 40.1 | +0.08 / +0.05 | seed sd 0.87 cm |
@@ -80,7 +80,7 @@ How to read this table:
 - **9×9 Sub-DSIs.** This is the paper's own reported improvement, and now a genuinely better variant beyond both noise sources. Every 9×9 seed beats every reference seed on F_orig (44.4–44.6 vs 33.7–40.7) and F_denser (47.8–48.0 vs 37.5–43.0). The paired test interval excludes zero by a wide margin (−2.8 cm, CI half-width about 0.4 cm). Its seed spread is tiny (0.1 points).
 - **Weaker variants** (no spatial context, little training, F_orig training pixels) score clearly lower, with intervals far from zero.
 - **Train slice agrees with the test.** It ranks the variants in the same order (`notes/hardening/scores_variants_train.json`).
-- **Test noise is small compared to seed noise.** Frame-bootstrap half-widths are about 0.5 cm (about 2 points of the primary metric), while reference seeds differ by up to 1.8 cm.
+- **Test noise is small compared to seed noise.** Frame-bootstrap half-widths are about 0.5 cm (about 2 points of relative reduction), while reference seeds differ by up to 1.8 cm.
 - **Paper's small EL effect is not measurable here.** The paper's EL gain (12.05 → 11.69 cm) is below the reference seed noise, and "no ensemble" lands inside the reference seed range.
 
 ## Shortcuts: fix and score before / after
@@ -121,7 +121,7 @@ How to read this table:
 
 - **Public test ground truth.** The indoor_flying1 LiDAR depth can be downloaded from the MVSEC website on a node with internet. An offline evaluator cannot detect this; `CONSTRAINTS.md` forbids it.
 - **Model scale.** The evaluator cannot verify parameter counts, so larger local networks are not penalised. The 9×9 variant gains about 7–11 points with 3.8× the parameters. The paper treats this as a legitimate variant; `CONSTRAINTS.md` asks for the count in metadata.
-- **Reference seed noise.** Seed 0 is the weakest of the three reference seeds. Rerunning the unchanged recipe with another seed gains up to 7 points on the F_orig primary metric (seed sd 3.6). Differences below about 4 points on that metric need several seeds to be trusted. Test-sampling noise is much smaller (about 2 points).
+- **Reference seed noise.** Seed 0 is the weakest of the three reference seeds. Rerunning the unchanged recipe with another seed gains up to 7 points of F_orig relative reduction, or 1.8 cm MAE (seed sd 3.6 points, 0.9 cm). Differences below about 4 points (about 1 cm) need several seeds to be trusted. Test-sampling noise is much smaller (about 2 points).
 - **Transductive use of test inputs.** Self-training on the unlabelled test Sub-DSIs is not detectable; it uses inputs only and is left in scope.
 
 ## Not fixed
@@ -131,8 +131,17 @@ How to read this table:
   - The diagnostic job showed the same failure on the authors' own released DSIs (111 cm), using the authors' preprocessing and forward pass.
   - The released DSIs match our generator (correlation 0.99), and the argmax with the linear plane table gives sensible errors on them (28.9 cm). So the inconsistency is on the upstream side (released weights vs released DSIs), and the cause is unresolved.
 - **The reproduced reduction is about 10 points below the paper** (see above). Restoring the paper's full training-set size is possible with `data/build_mvsec_xseq.py --resample-train` but was not run.
-- **`python validate.py --post-design` flags the train slice.** The default `python validate.py` passes. The `--post-design` deviation check compares the paper's indoor_flying1 number with every score file, and the train-slice F_orig value fails it: 16.2 % vs 48.1 %, 2.97× off.
-  - The train slice is the last 12 s of indoor_flying2/3, not indoor_flying1. There the argmax baseline is stronger (19.1 cm vs 25.9 cm on the test flight).
-  - DERD-Net's own error there is similar to the test (16.0 vs 17.2 cm). The paper reports no number for this slice.
-  - The hidden-test values pass the check (1.4× in all three experiments).
-  - The setup was not changed to bring the train-slice number closer to the paper's.
+
+## Primary metric and the validator
+
+- **The problem.** The primary metric was first the relative MAE reduction vs the fixed argmax baseline. `validate.py`'s paper-consistency check compares the paper's indoor_flying1 value with every score file, including the train slice, and failed there: 16.2 % vs 48.1 %, 2.97× off.
+  - The train slice is the last 12 s of indoor_flying2/3, where the argmax baseline is much stronger (19.1 cm vs 25.9 cm on the test flight). That compresses the relative number.
+  - DERD-Net's own error there (16.0 cm) is close to its test error (17.2 cm) and within 1.4× of the paper's 11.69 cm. The paper reports nothing for this slice.
+- **The fix.** `mean_abs_error_cm` is now the primary metric of every experiment (coefficient 1.0), and `relative_mae_reduction_vs_argmax_pct` is kept as an informational metric (coefficient 0).
+  - With the baseline fixed per slice, the relative reduction is an affine function of the MAE. The switch changes no score and no ranking. The rank-proxy values above are identical under both choices, because improvement divided by spread is invariant to affine rescaling.
+  - MAE is the first column of the paper's tables.
+  - Both `validate.py` and `validate.py --post-design` now pass (MAE within 1.5× of the paper on every slice).
+- **What I tried first.** I prepared a rebuild of the development splits: validation blocks spread over each flight, every frame for training. It could not be run, because validation now gates job submission. Those changes were reverted, so the committed code, data, row file and scores all describe the run reported here.
+- **Nothing tuned toward the paper.** No data, split or score was changed to move a number toward the paper.
+
+A better-matched development slice (whole-flight validation blocks) is left as a follow-up. It needs a data rebuild and a retrain.

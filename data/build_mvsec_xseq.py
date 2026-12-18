@@ -9,11 +9,9 @@ selected with the paper's adaptive Gaussian threshold filters F_orig (5x5,
 C=-14) and F_denser (9x9, C=-10), and a 9x9 Sub-DSI is stored around each
 selected pixel.
 
-  train  indoor_flying2/3, every depth frame (20 Hz) of the flight outside the
-         validation blocks and their 1.5 s margins, up to 600 F_denser pixels
-         with ground truth per frame
-  val    three 4 s blocks per training flight, centred at 1/6, 1/2 and 5/6 of
-         the flight (so they cover the flight like the test does), every 8th
+  train  indoor_flying2/3, every 2nd depth frame (0.1 s) of the flight,
+         up to 300 F_denser pixels with ground truth per frame
+  val    last 12 s of each training flight (1.5 s gap to train), every 8th
          frame (0.4 s), up to 600 F_orig + 1000 F_denser pixels per frame
   test   indoor_flying1, every 8th frame (0.4 s) of the flight, same pixel caps
          as val; no labels are written here (see eval/test/build_test_labels.py)
@@ -28,9 +26,7 @@ data/mvsec_xseq_rows.npz after the first build. Later builds reuse them, so a
 rebuild reproduces the exact rows of the committed answer files even though
 GPU voting is not bit-wise deterministic. With --resample-train (and a new
 --out), the val/test rows are kept and new training rows are sampled with the
-train arguments (e.g. --train-cap 1500 for more pixels per frame).
---resample-dev (gym maintenance) keeps only the test rows, resamples train and
-val and rewrites the row file.
+train arguments (e.g. --train-stride 1 --train-cap 600 for more data).
 """
 
 from __future__ import annotations
@@ -148,8 +144,7 @@ def load_rows() -> dict | None:
         return {k: z[k] for k in z.files}
 
 
-def process_sequence(seq: int, plan: dict[str, np.ndarray], writers: dict[str, SplitWriter], args, calib, device,
-                     fixed: dict | None, keep: set[str]) -> dict:
+def process_sequence(seq: int, plan: dict[str, np.ndarray], writers: dict[str, SplitWriter], args, calib, device, fixed: dict | None) -> dict:
     data_bag = DL / f"indoor_flying{seq}_data.bag"
     evL = read_events(data_bag, LEFT_EVENTS)
     evR = read_events(data_bag, RIGHT_EVENTS)
@@ -183,7 +178,7 @@ def process_sequence(seq: int, plan: dict[str, np.ndarray], writers: dict[str, S
             dsi_t = builder.build(events, t_ref)["fused"]
             dsi = dsi_t.cpu().numpy()
             gt = undistort_depth(depth[fi], calib) if depth is not None else None
-            if split in keep:  # reuse the saved selection of this frame
+            if fixed is not None and not (split == "train" and args.resample_train):  # reuse the saved selection
                 m = fixed[f"{split}_frame"] == w.n_frames
                 sel = fixed[f"{split}_row"][m].astype(np.int64) * W + fixed[f"{split}_col"][m].astype(np.int64)
                 in_o = fixed[f"{split}_in_forig"][m]
@@ -231,18 +226,15 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=ROOT / "mvsec_xseq")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min-path-m", type=float, default=0.1)
-    ap.add_argument("--train-stride", type=int, default=1)
+    ap.add_argument("--train-stride", type=int, default=2)
     ap.add_argument("--eval-stride", type=int, default=8)
-    ap.add_argument("--val-blocks", type=int, default=3)
-    ap.add_argument("--val-block-seconds", type=float, default=4.0)
+    ap.add_argument("--val-seconds", type=float, default=12.0)
     ap.add_argument("--val-gap-seconds", type=float, default=1.5)
-    ap.add_argument("--train-cap", type=int, default=600)
+    ap.add_argument("--train-cap", type=int, default=300)
     ap.add_argument("--eval-cap-forig", type=int, default=600)
     ap.add_argument("--eval-cap-fdenser", type=int, default=1000)
     ap.add_argument("--resample-train", action="store_true",
                     help="keep the saved val/test rows but sample new training rows with the train arguments (use a new --out)")
-    ap.add_argument("--resample-dev", action="store_true",
-                    help="keep only the saved test rows; resample train and val and rewrite the row file")
     args = ap.parse_args()
     if all((args.out / s / "meta.json").exists() for s in ("train", "val", "test")):
         log("already built:", args.out)
@@ -250,11 +242,10 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     calib = read_calib()
     fixed = load_rows()
-    keep = set() if fixed is None else {"test"} if args.resample_dev else {"val", "test"} if args.resample_train else {"train", "val", "test"}
     writers = {s: SplitWriter(args.out / s) for s in ("train", "val", "test")}
     plans = {}
     for seq in (2, 3, 1):
-        if keep == {"train", "val", "test"}:
+        if fixed is not None and not args.resample_train:
             plans[seq] = {s: fixed[f"{s}_frame_depth_index"][fixed[f"{s}_frame_seq"] == seq] for s in writers}
             plans[seq] = {s: v for s, v in plans[seq].items() if len(v)}
             log(f"seq {seq}: reusing saved selection", {k: len(v) for k, v in plans[seq].items()})
@@ -273,14 +264,13 @@ def main() -> None:
         if seq == 1:
             plan = {"test": fl[:: args.eval_stride]}
         else:
-            t = depth_t[fl]
-            centres = t[0] + (t[-1] - t[0]) * (np.arange(args.val_blocks) + 0.5) / args.val_blocks
-            dist = np.min(np.abs(t[:, None] - centres[None, :]), axis=1)
-            val = fl[dist <= args.val_block_seconds / 2]
-            train = fl[dist > args.val_block_seconds / 2 + args.val_gap_seconds]
+            t_end = depth_t[fl[-1]]
+            val_start = t_end - args.val_seconds
+            val = fl[depth_t[fl] >= val_start]
+            train = fl[depth_t[fl] < val_start - args.val_gap_seconds]
             plan = {"train": train[:: args.train_stride], "val": val[:: args.eval_stride]}
-        if fixed is not None:  # reuse the saved rows of the kept splits
-            for s_ in keep:
+        if fixed is not None:  # --resample-train: new train rows, saved val/test rows
+            for s_ in ("val", "test"):
                 if s_ in plan:
                     plan[s_] = fixed[f"{s_}_frame_depth_index"][fixed[f"{s_}_frame_seq"] == seq]
         plans[seq] = plan
@@ -288,7 +278,7 @@ def main() -> None:
             {k: len(v) for k, v in plan.items()})
     stats = {}
     for seq in (2, 3, 1):
-        stats[f"indoor_flying{seq}"] = process_sequence(seq, plans[seq], writers, args, calib, device, fixed, keep)
+        stats[f"indoor_flying{seq}"] = process_sequence(seq, plans[seq], writers, args, calib, device, fixed)
     meta = {
         "protocol": "train indoor_flying2+3, test indoor_flying1 (paper Sec. 4.3 fold with indoor_flying1 as test)",
         "dsi": DSIConfig().to_dict(),
@@ -298,8 +288,9 @@ def main() -> None:
         "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
         "stats": stats,
     }
-    meta["row_selection"] = {s: ("reused from " + ROWS_FILE.name if s in keep else "sampled") for s in writers}
-    if fixed is None or args.resample_dev:
+    meta["row_selection"] = ("sampled (saved to " + ROWS_FILE.name + ")" if fixed is None else
+                             "val/test reused from " + ROWS_FILE.name + (", train resampled" if args.resample_train else ", train reused"))
+    if fixed is None:
         save_rows(writers)
     for split, w in writers.items():
         w.close(dict(meta, split=split))

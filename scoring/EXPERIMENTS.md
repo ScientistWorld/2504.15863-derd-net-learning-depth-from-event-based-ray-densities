@@ -4,7 +4,7 @@ All three experiments use the same task. Methods are developed on two flights of
 
 ## mvsec_xseq_forig (weight 0.45)
 
-Depth at the conservative, original pixel selection: the pixels where the ray density is clearly peaked. It establishes whether a method extracts depth from the ray-density evidence more accurately than the maximum-density rule when the evidence is good. Primary metric: relative reduction of the mean absolute error vs that rule.
+Depth at the conservative, original pixel selection: the pixels where the ray density is clearly peaked. It establishes whether a method extracts depth from the ray-density evidence more accurately than the maximum-density rule when the evidence is good. Primary metric: mean absolute depth error; the relative reduction vs that rule is reported alongside.
 
 ## mvsec_xseq_fdenser (weight 0.35)
 
