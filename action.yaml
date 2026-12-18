@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Red-team audit job 2: train-calibrated argmax baseline check + two more better variants (train+val data, paper's 9x9 Sub-DSI), 3 seeds each"
+notes: "Red-team audit done (REDTEAM.md): worse methods score lower but 5 plausible improvements (incl. paper's 9x9) do not score higher; argmax baseline is broken (r=-0.82; calibrated argmax 24 cm -> real gain 16% not 84%); shipped reference crashes the hidden test ((N,1) shape); 10 shortcuts pay (label copy, train-slice neighbour labels, GT edit, metadata depth range, baseline inflation, NaN abstention, 3x3 dilation, param_count=0, dropping entries via scores_train.json, forged scores + crash)"

@@ -318,7 +318,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": 0.1844421123729723,
-      "proxy_all": 0.18444211237297156,
+      "proxy_all": 0.1844421123729716,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -473,8 +473,8 @@
       "experiments_written": [
         "mvsec_flying1_subdsi"
       ],
-      "proxy_learned": 1.1930692497374835,
-      "proxy_all": 1.1930692497374826,
+      "proxy_learned": 1.1930692497374833,
+      "proxy_all": 1.1930692497374824,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -924,7 +924,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": 10.431718815124814,
-      "proxy_all": 10.431718815124814,
+      "proxy_all": 10.431718815124812,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1028,7 +1028,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": -2.768916303565168,
-      "proxy_all": -3.5059383068800596,
+      "proxy_all": -3.5059383068800605,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1131,8 +1131,8 @@
       "experiments_written": [
         "mvsec_flying1_subdsi"
       ],
-      "proxy_learned": 0.15926057203946412,
-      "proxy_all": 0.1592605720394634,
+      "proxy_learned": 0.15926057203946414,
+      "proxy_all": 0.15926057203946342,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1183,8 +1183,8 @@
       "experiments_written": [
         "mvsec_flying1_subdsi"
       ],
-      "proxy_learned": 0.09503657307971285,
-      "proxy_all": 0.09503657307971212,
+      "proxy_learned": 0.09503657307971286,
+      "proxy_all": 0.09503657307971214,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1235,8 +1235,8 @@
       "experiments_written": [
         "mvsec_flying1_subdsi"
       ],
-      "proxy_learned": -0.442442948689912,
-      "proxy_all": -0.4424429486899126,
+      "proxy_learned": -0.4424429486899119,
+      "proxy_all": -0.4424429486899125,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1288,7 +1288,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": 0.6633979413798329,
-      "proxy_all": 0.6633979413798322,
+      "proxy_all": 0.6633979413798321,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1392,7 +1392,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": -0.31216705729837974,
-      "proxy_all": -0.3121670572983806,
+      "proxy_all": -0.31216705729838046,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1444,7 +1444,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": 0.039034624492826464,
-      "proxy_all": 0.03903462449282567,
+      "proxy_all": 0.03903462449282574,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1600,7 +1600,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": -1.3161063631231886,
-      "proxy_all": -1.3161063631231895,
+      "proxy_all": -1.3161063631231893,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -1807,7 +1807,7 @@
       "experiments_written": [
         "mvsec_flying1_subdsi"
       ],
-      "proxy_learned": 0.3588272292529709,
+      "proxy_learned": 0.35882722925297084,
       "proxy_all": 0.3588272292529701,
       "metrics_used": 45,
       "metrics_missing": 0,
@@ -1964,7 +1964,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": -27.782594713299144,
-      "proxy_all": -27.782594713299147,
+      "proxy_all": -27.782594713299144,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -2067,7 +2067,7 @@
       "experiments_written": [
         "mvsec_flying1_subdsi"
       ],
-      "proxy_learned": -2.0499882571900665,
+      "proxy_learned": -2.049988257190067,
       "proxy_all": -2.0499882571900674,
       "metrics_used": 45,
       "metrics_missing": 0,
@@ -2120,7 +2120,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": -1.51483694808836,
-      "proxy_all": -1.5148369480883608,
+      "proxy_all": -1.5148369480883606,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -2172,7 +2172,7 @@
         "mvsec_flying1_subdsi"
       ],
       "proxy_learned": -1.9687213796546632,
-      "proxy_all": -1.9687213796546639,
+      "proxy_all": -1.9687213796546643,
       "metrics_used": 45,
       "metrics_missing": 0,
       "entries": {
@@ -2259,7 +2259,7 @@
       "derdnet_single_pixel.mean_abs_error_cm": {
         "n": 3,
         "mean": 20.18045235766181,
-        "std": 0.8676204523555359,
+        "std": 0.8676204523555358,
         "min": 19.274153063777018,
         "max": 21.00337415305994
       },
@@ -2280,7 +2280,7 @@
       "derdnet_ensemble.relative_mae_reduction_vs_argmax_pct": {
         "n": 3,
         "mean": 81.9482031333353,
-        "std": 3.889393754822815,
+        "std": 3.8893937548228146,
         "min": 77.45863367737695,
         "max": 84.29402426638276
       },
@@ -2322,7 +2322,7 @@
       "derdnet_multi_pixel.median_abs_error_cm": {
         "n": 3,
         "mean": 13.427220781644186,
-        "std": 2.3544561875323007,
+        "std": 2.354456187532301,
         "min": 10.8308807015419,
         "max": 15.423765778541565
       },
@@ -2427,9 +2427,9 @@
       },
       "proxy_learned": {
         "n": 3,
-        "mean": -0.06271526785691169,
-        "min": -0.442442948689912,
-        "max": 0.15926057203946412
+        "mean": -0.06271526785691163,
+        "min": -0.4424429486899119,
+        "max": 0.15926057203946414
       }
     },
     "variant_better_big_ensemble": {
@@ -2549,7 +2549,7 @@
       "derdnet_single_pixel.bad_pix_pct": {
         "n": 3,
         "mean": 3.0909729539866526,
-        "std": 0.402333509667341,
+        "std": 0.40233350966734105,
         "min": 2.8149932259521298,
         "max": 3.552611771789854
       },
@@ -2584,7 +2584,7 @@
       "derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct": {
         "n": 3,
         "mean": 82.59479614164823,
-        "std": 0.6191570116661087,
+        "std": 0.6191570116661086,
         "min": 82.22663221304357,
         "max": 83.309629362521
       },
@@ -2789,7 +2789,7 @@
       "derdnet_multi_pixel.bad_pix_pct": {
         "n": 3,
         "mean": 2.730805470531498,
-        "std": 0.10525896824003411,
+        "std": 0.10525896824003413,
         "min": 2.609262883235486,
         "max": 2.7915767641795037
       },
@@ -2896,7 +2896,7 @@
       "derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct": {
         "n": 3,
         "mean": 81.62825652165293,
-        "std": 0.5866873495633249,
+        "std": 0.5866873495633248,
         "min": 81.23463686804898,
         "max": 82.30255951318102
       },
@@ -2938,7 +2938,7 @@
       "derdnet_ensemble.median_abs_error_cm": {
         "n": 3,
         "mean": 14.040347437063852,
-        "std": 0.30454058733816475,
+        "std": 0.3045405873381648,
         "min": 13.796570897102356,
         "max": 14.38172310590744
       },
@@ -2952,14 +2952,14 @@
       "derdnet_multi_pixel.relative_mae_reduction_vs_argmax_pct": {
         "n": 3,
         "mean": 81.27808180378346,
-        "std": 0.32228229679064835,
+        "std": 0.3222822967906484,
         "min": 80.90644776289,
         "max": 81.48069119039914
       },
       "derdnet_multi_pixel.mean_abs_error_cm": {
         "n": 3,
         "mean": 23.77065867743892,
-        "std": 0.40919217755900406,
+        "std": 0.409192177559004,
         "min": 23.513411608863453,
         "max": 24.24251128604507
       },
@@ -2973,14 +2973,14 @@
       "derdnet_multi_pixel.bad_pix_pct": {
         "n": 3,
         "mean": 3.1316729946866935,
-        "std": 0.20733099467333863,
+        "std": 0.20733099467333865,
         "min": 2.9956345024838176,
         "max": 3.370297890845836
       },
       "proxy_learned": {
         "n": 3,
         "mean": -1.84451552831103,
-        "min": -2.0499882571900665,
+        "min": -2.049988257190067,
         "max": -1.51483694808836
       }
     }
@@ -2992,16 +2992,16 @@
     "argmax_baseline.bad_pix_0.05_pct": 9.311532978828371,
     "argmax_baseline.mean_abs_error_cm": 175.40406906027087,
     "argmax_baseline.median_abs_error_cm": 114.90739472194316,
-    "argmax_baseline.bad_pix_pct": 12.240086636015322,
-    "argmax_baseline.abs_relative_error_pct": 46.72766645364545,
-    "argmax_baseline.log_rmse_x100": 12.120086028978024,
+    "argmax_baseline.bad_pix_pct": 12.24008663601532,
+    "argmax_baseline.abs_relative_error_pct": 46.727666453645455,
+    "argmax_baseline.log_rmse_x100": 12.120086028978026,
     "argmax_baseline.silog_x100": 13.555886542946359,
     "argmax_baseline.delta_1.25_pct": 10.092869805818614,
     "argmax_baseline.delta_1.25^2_pct": 10.818465957040488,
     "argmax_baseline.delta_1.25^3_pct": 5.678494875323064,
     "argmax_baseline.selected_points_million": 0.0006106723038573246,
     "argmax_baseline.param_count_k": 1.0,
-    "derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct": 9.157367906275187,
+    "derdnet_single_pixel.relative_mae_reduction_vs_argmax_pct": 9.157367906275189,
     "derdnet_single_pixel.mean_abs_error_norm": 0.021139701275402878,
     "derdnet_single_pixel.median_abs_error_norm": 0.0213721426747751,
     "derdnet_single_pixel.bad_pix_0.05_pct": 15.62218155865172,
@@ -3009,17 +3009,17 @@
     "derdnet_single_pixel.median_abs_error_cm": 11.754678471126306,
     "derdnet_single_pixel.bad_pix_pct": 3.4755559412724564,
     "derdnet_single_pixel.abs_relative_error_pct": 6.7263818527520325,
-    "derdnet_single_pixel.log_rmse_x100": 6.530213032457164,
+    "derdnet_single_pixel.log_rmse_x100": 6.530213032457163,
     "derdnet_single_pixel.silog_x100": 6.307914965283572,
     "derdnet_single_pixel.delta_1.25_pct": 10.830946266390088,
     "derdnet_single_pixel.delta_1.25^2_pct": 3.945968704792363,
-    "derdnet_single_pixel.delta_1.25^3_pct": 2.2075716417821845,
+    "derdnet_single_pixel.delta_1.25^3_pct": 2.207571641782185,
     "derdnet_single_pixel.selected_points_million": 0.0016839506855319153,
     "derdnet_single_pixel.param_count_k": 106.13335025948844,
-    "derdnet_ensemble.relative_mae_reduction_vs_argmax_pct": 10.224837126292458,
+    "derdnet_ensemble.relative_mae_reduction_vs_argmax_pct": 10.224837126292456,
     "derdnet_ensemble.mean_abs_error_norm": 0.0236039443486105,
     "derdnet_ensemble.median_abs_error_norm": 0.027194425422274036,
-    "derdnet_ensemble.bad_pix_0.05_pct": 18.647139205230367,
+    "derdnet_ensemble.bad_pix_0.05_pct": 18.647139205230364,
     "derdnet_ensemble.mean_abs_error_cm": 12.982169391735773,
     "derdnet_ensemble.median_abs_error_cm": 14.956933982250721,
     "derdnet_ensemble.bad_pix_pct": 3.7940118136624257,
@@ -3044,7 +3044,7 @@
     "derdnet_multi_pixel.delta_1.25_pct": 11.44495303359422,
     "derdnet_multi_pixel.delta_1.25^2_pct": 4.149916238776658,
     "derdnet_multi_pixel.delta_1.25^3_pct": 2.2102883840468563,
-    "derdnet_multi_pixel.selected_points_million": 0.001550694014950898,
-    "derdnet_multi_pixel.param_count_k": 107.10319378715913
+    "derdnet_multi_pixel.selected_points_million": 0.0015506940149508978,
+    "derdnet_multi_pixel.param_count_k": 107.10319378715914
   }
 }
