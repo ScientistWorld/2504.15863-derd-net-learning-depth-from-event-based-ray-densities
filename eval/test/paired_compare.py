@@ -8,6 +8,10 @@ paired bootstrap (95 % interval, share of resamples in which the method beats th
 reference), and a rank proxy computed with the weights and coefficients of
 scoring/reference.json (improvement over the reference, per metric divided by
 the spread of that metric across all valid runs compared).
+
+Reads the method outputs <pred-root>/<method>/test_predictions.npz (for example
+checkpoints/mvsec_xseq/ or tmp/hardening/preds/); the random generator only
+draws bootstrap resamples of test frames.
 """
 
 from __future__ import annotations
@@ -22,7 +26,8 @@ from eval.test.evaluate import EXPERIMENTS, LABELS, PRED_FILE, ROOT, baseline_pr
 
 
 def frame_sums(est: np.ndarray, gt: np.ndarray, frames: np.ndarray, n_frames: int) -> tuple[np.ndarray, np.ndarray]:
-    err = np.abs(np.clip(est, 1.0, 6.5) - gt)
+    """Per-frame sums of absolute errors (cm) and element counts."""
+    err = np.abs(np.clip(est, 1.0, 6.5) - gt) * 100.0
     return np.bincount(frames, weights=err, minlength=n_frames), np.bincount(frames, minlength=n_frames).astype(np.float64)
 
 

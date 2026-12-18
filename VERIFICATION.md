@@ -1,5 +1,7 @@
 # Verification Report
 
+> Superseded (2026-12-18): this report describes the previous within-flight indoor_flying1 gym. The current cross-sequence benchmark and its checks are described in `HARDENING.md` and `DESIGN_NOTES.md`.
+
 ## Initial Assessment
 
 The workspace started at `core_claim`, and that milestone is justified. The implemented method is recognizably the paper's event ray-density depth estimator, it has been run on real MVSEC indoor_flying1 fused DSI data, and `scoring/scores.json` shows the learned variants substantially reduce held-out depth error relative to the argmax ray-density baseline. The evaluation path reads prediction artifacts and neutral labels from `data/`, and `python validate.py --compare` passes.

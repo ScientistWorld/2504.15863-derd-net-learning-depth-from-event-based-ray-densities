@@ -25,5 +25,17 @@
 - Prepared support for future multi-setting evaluation and fixed the job script so training and evaluation use the same generated dataset paths instead of relying on stale evaluator defaults.
 - Final verification kept only the completed `mvsec_flying1_subdsi` experiment as an active target because the denser-filter setting has not produced scores.
 
+### [2026-12-18 05:30] - core_claim (hardening)
+- Rebuilt the gym on the paper's cross-sequence protocol: train MVSEC indoor_flying2+3, test the unseen indoor_flying1 (159 frames covering the whole flight; 62k / 129k / 562k scored elements).
+- DSIs are regenerated from the raw MVSEC bags with a generator validated against the authors' released DSIs (volume correlation 0.97–1.00). A 0.288 s label misalignment of the old gym is fixed.
+- Test answers are hidden in `eval/test/`. The evaluator fixes the rows, depth range and baselines, and scores failed or invalid runs with worst values.
+- The DERD-Net reference is restored to the paper's settings (linear output, F_denser training, even/odd ensemble learning). Job `8d310533-c58`, hidden test, relative MAE reduction vs argmax, seed 0 (3-seed mean in brackets):
+  - F_orig: 33.7 % (37.6 ± 3.6 %);
+  - F_denser: 37.5 % (40.3 ± 2.7 %);
+  - multi-pixel: 39.0 % (39.2 ± 0.8 %).
+- The paper's 9×9 Sub-DSI variant beats every reference seed (44.5 / 48.0 / 44.9 %). Weaker variants, shortcuts and brute force score below the reference. See `HARDENING.md`.
+
 ## Current Limitation
-- The completed executable benchmark covers one MVSEC sequence and one chronological split, so `core_claim_plus` is not claimed.
+- One fold of the paper's three-fold cross-sequence protocol (indoor_flying1 as test).
+- The reproduced reduction is about 10 points below the paper's, with about 20x less training data than the paper.
+- The authors' released weights do not transfer to the released or regenerated DSIs, so they could not serve as an external check.

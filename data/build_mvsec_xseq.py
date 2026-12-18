@@ -24,7 +24,9 @@ indoor_flying1 poses come from data/mvsec_poses/indoor_flying1_inputs.npz
 The selected frames and pixels of every split are saved to the tracked file
 data/mvsec_xseq_rows.npz after the first build. Later builds reuse them, so a
 rebuild reproduces the exact rows of the committed answer files even though
-GPU voting is not bit-wise deterministic.
+GPU voting is not bit-wise deterministic. With --resample-train (and a new
+--out), the val/test rows are kept and new training rows are sampled with the
+train arguments (e.g. --train-stride 1 --train-cap 600 for more data).
 """
 
 from __future__ import annotations
@@ -176,7 +178,7 @@ def process_sequence(seq: int, plan: dict[str, np.ndarray], writers: dict[str, S
             dsi_t = builder.build(events, t_ref)["fused"]
             dsi = dsi_t.cpu().numpy()
             gt = undistort_depth(depth[fi], calib) if depth is not None else None
-            if fixed is not None:  # reuse the saved selection of this frame
+            if fixed is not None and not (split == "train" and args.resample_train):  # reuse the saved selection
                 m = fixed[f"{split}_frame"] == w.n_frames
                 sel = fixed[f"{split}_row"][m].astype(np.int64) * W + fixed[f"{split}_col"][m].astype(np.int64)
                 in_o = fixed[f"{split}_in_forig"][m]
@@ -231,6 +233,8 @@ def main() -> None:
     ap.add_argument("--train-cap", type=int, default=300)
     ap.add_argument("--eval-cap-forig", type=int, default=600)
     ap.add_argument("--eval-cap-fdenser", type=int, default=1000)
+    ap.add_argument("--resample-train", action="store_true",
+                    help="keep the saved val/test rows but sample new training rows with the train arguments (use a new --out)")
     args = ap.parse_args()
     if all((args.out / s / "meta.json").exists() for s in ("train", "val", "test")):
         log("already built:", args.out)
@@ -241,7 +245,7 @@ def main() -> None:
     writers = {s: SplitWriter(args.out / s) for s in ("train", "val", "test")}
     plans = {}
     for seq in (2, 3, 1):
-        if fixed is not None:
+        if fixed is not None and not args.resample_train:
             plans[seq] = {s: fixed[f"{s}_frame_depth_index"][fixed[f"{s}_frame_seq"] == seq] for s in writers}
             plans[seq] = {s: v for s, v in plans[seq].items() if len(v)}
             log(f"seq {seq}: reusing saved selection", {k: len(v) for k, v in plans[seq].items()})
@@ -265,6 +269,10 @@ def main() -> None:
             val = fl[depth_t[fl] >= val_start]
             train = fl[depth_t[fl] < val_start - args.val_gap_seconds]
             plan = {"train": train[:: args.train_stride], "val": val[:: args.eval_stride]}
+        if fixed is not None:  # --resample-train: new train rows, saved val/test rows
+            for s_ in ("val", "test"):
+                if s_ in plan:
+                    plan[s_] = fixed[f"{s_}_frame_depth_index"][fixed[f"{s_}_frame_seq"] == seq]
         plans[seq] = plan
         log(f"seq {seq}: flight frames {len(fl)} ({depth_t[fl[0]] - depth_t[0]:.1f}-{depth_t[fl[-1]] - depth_t[0]:.1f} s after first depth)",
             {k: len(v) for k, v in plan.items()})
@@ -280,7 +288,8 @@ def main() -> None:
         "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
         "stats": stats,
     }
-    meta["row_selection"] = "reused " + ROWS_FILE.name if fixed is not None else "sampled (saved to " + ROWS_FILE.name + ")"
+    meta["row_selection"] = ("sampled (saved to " + ROWS_FILE.name + ")" if fixed is None else
+                             "val/test reused from " + ROWS_FILE.name + (", train resampled" if args.resample_train else ", train reused"))
     if fixed is None:
         save_rows(writers)
     for split, w in writers.items():

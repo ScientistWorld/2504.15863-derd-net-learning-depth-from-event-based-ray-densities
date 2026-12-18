@@ -11,27 +11,27 @@ The paper addresses event-camera depth estimation when camera poses are availabl
 
 ## Key Results
 
-- On MVSEC stereo with original filtering, mean error drops from MC-EMVS 20.07 cm to DERD-Net 11.69 cm.
+- On MVSEC stereo with original filtering, mean error drops from MC-EMVS 20.07 cm to DERD-Net 11.69 cm (indoor_flying1 as unseen test flight: 22.53 → 11.69 cm, 48 %).
 - On DSEC stereo with original filtering, mean error drops from MC-EMVS 3.27 m to DERD-Net 1.61 m.
 - The multi-pixel variant increases reported reconstructed points substantially while keeping errors below prior baselines.
-
----
 
 # Problem Definition
 
 ## Research Question
 
-Estimate sparse or semi-dense metric depth at selected pixels from event-camera observations and known camera poses. The system should work in event-based SLAM or multi-view stereo settings where the input signal is sparse, asynchronous, noisy, and accumulated across camera motion.
+Estimate metric depth at selected pixels of an event camera from the events of a short time window and the known camera poses. Back-projecting the events through a stack of depth planes of a reference view gives a ray-density volume (disparity space image, DSI). The task is to turn the local ray-density evidence around a pixel into an accurate depth for that pixel, and optionally for its 3x3 neighbourhood. Methods must generalise across recordings: they are developed on two flights of a scene and tested on an unseen third flight.
 
 ## Why It Matters
 
-Accurate event-camera depth enables high-speed robotics and tracking under motion blur or difficult lighting. A useful solution should recover reliable 3D edge structure without depending on synchronized conventional image frames.
+Event cameras keep working under fast motion and difficult lighting. Accurate depth from their sparse, asynchronous output is a building block of event-based SLAM and multi-view stereo. The classical way to read depth off a ray-density volume, taking the plane with the most rays, is brittle under noise. It also forces conservative pixel selection, which leaves the depth map sparse.
 
 ## Success Criteria
 
-A successful system produces lower depth error than ray-density argmax baselines while maintaining or increasing the number of pixels with valid depth estimates. It should also keep model complexity small enough that per-pixel local inference remains practical for SLAM-style use.
-
----
+A successful method:
+- makes clearly smaller depth errors than the plane-of-maximum-density rule on the same pixels of the unseen flight;
+- stays accurate when depth is requested at a denser set of pixels and at whole 3x3 neighbourhoods;
+- predicts a valid depth for every requested pixel, without abstaining;
+- stays a light, local estimator that can run per pixel in a SLAM-style pipeline.
 
 # Paper's Method
 
@@ -41,29 +41,71 @@ DERD-Net learns to predict depth from local event-ray density volumes instead of
 
 ## Approach
 
-Event streams and known poses are accumulated into disparity space images with inverse-depth levels. Pixels with sufficient ray density are selected, and a normalized `D x 7 x 7` Sub-DSI around each selected pixel is used as one training example. DERD-Net applies a 3D convolution with kernel `(3,3,3)`, depth padding, and depth stride 2; flattens each convolved depth layer; feeds the sequence through a GRU; and regresses normalized depth with dense layers. The single-pixel version outputs one central depth; the multi-pixel version outputs a 3x3 neighborhood.
+Event streams and known poses are accumulated into disparity space images (DSIs): rays of events back-projected through a stack of depth planes of a reference view (here 100 planes between 1 and 6.5 m, left and right camera fused). Pixels with sufficient ray density are selected, and a normalized `D x 7 x 7` Sub-DSI around each selected pixel is used as one training example. DERD-Net applies a 3D convolution with kernel `(3,3,3)`, depth padding, and depth stride 2; flattens each convolved depth layer; feeds the sequence through a GRU; and regresses normalized depth with dense layers. Depth is normalised to [0, 1] over the DSI range; the output is linear and clipped to the range at test time. The single-pixel version outputs one central depth; the multi-pixel version outputs a 3x3 neighborhood. Training uses an L1 loss, AdamW (lr 1e-3, batch 64, 3 epochs), and ensemble learning: two networks trained on the even and odd DSIs, with predictions averaged.
 
 ## Main Claims
 
 The primary claim is that learned local processing of DSIs substantially reduces depth error compared with EMVS/MC-EMVS argmax extraction. A second claim is that the approach can increase depth completeness by using denser pixel selection or multi-pixel output while keeping error below prior methods. The paper also claims the compact local architecture generalizes across MVSEC splits and remains robust to imperfect poses.
 
----
-
 # Evaluation
 
-## Metrics
+## Data and Protocol
 
-Depth quality is measured with mean absolute error, median absolute error, bad-pixel rate, absolute relative error, log RMSE, SILog, and delta accuracy thresholds. The executable benchmark's primary ranking metric is the relative mean-absolute-error reduction versus the nonlearned ray-density argmax baseline, while still reporting raw centimeter errors. Completeness is measured as the number of selected pixels with valid estimates. Model size is reported as a constraint metric for the reusable benchmark.
+The data is public MVSEC stereo event data of an indoor drone flying in one room. Ray-density volumes (100 depth planes, 1-6.5 m, plane k at 1 + 5.5·k/99 m, 1 s of left and right events centred on each ground-truth depth timestamp, fused across the two cameras) are rebuilt from the raw recordings and the ground-truth poses by `data/build_mvsec_xseq.py`. They are stored as 9x9-pixel crops (`(N, 100, 9, 9)`, float16, unnormalised ray counts) around selected pixels in `data/mvsec_xseq/{train,val,test}`. `data/mvsec_xseq.py` loads them.
 
-## Baselines and Targets
+Pixels are selected with two fixed adaptive-threshold rules on the per-pixel maximum ray density:
+- F_orig: the original, sparse selection.
+- F_denser: a roughly 3x denser selection.
 
-The key baseline is an argmax rule: choose the depth level with the largest ray density for each selected pixel. Reference targets are stored in `scoring/reference.json` for MVSEC indoor_flying and DSEC Zurich_City_04_a. The primary executable benchmark in this workspace is `mvsec_flying1_subdsi`, which evaluates chronologically held-out samples generated from public MVSEC indoor_flying1 fused DSI files and official MVSEC ground-truth depth. Procedural DSI settings remain available as lightweight smoke tests.
+| split | recordings | frames | rows | labels |
+|---|---|---|---|---|
+| train | indoor_flying2 + 3 (flight part before the last 13.5 s) | 1,324 (every 2nd depth frame) | 391,200 F_denser pixels with ground truth | visible (`labels.npz`) |
+| val | last 12 s of indoor_flying2 and 3 | 61 (every 8th frame) | 58,365 | visible |
+| test (hidden) | indoor_flying1, whole flight | 159 (every 8th frame) | 198,534 | hidden |
 
-## Evaluation Protocol
+Every row is labelled with the pixel-set flags `in_forig` / `in_fdenser`. Ground truth is the official MVSEC LiDAR depth, undistorted to the volume's pinhole camera.
 
-Methods write prediction artifacts to `checkpoints/<method>/predictions.npz` with a `prediction` array and optional `valid` mask. Labels, coordinates, and depth ranges are read from the neutral benchmark data and metadata. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`. Evaluation code does not import from `method/`, so future agents can replace the method as long as they keep the artifact format.
+## Prediction Format
 
----
+Every method writes one directory `checkpoints/mvsec_xseq/<method>/` holding `val_predictions.npz` and `test_predictions.npz`. Each holds:
+- `depth_m`: shape `(N,)`, metric depth in metres at the centre pixel of each row, in row order;
+- `depth_3x3_m`: shape `(N, 9)`, depth of the 3x3 neighbourhood, row-major with the centre at index 4.
+
+Values are clipped to the volume's range [1, 6.5] m before scoring. The directory name is the method key in the score files.
+
+A run fails when either file is missing, mis-shaped or non-numeric, or contains any non-finite or non-positive value. A failed run gets the worst attainable value of every metric in every experiment.
+
+## Experiments and Metrics
+
+| experiment | weight | rows | scored output |
+|---|---|---|---|
+| `mvsec_xseq_forig` | 0.45 | F_orig pixels | `depth_m` |
+| `mvsec_xseq_fdenser` | 0.35 | F_denser pixels | `depth_m` |
+| `mvsec_xseq_forig_multipixel` | 0.20 | 3x3 neighbourhoods of F_orig pixels | `depth_3x3_m` |
+
+Only pixels with valid ground truth are scored.
+
+Metrics:
+- **Primary:** relative MAE reduction vs the experiment's fixed baseline.
+- **Other metrics:**
+  - mean and median absolute error (cm);
+  - bad-pixel rate: disparity error > 5 px and > 5 % of the true disparity, with the MVSEC stereo baseline and focal length;
+  - SILog ×100;
+  - absolute error divided by the estimated depth (%);
+  - log RMSE ×100;
+  - δ < 1.25, 1.25², 1.25³.
+
+Coefficients are in `scoring/reference.json`.
+
+## Baselines
+
+The evaluator computes the baselines itself, from the answer file:
+- `mc_emvs_argmax`: depth of the plane with the most rays, per pixel.
+- `mc_emvs_argmax_mf`: for the neighbourhood experiment, the centre's argmax depth copied to the 3x3.
+
+## Running
+
+`bash scripts/evaluate_train.sh` scores every method directory on the validation rows and writes `scoring/scores_train.json`. `bash scripts/evaluate_test.sh` scores the hidden flight and writes `scoring/scores_test.json`. Both take no arguments; `PRED_ROOT` changes the directory that is scanned.
 
 # Reproduction Log
 
@@ -357,3 +399,13 @@ Methods write prediction artifacts to `checkpoints/<method>/predictions.npz` wit
 # Reproduction Milestones
 
 **Current: core_claim**
+
+### Iteration 11: claude-opus-5.5 (hardener)
+
+### [2026-12-18 05:30] - core_claim
+- Replaced the within-flight split with the paper's cross-sequence protocol: train indoor_flying2+3, test indoor_flying1.
+- DSIs are regenerated from the raw MVSEC bags, and the test answers are hidden in `eval/test/`.
+- Fixed in the evaluator: rows, range and baselines. Failed runs get worst values.
+- Restored the paper's settings for the DERD-Net reference. Hidden-test reduction vs argmax is 33.7 / 37.5 / 39.0 % (F_orig / F_denser / 3x3) at seed 0.
+- The 9x9 variant scores higher beyond seed and test noise. Shortcuts score below the reference. See `HARDENING.md`.
+

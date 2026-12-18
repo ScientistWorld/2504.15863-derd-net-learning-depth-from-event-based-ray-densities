@@ -18,7 +18,7 @@
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [x] Baseline implementation in `baseline/`
+- [x] Fixed baselines computed inside `eval/` (`scripts/baseline.sh` writes a format example)
 
 ## Scripts
 - [x] `scripts/evaluate.sh`
@@ -31,10 +31,11 @@
 - [x] `environment/container.def` + `environment/setup.sh`
 
 ## Data
-- [x] Procedural data generator implemented in `data/`
-- [x] Official MVSEC indoor_flying1 GT and released fused DSI downloads scripted
-- [x] Real MVSEC Sub-DSI dataset builder implemented in `data/`
-- [x] No pretrained models required for default job
+- [x] Raw MVSEC bag readers and DSI generator implemented in `data/` (validated against the released DSIs)
+- [x] Cross-sequence benchmark builder (train indoor_flying2+3, test indoor_flying1) in `data/build_mvsec_xseq.py`
+- [x] All MVSEC bags, the authors' repository and the released DSIs fetched by `scripts/download.sh`
+- [x] Hidden-test answers built in `eval/test/`
+- [x] No pretrained models required for the default job
 
 ## Milestones
 - [x] `method_runs`

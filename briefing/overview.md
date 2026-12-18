@@ -11,6 +11,6 @@ The paper addresses event-camera depth estimation when camera poses are availabl
 
 ## Key Results
 
-- On MVSEC stereo with original filtering, mean error drops from MC-EMVS 20.07 cm to DERD-Net 11.69 cm.
+- On MVSEC stereo with original filtering, mean error drops from MC-EMVS 20.07 cm to DERD-Net 11.69 cm (indoor_flying1 as unseen test flight: 22.53 → 11.69 cm, 48 %).
 - On DSEC stereo with original filtering, mean error drops from MC-EMVS 3.27 m to DERD-Net 1.61 m.
 - The multi-pixel variant increases reported reconstructed points substantially while keeping errors below prior baselines.

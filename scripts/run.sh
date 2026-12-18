@@ -26,6 +26,6 @@ bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
 bash scripts/evaluate.sh
 
-if [ "${HARDENING:-1}" = "1" ]; then  # hardening job: on by default for this run only
+if [ "${HARDENING:-0}" = "1" ]; then
   bash method/checks/hardening.sh
 fi
