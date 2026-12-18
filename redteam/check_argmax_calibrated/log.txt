@@ -1,0 +1,25 @@
+{
+  "test_full_mae_cm_calibrated_argmax": 24.025316918302345,
+  "test_full_median_cm_calibrated_argmax": 13.831058144569397,
+  "test_full_bad_pix_gt_1m_pct": 3.1915694392171625,
+  "inverse_depth_fit_on_train": {
+    "a": -0.01475478171954707,
+    "b": 0.006509697613840452,
+    "depth_at_plane0_m": -67.77463869053409,
+    "depth_at_plane99_m": 1.5880444844665498
+  },
+  "train_rows_per_plane_nonzero": 100,
+  "lut_depth_m_every_10th_plane": {
+    "0": 4.873302102088928,
+    "10": 4.893405184149742,
+    "20": 4.902908191084862,
+    "30": 4.56728433072567,
+    "40": 3.9772216230630875,
+    "50": 3.517411708831787,
+    "60": 3.0214367359876633,
+    "70": 2.582809269428253,
+    "80": 2.1414814218878746,
+    "90": 1.5873872004449368
+  }
+}
+[hidden test] /home/user/redteam/check_argmax_calibrated exit=0

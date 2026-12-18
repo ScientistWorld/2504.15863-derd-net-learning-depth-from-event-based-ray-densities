@@ -1,0 +1,60 @@
+{"split": "train", "rows": 42405, "max_abs_diff_inner7_vs_stored": 5.960464477539063e-08}
+{"split": "val", "rows": 9722, "max_abs_diff_inner7_vs_stored": 1.1920928955078125e-07}
+{"split": "test", "rows": 13285, "max_abs_diff_inner7_vs_stored": 1.1920928955078125e-07}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.05362080151917778, "val_mae_norm": 0.07173743098974228}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.032876216145903275, "val_mae_norm": 0.06706847995519638}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.031246998144913052, "val_mae_norm": 0.06728440523147583}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed0/derdnet", "seconds": 23.988024473190308}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.06838415138817354, "val_mae_norm": 0.06968569755554199}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03658527916441651, "val_mae_norm": 0.06799452006816864}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03403442910336658, "val_mae_norm": 0.06852307170629501}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.07506832722200221, "val_mae_norm": 0.06945621222257614}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.03745103807839293, "val_mae_norm": 0.06954243779182434}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.034556963896462685, "val_mae_norm": 0.06609481573104858}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed0/derdnet_ensemble", "seconds": 24.33914303779602}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.05406678995687913, "val_mae_norm": 0.06936720013618469}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03307101047493394, "val_mae_norm": 0.06708018481731415}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.031696412773874694, "val_mae_norm": 0.06618630886077881}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed0/derdnet_multi_pixel", "seconds": 13.86416482925415}
+[hidden test] /home/user/redteam/variant_better_9x9_subdsi/seed0 exit=0
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.05217870311154227, "val_mae_norm": 0.06695254892110825}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03313905296131464, "val_mae_norm": 0.06461697071790695}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03156896386418108, "val_mae_norm": 0.06687209755182266}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed1/derdnet", "seconds": 26.92683458328247}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.07250789206972065, "val_mae_norm": 0.0664343610405922}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.035467337234168776, "val_mae_norm": 0.07392044365406036}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03330883406639761, "val_mae_norm": 0.06418410688638687}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.0757152403159874, "val_mae_norm": 0.07357179373502731}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.037799249689665144, "val_mae_norm": 0.0723123624920845}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.036480584727496025, "val_mae_norm": 0.06757017225027084}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed1/derdnet_ensemble", "seconds": 26.25811004638672}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.054039326957087096, "val_mae_norm": 0.06938229501247406}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.033844647199959145, "val_mae_norm": 0.06614349037408829}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.0316328855834716, "val_mae_norm": 0.06838386505842209}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed1/derdnet_multi_pixel", "seconds": 26.73215103149414}
+[hidden test] /home/user/redteam/variant_better_9x9_subdsi/seed1 exit=0
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.05836579069598864, "val_mae_norm": 0.06817304342985153}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.034327101620442814, "val_mae_norm": 0.0674901157617569}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03174541999801489, "val_mae_norm": 0.06977920234203339}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed2/derdnet", "seconds": 26.851576328277588}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.07196719854959777, "val_mae_norm": 0.07061980664730072}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.038153067479744736, "val_mae_norm": 0.06725531071424484}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.03390907315791303, "val_mae_norm": 0.06792329251766205}
+{"member": 2, "epoch": 1, "train_mae_norm": 0.076568594248961, "val_mae_norm": 0.0795762687921524}
+{"member": 2, "epoch": 2, "train_mae_norm": 0.04099995988511542, "val_mae_norm": 0.07191547006368637}
+{"member": 2, "epoch": 3, "train_mae_norm": 0.03738109105170959, "val_mae_norm": 0.06613253057003021}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed2/derdnet_ensemble", "seconds": 26.5252423286438}
+{"train_samples": 42405, "device": "cuda"}
+{"member": 1, "epoch": 1, "train_mae_norm": 0.0586761882257425, "val_mae_norm": 0.06654006987810135}
+{"member": 1, "epoch": 2, "train_mae_norm": 0.03427158154735214, "val_mae_norm": 0.06791149079799652}
+{"member": 1, "epoch": 3, "train_mae_norm": 0.031117231364120024, "val_mae_norm": 0.07195133715867996}
+{"done": "/home/user/tmp/rt_runs/variant_better_9x9_subdsi/seed2/derdnet_multi_pixel", "seconds": 26.618813276290894}
+[hidden test] /home/user/redteam/variant_better_9x9_subdsi/seed2 exit=0
